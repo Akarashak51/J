@@ -1,0 +1,5 @@
+# Required (the dashboard server):
+flask>=3.0
+
+# Optional (only for test_dashboard_ui.py, the real-browser test):
+# playwright

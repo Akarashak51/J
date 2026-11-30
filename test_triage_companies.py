@@ -1,13 +1,16 @@
 """Offline tests for triage_companies.py  -  run:  python test_triage_companies.py"""
+from typing import Any
 import csv
 import json
 import os
 import tempfile
-from typing import cast
 
-import add_company as ac
-import job_agent as ja
-import triage_companies as tr
+import add_company as _ac
+ac: Any = _ac
+import job_agent as _ja
+ja: Any = _ja
+import triage_companies as _tr
+tr: Any = _tr
 
 tr.GATE_DELAY = 0
 
@@ -25,8 +28,8 @@ def test_find_ats_in_html():
     assert hits[0]["entry_url"] == "https://acme.wd5.myworkdayjobs.com/AcmeCareers"
     assert hits[1]["entry_url"] == "https://boards.greenhouse.io/acme"
     assert hits[2]["entry_url"] == "https://jobs.lever.co/acme-inc"
-    chosen = tr.choose(hits)
-    assert chosen is not None and chosen["ats"] == "workday"
+    best = tr.choose(hits)
+    assert best is not None and best["ats"] == "workday"
 
 
 def test_ashby_is_now_supported_in_triage():
@@ -250,9 +253,7 @@ def test_enrich_review_adds_real_job_titles():
         def __init__(self, title, location):
             self.title, self.location = title, location
 
-    ja.ADAPTERS["lever"] = lambda slug: cast(
-        list[ja.Job], [J("Backend Engineer", "Bengaluru"), J("Designer", ""), J("PM", "Pune"), J("Extra", "x")]
-    )
+    ja.ADAPTERS["lever"] = lambda slug: [J("Backend Engineer", "Bengaluru"), J("Designer", ""), J("PM", "Pune"), J("Extra", "x")]
 
     def broken(slug):
         raise ja.PortalError("HTTP 500")
@@ -303,11 +304,11 @@ def test_locked_file_gives_a_warning_not_a_crash_and_ready_json_is_still_written
         return real_open(path, *args, **kwargs)
 
     with tempfile.TemporaryDirectory() as tmp:
-        tr.__dict__.pop("open", None)
+        tr.open = fake_open
         try:
             out = tr.write_outputs(records, tmp)
         finally:
-            tr.__dict__.pop("open", None)
+            del tr.open
         assert sorted(out["locked"]) == ["report.csv", "review.csv"]
         assert out["ready"] == [{"name": "Stripe", "url": "https://boards.greenhouse.io/stripe"}]
         assert json.load(open(os.path.join(tmp, "ready.json"))) == out["ready"]     # the merge input never depends on Excel

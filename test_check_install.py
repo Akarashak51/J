@@ -1,9 +1,11 @@
 """Tests for check_install.py  -  run:  python test_check_install.py"""
+from typing import Any
 import contextlib
 import io
 import os
 
-import check_install as ci
+import check_install as _ci
+ci: Any = _ci
 
 
 def test_current_files_pass_and_old_versions_are_caught():

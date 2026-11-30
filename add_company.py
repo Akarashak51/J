@@ -129,7 +129,7 @@ def main() -> int:
     if result == "duplicate":
         print(f"Already in {args.companies}: {entry['name']}")
         return 0
-    print(f"Added {entry['name']} to {args.companies}. Click 'Refresh now' (or run run_batch.py) to search it.")
+    print(f"Added {entry['name']} to {args.companies}. Press 'Run search' on the dashboard (or run run_batch.py) to search it.")
     return 0
 
 

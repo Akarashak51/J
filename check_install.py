@@ -12,17 +12,26 @@ import os
 import sys
 import time
 
-EXPECTED_JOB_AGENT = (0, 3, 2)
+EXPECTED_JOB_AGENT = (0, 4, 0)
 
 # (module/file, what it must contain, what that feature is)
 CHECKS = [
     ("job_agent", "fetch_ashby", "Ashby support"),
     ("job_agent", "requires_phd", "PhD rule and the fixed experience rule"),
     ("job_agent", "fetch_board_cached", "download-once board cache"),
-    ("run_batch", "refresh", "refresh button support"),
+    ("job_agent", "batch_eligibility", "graduation-year filter (2027 graduates)"),
+    ("job_agent", "greenhouse_apply_url", "direct Apply links"),
+    ("run_batch", "refresh", "search runner"),
     ("run_batch", "run_batch:progress", "progress counter"),
-    ("build_dashboard", "build_html:live", "live dashboard toolbar"),
-    ("dashboard_server", "create_app", "dashboard server"),
+    ("run_batch", "refresh:db_path", "remembering jobs in the database"),
+    ("run_batch", "refresh:on_progress", "the progress bar"),
+    ("dashboard_server", "normalize_settings", "choosing roles and experience on the dashboard"),
+    ("dashboard_server", "ROLE_GROUPS", "grouped role choices (Software / ECE / General)"),
+    ("job_store", "ingest_run", "job database (only new jobs are shown)"),
+    ("job_store", "set_status", "Applied / Save for later / Skip"),
+    ("job_store", "_migrate", "automatic upgrade of an older jobs.db"),
+    ("build_dashboard", "build_html:live", "dashboard page with settings panel"),
+    ("dashboard_server", "create_app:db_path", "dashboard server with job tracking"),
     ("add_company", "add_entry", "add_company helper"),
     ("triage_companies", "strict_name_match", "strict company-name matching"),
     ("triage_companies", "audit_cache", "--audit"),
@@ -62,6 +71,13 @@ def main() -> int:
         if not ok:
             problems.append(f"{module}.py is old (missing: {label})")
 
+    ds = loaded.get("dashboard_server")
+    if ds is not None and hasattr(ds, "create_app"):
+        wired = "rb.refresh(" in inspect.getsource(ds.create_app) and "def route_refresh" in inspect.getsource(ds.create_app)
+        print(f"[{'OK' if wired else 'EDITED'}] dashboard_server.py - the Run search button is wired to the real search")
+        if not wired:
+            problems.append("dashboard_server.py has been edited (the Run search button would fail)")
+
     print()
     for path, what in (("companies.json", "company list"), ("profile.json", "search settings")):
         try:
@@ -70,11 +86,18 @@ def main() -> int:
             print(f"[OK] {path} - {detail}")
         except (OSError, json.JSONDecodeError) as e:
             print(f"[!!] {path} - cannot read the {what}: {e}")
+    if "job_store" in loaded:
+        store = loaded["job_store"]
+        if os.path.exists("jobs.db"):
+            n = store.counts("jobs.db")
+            print(f"[OK] jobs.db - {sum(n.values())} jobs remembered: " + ", ".join(f"{v} {k}" for k, v in n.items()))
+        else:
+            print("[--] jobs.db - not created yet (your first search creates it)")
     try:
         age_h = (time.time() - os.path.getmtime("results.json")) / 3600
-        print(f"[OK] results.json - last updated {age_h:.1f} hours ago" + ("  (stale: click Refresh now)" if age_h > 24 else ""))
+        print(f"[OK] results.json - last updated {age_h:.1f} hours ago" + ("  (stale: press Run search)" if age_h > 24 else ""))
     except OSError:
-        print("[--] results.json - not created yet (click Refresh now)")
+        print("[--] results.json - not created yet (press Run search)")
 
     print()
     if problems:

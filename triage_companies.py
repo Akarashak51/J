@@ -36,6 +36,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import urlparse
 
@@ -377,12 +378,14 @@ def save_json_atomic(path: str, data) -> None:
 
 
 def run(rows: list[dict], cache_path: str, workers: int = 8, probe: bool = True, offline: bool = False,
-        retry_dead: bool = False, retry_other: bool = False, progress=print) -> list[dict]:
+        retry_dead: bool = False, retry_other: bool = False,
+        progress: Callable[[str], None] | None = print) -> list[dict]:
     cache = {} if offline else load_cache(cache_path)
     todo = [r for r in rows if r["original_url"] not in cache
             or (retry_dead and cache[r["original_url"]]["bucket"] in ("dead", "check_failed"))
             or (retry_other and cache[r["original_url"]]["bucket"] == "other_ats")]
-    progress(f"{len(rows)} companies | {len(rows) - len(todo)} already done | {len(todo)} to check")
+    say = progress or (lambda message: None)
+    say(f"{len(rows)} companies | {len(rows) - len(todo)} already done | {len(todo)} to check")
 
     def work(row):
         try:
@@ -400,7 +403,7 @@ def run(rows: list[dict], cache_path: str, workers: int = 8, probe: bool = True,
             done += 1
             if not offline and done % 50 == 0:
                 save_json_atomic(cache_path, cache)
-                progress(f"  ...{done}/{len(todo)}")
+                say(f"  ...{done}/{len(todo)}")
     if not offline:
         save_json_atomic(cache_path, cache)
     return [cache[r["original_url"]] for r in rows if r["original_url"] in cache]

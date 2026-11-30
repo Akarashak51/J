@@ -1,10 +1,13 @@
 """Offline tests for add_company.py  -  run:  python test_add_company.py"""
+from typing import Any
 import json
 import os
 import tempfile
 
-import job_agent as ja
-import add_company as ac
+import job_agent as _ja
+ja: Any = _ja
+import add_company as _ac
+ac: Any = _ac
 
 
 def test_parse_target():

@@ -1,7 +1,9 @@
 """Offline tests for job_agent.py  -  run:  python test_job_agent.py"""
+from typing import Any
 from datetime import datetime, timedelta, timezone
 
-import job_agent as ja
+import job_agent as _ja
+ja: Any = _ja
 
 NOW = datetime(2026, 10, 11, 12, 0, tzinfo=timezone.utc)
 
@@ -185,6 +187,7 @@ def test_workday_fetch_with_mock():
     assert titles == ["Software Developer", "Software Engineer"]      # old + senior dropped
     assert all(j.description.startswith("0-2 years") for j in jobs)
     assert all(j.url.startswith("https://x.wd1.myworkdayjobs.com/Site/job/") for j in jobs)
+    assert all(j.apply_url == j.url + "/apply" for j in jobs)                          # Workday: the /apply page
     assert jobs.seen == 4                                             # all postings counted, not just matches
     assert len(sent) > 1                                              # related terms searched too
     final = ja.filter_jobs(jobs, "Software Engineer", 2, 3)
@@ -193,7 +196,8 @@ def test_workday_fetch_with_mock():
 
 def test_ashby_adapter_and_url_detection():
     assert ja.detect_from_url("https://jobs.ashbyhq.com/openai") == {"ats": "ashby", "slug": "openai"}
-    assert ja.detect_from_url("https://jobs.ashbyhq.com/openai/abc-123")["slug"] == "openai"
+    deep = ja.detect_from_url("https://jobs.ashbyhq.com/openai/abc-123")
+    assert deep is not None and deep["slug"] == "openai"
     payload = {"apiVersion": "1", "jobs": [
         {"title": "Software Engineer", "location": "Bengaluru", "isListed": True, "employmentType": "FullTime",
          "publishedAt": (NOW - timedelta(hours=5)).isoformat(), "jobUrl": "https://jobs.ashbyhq.com/x/1",
@@ -322,6 +326,111 @@ def test_failed_board_is_remembered_within_a_batch():
         ja.ADAPTERS.clear()
         ja.ADAPTERS.update(saved)
         ja.clear_board_cache()
+
+
+BATCH_CASES = [
+    ("We are hiring 2027 graduates for this role.", False, "yes"),
+    ("Eligibility: B.Tech / BE 2025, 2026 and 2027 batch.", False, "yes"),
+    ("Open to 2025-2027 pass-outs.", False, "yes"),
+    ("Open to 2025 to 2027 graduates", False, "yes"),
+    ("Batch 2026-27 freshers welcome", False, "yes"),
+    ("2026 batch freshers only.", False, "no"),
+    ("Graduates of 2024 or 2025 may apply.", False, "no"),
+    ("Class of 2027 candidates.", False, "yes"),
+    ("Class of 2026 candidates.", False, "no"),
+    ("Expected graduation date between December 2026 and June 2027.", False, "yes"),
+    ("Expected graduation between December 2025 and June 2026.", False, "no"),
+    ("Graduating in 2027 or later", False, "yes"),
+    ("Graduating in 2026 or later", False, "yes"),
+    ("Graduating in 2028", False, "no"),
+    ("Open to final year students.", False, "yes"),
+    ("Open to pre-final year students only.", False, "no"),
+    ("Currently pursuing a Bachelor's degree. Summer internship.", True, "internship"),
+    ("Fresh graduates welcome. Strong Python skills.", False, "unspecified"),
+    ("Founded in 2015, we have grown since 2020. Copyright 2027.", False, "unspecified"),
+    ("Since 2019 our graduate programme has welcomed hundreds of freshers.", False, "unspecified"),
+    ("2026 batch only. Since 2019 our graduate programme has grown.", False, "no"),
+    ("We hired the class of 2019 graduates and now hire 2027 graduates.", False, "yes"),
+    ("", False, "unverified"),
+]
+
+
+def test_graduation_year_rule_on_realistic_phrasings():
+    for text, intern, want in BATCH_CASES:
+        got = ja.batch_eligibility("Software Engineer", text, 2027, intern)
+        assert got.status == want, (text, got)
+    r = ja.batch_eligibility("Software Engineer", "Apply now. We welcome 2025, 2026 and 2027 graduates. Great benefits.", 2027)
+    assert r.status == "yes" and "2025, 2026 and 2027 graduates" in r.note                # the deciding sentence is kept
+    assert ja.batch_eligibility("Software Engineer - New Grad 2027", "Join us.", 2027).status == "yes"
+    assert ja.batch_eligibility("Engineer", "2026 batch only", 2026).status == "yes"      # works for any graduation year
+    assert ja.batch_eligibility("Engineer", "2026 batch only", 2027).status == "no"
+
+
+def test_filter_keeps_only_jobs_open_to_the_graduation_year():
+    def job(title, desc, kind="full-time"):
+        return mk(title, desc=desc, hours_ago=5, job_type=kind)
+
+    jobs = [job("Software Engineer", "0-2 years. 2027 batch graduates welcome."),         # names 2027
+            job("Software Engineer", "0-2 years. 2026 batch only."),                       # other batch
+            job("Software Engineer", "0-2 years of experience."),                          # never says which batch
+            job("Software Engineer Intern", "Currently pursuing a degree.", "internship"),
+            job("Software Engineer", "")]                                                  # description could not be read
+    out = ja.filter_jobs(jobs, "Software Engineer", 2, 3, now=NOW, grad_year=2027)
+    assert [(j.batch, j.title) for j in out] == [("yes", "Software Engineer"), ("internship", "Software Engineer Intern"),
+                                                  ("unverified", "Software Engineer")]
+    assert "2027 batch" in out[0].batch_note
+    lenient = ja.filter_jobs(jobs, "Software Engineer", 2, 3, now=NOW, grad_year=2027, include_unspecified=True)
+    assert [j.batch for j in lenient] == ["yes", "internship", "unverified", "unspecified"]   # best matches first
+    assert len(ja.filter_jobs(jobs, "Software Engineer", 2, 3, now=NOW)) == 5                 # no year chosen: nothing filtered
+    assert {j.batch for j in ja.filter_jobs(jobs, "Software Engineer", 2, 3, now=NOW)} == {""}
+    assert [j.batch for j in ja.filter_jobs(jobs, "Software Engineer", 2, 3, now=NOW, grad_year=2026)][0] == "yes"
+
+
+def test_apply_links_for_every_portal():
+    assert ja.greenhouse_apply_url("https://boards.greenhouse.io/figma/jobs/1?gh_jid=1") == "https://boards.greenhouse.io/figma/jobs/1?gh_jid=1#app"
+    assert ja.greenhouse_apply_url("https://job-boards.greenhouse.io/x/jobs/1#old") == "https://job-boards.greenhouse.io/x/jobs/1#app"
+    assert ja.greenhouse_apply_url("https://stripe.com/jobs/search?gh_jid=9") == "https://stripe.com/jobs/search?gh_jid=9"   # company-hosted
+    ja.http_get_json = lambda url: {"jobs": [{"title": "SE", "absolute_url": "https://boards.greenhouse.io/x/jobs/1",
+                                              "first_published": "2026-10-16T05:00:00Z", "location": {"name": "Pune"}, "content": "<p>hi</p>"}]}
+    assert ja.fetch_greenhouse("x")[0].apply_url == "https://boards.greenhouse.io/x/jobs/1#app"
+    ja.http_get_json = lambda url: [{"text": "SE", "hostedUrl": "https://jobs.lever.co/x/1", "applyUrl": "https://jobs.lever.co/x/1/apply",
+                                     "createdAt": 1700000000000, "descriptionPlain": "d", "categories": {}},
+                                    {"text": "SE2", "hostedUrl": "https://jobs.lever.co/x/2", "createdAt": 1700000000000,
+                                     "descriptionPlain": "d", "categories": {}}]
+    lever = ja.fetch_lever("x")
+    assert [j.apply_url for j in lever] == ["https://jobs.lever.co/x/1/apply", "https://jobs.lever.co/x/2"]
+    ja.http_get_json = lambda url: {"jobs": [{"title": "A", "jobUrl": "https://jobs.ashbyhq.com/x/1", "applyUrl": "https://jobs.ashbyhq.com/x/1/application"},
+                                             {"title": "B", "jobUrl": "https://jobs.ashbyhq.com/x/2"}]}
+    assert [j.apply_url for j in ja.fetch_ashby("x")] == ["https://jobs.ashbyhq.com/x/1/application", "https://jobs.ashbyhq.com/x/2"]
+    j = mk("Software Engineer", desc="0-2 years", hours_ago=5)
+    assert j.apply_url == "" and ja.filter_jobs([j], "Software Engineer", 2, 3, now=NOW)[0].apply_url == j.url   # falls back to the job page
+
+
+def test_new_role_groups_find_their_own_titles():
+    pairs = [("VLSI Engineer", "RTL Design Engineer"), ("Design Verification Engineer", "Physical Design Engineer"),
+             ("Hardware Engineer", "PCB Design Engineer"), ("RF Engineer", "Wireless Engineer"), ("QA Engineer", "SDET"),
+             ("DevOps Engineer", "Site Reliability Engineer"), ("Graduate Engineer Trainee", "Management Trainee"),
+             ("Software Engineer", "Java Developer"), ("Network Engineer", "Telecom Engineer"),
+             ("Software Development Engineer", "Software Developer")]
+    for query, title in pairs:
+        assert ja.match_title(title, query) == "related", (query, title)
+    assert ja.match_title("Associate Software Engineer", "Software Engineer") == "exact"
+
+
+def test_new_role_groups_do_not_leak_into_each_other():
+    for query, title in [("Software Engineer", "RTL Design Engineer"), ("Software Engineer", "Test Engineer"),
+                         ("Software Engineer", "DevOps Engineer"), ("Embedded Engineer", "Network Engineer"),
+                         ("VLSI Engineer", "Software Developer"), ("Data Analyst", "VLSI Engineer"),
+                         ("Software Development Engineer", "QA Engineer"), ("Software Development Engineer", "Test Engineer"),
+                         ("Hardware Engineer", "Software Engineer"), ("RF Engineer", "Backend Developer")]:
+        assert ja.match_title(title, query) == "", (query, title)
+
+
+def test_one_word_roles_only_match_titles_containing_that_word():
+    assert ja.match_title("Financial Analyst II", "Analyst") == "exact"
+    assert ja.match_title("Data Scientist", "Analyst") == "" and ja.match_title("Machine Learning Engineer", "Analyst") == ""
+    assert ja.match_title("Hardware Intern", "Intern") == "exact" and ja.match_title("Internal Tools Engineer", "Intern") == ""
+    assert ja.match_title("Senior Analyst", "Analyst") == ""                                  # seniority is still refused
 
 
 def test_relative_date_boundary():

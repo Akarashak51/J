@@ -18,13 +18,16 @@ import json
 import os
 import sys
 import time
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict
 from datetime import datetime, timezone
 
 import job_agent as ja
+import job_store as store
 
-DEFAULT_PROFILE = {"roles": ["Software Engineer"], "max_exp": 2, "days": 3, "include_internships": True}
+DEFAULT_PROFILE = {"roles": ["Software Engineer"], "max_exp": 2, "days": 3, "include_internships": True,
+                   "grad_year": 2027, "include_unspecified_batch": False}
 
 
 def load_json(path: str):
@@ -46,10 +49,13 @@ def run_one(entry: dict, role: str, profile: dict) -> dict:
         max_exp = int(profile.get("max_exp", 2))
         days = int(profile.get("days", 3))
         include = bool(profile.get("include_internships", True))
+        raw_year = profile.get("grad_year")
+        grad_year = int(raw_year) if raw_year not in (None, "", 0) else None     # None = do not filter by graduation year
+        unspecified = bool(profile.get("include_unspecified_batch", False))
         if entry.get("url"):
-            res = ja.search_url(entry["url"], role, max_exp, days, include)
+            res = ja.search_url(entry["url"], role, max_exp, days, include, grad_year, unspecified)
         elif entry.get("slug"):
-            res = ja.search_company(entry["slug"], role, max_exp, days, include)
+            res = ja.search_company(entry["slug"], role, max_exp, days, include, grad_year, unspecified)
         else:
             res = {"status": "unreachable", "reason": "entry needs a 'slug' or a 'url'", "jobs": []}
     except Exception as e:  # one bad company must not stop the whole run
@@ -64,17 +70,23 @@ def _elapsed(start: float) -> str:
     return f"{seconds // 60}m{seconds % 60:02d}s"
 
 
-def run_batch(companies: list[dict], profile: dict, workers: int = 4, progress=print) -> list[dict]:
+def run_batch(companies: list[dict], profile: dict, workers: int = 4,
+              progress: Callable[[str], None] | None = print,
+              on_progress: Callable[[int, int], None] | None = None) -> list[dict]:
     ja.clear_board_cache()                      # every batch starts with fresh downloads
     pairs = [(c, r) for r in profile["roles"] for c in companies]
     results: list = [None] * len(pairs)
     start = time.time()
+    if on_progress:
+        on_progress(0, len(pairs))                         # lets the dashboard show "0 of N" straight away
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         futures = {pool.submit(run_one, c, r, profile): i for i, (c, r) in enumerate(pairs)}
         done = 0
         for fut in as_completed(futures):
             results[futures[fut]] = fut.result()           # run_one never raises, and the order stays stable
             done += 1
+            if on_progress:
+                on_progress(done, len(pairs))
             if progress and (done % 25 == 0 or done == len(pairs)):
                 progress(f"  ...{done}/{len(pairs)} searches done ({_elapsed(start)})")
     return results
@@ -89,18 +101,29 @@ def serialise(results: list[dict], profile: dict) -> dict:
     return {"generated_at": datetime.now(timezone.utc).isoformat(), "profile": profile, "results": out}
 
 
-def refresh(companies_path: str, profile_path: str, out_path: str, workers: int = 4) -> dict:
-    """Run the whole search and save results.json safely (used by the dashboard server)."""
+def store_run(db_path: str, data: dict, say: Callable[[str], None] = print) -> dict:
+    """Put a finished run into the job database and say what happened."""
+    s = store.ingest_run(db_path, data)
+    say(f"Database {db_path}: {s['new']} new job(s), {s['found'] - s['new']} already known, "
+        f"{s['archived']} earlier job(s) filed as 'seen', {s['total']} stored in total")
+    return s
+
+
+def refresh(companies_path: str, profile_path: str, out_path: str, workers: int = 4,
+            db_path: str | None = None, on_progress: Callable[[int, int], None] | None = None) -> dict:
+    """Run the whole search, save results.json safely, and remember the jobs (used by the dashboard server)."""
     companies = load_json(companies_path)
     try:
         profile = {**DEFAULT_PROFILE, **load_json(profile_path)}
     except (OSError, json.JSONDecodeError):
         profile = dict(DEFAULT_PROFILE)
-    data = serialise(run_batch(companies, profile, workers), profile)
+    data = serialise(run_batch(companies, profile, workers, on_progress=on_progress), profile)
     tmp = out_path + ".tmp"                      # write aside, then swap: a crash never leaves half a file
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
     os.replace(tmp, out_path)
+    if db_path:
+        store_run(db_path, data)
     return data
 
 
@@ -111,9 +134,10 @@ def print_summary(results: list[dict], profile: dict) -> None:
         print(f"\n=== {role}: {len(jobs)} job(s) in the last {profile['days']} days ===")
         for company, j in jobs:
             exp = j.experience + (", description not read" if j.experience == "unspecified" and not j.description else "")
-            print(f"  * {company}: {j.title}  [{j.match}] [{j.job_type}] [exp: {exp}]")
+            batch = f" [batch: {j.batch}]" if j.batch else ""
+            print(f"  * {company}: {j.title}  [{j.match}] [{j.job_type}] [exp: {exp}]{batch}")
             print(f"      {j.location or 'location n/a'} | {ja.age_text(j)}")
-            print(f"      {j.url}")
+            print(f"      apply: {j.apply_url or j.url}")
             if j.note:
                 print(f"      note: {j.note}")
         quiet = [r["company"] for r in rows if r["status"] == "no_role"]
@@ -130,6 +154,8 @@ def main() -> int:
     p.add_argument("--profile", default="profile.json")
     p.add_argument("--out", default="results.json")
     p.add_argument("--workers", type=int, default=4, help="parallel searches (default 4)")
+    p.add_argument("--db", default="jobs.db", help="job database file (default jobs.db)")
+    p.add_argument("--no-db", action="store_true", help="do not remember the jobs")
     args = p.parse_args()
 
     try:
@@ -148,9 +174,16 @@ def main() -> int:
     results = run_batch(companies, profile, args.workers)
     print_summary(results, profile)
 
+    data = serialise(results, profile)
     with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(serialise(results, profile), f, indent=2, ensure_ascii=False)
+        json.dump(data, f, indent=2, ensure_ascii=False)
     print(f"\nSaved {args.out}")
+    if not args.no_db:
+        try:
+            store_run(args.db, data)
+        except Exception as e:                      # results.json is already saved; say what went wrong
+            print(f"Could not update {args.db}: {type(e).__name__}: {e}")
+            return 1
     return 0
 
 

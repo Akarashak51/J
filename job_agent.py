@@ -25,9 +25,10 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlparse
 from dataclasses import dataclass, asdict, replace
+from typing import NamedTuple
 from datetime import datetime, timedelta, timezone
 
-__version__ = "0.3.2"
+__version__ = "0.4.0"
 
 USER_AGENT = "Mozilla/5.0 (JobAgent/0.1; personal fresher job search)"
 TIMEOUT = 15
@@ -52,6 +53,9 @@ class Job:
     experience: str = ""        # "fit" | "unspecified"
     note: str = ""              # why something could not be read (shown in report)
     min_years: int | None = None  # years of experience the posting asks for, if it says
+    apply_url: str = ""         # direct link to the application (falls back to url)
+    batch: str = ""             # graduation-year check: "yes" | "internship" | "unverified" | "unspecified"
+    batch_note: str = ""        # the sentence from the posting that decided it
 
 
 # --------------------------------------------------------------------------
@@ -60,20 +64,44 @@ class Job:
 
 ROLE_FAMILIES = {
     "software": [
-        "software engineer", "software developer", "sde", "sde 1", "sde i",
+        "software engineer", "software developer", "sde", "sde 1", "sde i", "software development engineer",
         "full stack developer", "full stack engineer", "fullstack developer",
         "backend developer", "backend engineer", "frontend developer",
         "frontend engineer", "application developer", "associate software engineer",
         "member of technical staff", "programmer analyst", "web developer",
+        "java developer", "python developer", "mobile developer", "android developer", "ios developer",
     ],
     "embedded": [
-        "embedded engineer", "firmware engineer",
-        "iot engineer", "hardware engineer", "electronics engineer",
-        "graduate engineer trainee", "embedded developer", "systems engineer",
+        "embedded engineer", "firmware engineer", "iot engineer", "embedded developer",
+    ],
+    "chip_design": [
+        "vlsi engineer", "rtl design engineer", "design verification engineer", "verification engineer",
+        "physical design engineer", "analog design engineer", "digital design engineer", "asic engineer",
+        "fpga engineer", "dft engineer", "layout engineer",
+    ],
+    "hardware": [
+        "hardware engineer", "electronics engineer", "pcb design engineer", "board design engineer",
+        "validation engineer", "power electronics engineer", "semiconductor engineer",
+    ],
+    "comms": [
+        "rf engineer", "wireless engineer", "network engineer", "telecom engineer",
+        "signal processing engineer", "communications engineer",
+    ],
+    "qa": [
+        "qa engineer", "test engineer", "quality engineer", "automation engineer", "sdet",
+        "quality assurance engineer",
+    ],
+    "devops": [
+        "devops engineer", "site reliability engineer", "sre", "cloud engineer", "platform engineer",
+        "infrastructure engineer",
     ],
     "data": [
         "data analyst", "data scientist", "data engineer", "machine learning engineer",
         "ml engineer", "ai engineer", "business analyst",
+    ],
+    "trainee": [
+        "graduate engineer trainee", "graduate trainee", "management trainee", "trainee engineer",
+        "associate engineer", "graduate engineer",
     ],
 }
 
@@ -103,7 +131,10 @@ def has_seniority(title_n: str) -> bool:
 
 
 def families_for_query(query_n: str) -> list[str]:
-    """Families whose aliases overlap with the user's query."""
+    """Families whose aliases overlap with the user's query.
+    A one-word query ('Analyst', 'Intern', 'Trainee') is too broad to expand: it matches titles containing that word only."""
+    if len(query_n.split()) < 2:
+        return []
     found = []
     for fam, aliases in ROLE_FAMILIES.items():
         if any(has_phrase(query_n, a) or has_phrase(a, query_n) for a in aliases):
@@ -223,6 +254,87 @@ def classify_experience(title: str, description: str, max_exp: int) -> str:
 
 
 # --------------------------------------------------------------------------
+# 3b. Graduation year: "is a 2027 graduate allowed to apply?"
+# --------------------------------------------------------------------------
+
+class BatchResult(NamedTuple):
+    status: str      # "yes" | "no" | "internship" | "unverified" | "unspecified"
+    note: str        # the part of the posting that decided it
+
+
+GRAD_CONTEXT_RE = re.compile(
+    r"graduat|batch|pass[- ]?outs?|class of|cohort|new grad|campus|final[- ]year|alumni|"
+    r"degree completion|expected to complete", re.IGNORECASE)
+YEAR_SHORT_RANGE_RE = re.compile(r"\b(20[2-3]\d)\s*[-\u2013/]\s*([2-3]\d)\b")           # "2026-27" -> "2026-2027"
+YEAR_CHAIN_RE = re.compile(
+    r"\b20[2-3]\d\b(?:\s*(?:,|/|&|\u2013|\u2014|-|\bto\b|\band\b|\bor\b)\s*\b20[2-3]\d\b)*", re.IGNORECASE)
+OPEN_ENDED_RE = re.compile(r"\s*(?:(?:or|and)\s+(?:later|after|beyond)|onwards?|\+)", re.IGNORECASE)
+FINAL_YEAR_RE = re.compile(r"(?<!pre-)(?<!pre )(?<!pre)final[- ]year", re.IGNORECASE)
+PRE_FINAL_RE = re.compile(r"pre[- ]?final|penultimate|\b(?:3rd|third|2nd|second)[- ]year\b", re.IGNORECASE)
+
+
+def _expand_years(chain: str) -> set[int]:
+    """'2025, 2026 and 2027' -> {2025, 2026, 2027};  '2025-2027' or '2025 to 2027' -> {2025, 2026, 2027}."""
+    years: set[int] = set()
+    previous: int | None = None
+    ranged = False
+    for token in re.findall(r"20[2-3]\d|\bto\b|[-\u2013\u2014]", chain, re.IGNORECASE):
+        if token.isdigit():
+            year = int(token)
+            if ranged and previous is not None and 0 <= year - previous <= 12:
+                years.update(range(previous, year + 1))
+            else:
+                years.add(year)
+            previous, ranged = year, False
+        else:
+            ranged = True
+    return years
+
+
+def _snippet(text: str, start: int, end: int, margin: int = 80) -> str:
+    left, right = max(0, start - margin), min(len(text), end + margin)
+    piece = " ".join(text[left:right].split())
+    return ("..." if left > 0 else "") + piece + ("..." if right < len(text) else "")
+
+
+def batch_eligibility(title: str, description: str, grad_year: int, is_internship: bool = False) -> BatchResult:
+    """Can someone graduating in `grad_year` apply?
+    yes         the posting names that graduation year (also ranges like 2025-2027, '2027 or later', final-year students)
+    no          the posting names only OTHER graduation years (or pre-final-year students only)
+    internship  an internship that names no graduation year (internships are open to students)
+    unverified  the description could not be read, so nothing can be said
+    unspecified a full-time job that names no graduation year"""
+    text = YEAR_SHORT_RANGE_RE.sub(lambda m: f"{m.group(1)}-20{m.group(2)}", f"{title}. {description}".strip())
+    groups: list[tuple[set[int], int, int]] = []
+    for m in YEAR_CHAIN_RE.finditer(text):
+        window = text[max(0, m.start() - 80):m.end() + 80]
+        if not GRAD_CONTEXT_RE.search(window):
+            continue                                      # a year that is not about graduation (founded 2015, (c) 2026 ...)
+        years = _expand_years(m.group(0))
+        if years and OPEN_ENDED_RE.match(text, m.end()):
+            years |= set(range(max(years), 2036))         # "2027 or later"
+        groups.append((years, m.start(), m.end()))
+    for years, start, end in groups:
+        if grad_year in years:
+            return BatchResult("yes", _snippet(text, start, end))
+    recent = [g for g in groups if max(g[0]) >= 2024]      # "our graduate programme since 2019" is history, not a restriction
+    if recent:
+        _, start, end = recent[0]
+        return BatchResult("no", _snippet(text, start, end))
+    final_year = FINAL_YEAR_RE.search(text)
+    if final_year:
+        return BatchResult("yes", _snippet(text, final_year.start(), final_year.end()))
+    pre_final = PRE_FINAL_RE.search(text)
+    if pre_final:
+        return BatchResult("no", _snippet(text, pre_final.start(), pre_final.end()))
+    if is_internship:
+        return BatchResult("internship", "")
+    if not description.strip():
+        return BatchResult("unverified", "")
+    return BatchResult("unspecified", "")
+
+
+# --------------------------------------------------------------------------
 # 4. Portal adapters
 # --------------------------------------------------------------------------
 
@@ -281,6 +393,12 @@ def parse_iso(value: str | None) -> datetime | None:
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
+def greenhouse_apply_url(url: str) -> str:
+    """On Greenhouse-hosted pages '#app' jumps to the application form; company-hosted pages keep their own link."""
+    host = urlparse(url).netloc.lower()
+    return url.split("#")[0] + "#app" if host.endswith("greenhouse.io") else url
+
+
 def fetch_greenhouse(slug: str) -> list[Job]:
     data = http_get_json(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true")
     jobs = []
@@ -298,6 +416,7 @@ def fetch_greenhouse(slug: str) -> list[Job]:
             posted=posted,
             date_kind=kind,
             description=strip_html(j.get("content", "")),
+            apply_url=greenhouse_apply_url(j.get("absolute_url", "")),
         ))
     return jobs
 
@@ -326,6 +445,7 @@ def fetch_lever(slug: str) -> list[Job]:
             posted=posted,
             date_kind="published" if posted else "unknown",
             description=j.get("descriptionPlain") or strip_html(j.get("description", "")),
+            apply_url=j.get("applyUrl") or j.get("hostedUrl", ""),
         )
         if is_intern(cats.get("commitment", "") or ""):
             job.job_type = "internship"
@@ -349,6 +469,7 @@ def fetch_ashby(slug: str) -> list[Job]:
             posted=posted,
             date_kind="published" if posted else "unknown",
             description=j.get("descriptionPlain") or strip_html(j.get("descriptionHtml", "")),
+            apply_url=j.get("applyUrl") or j.get("jobUrl") or "",
         )
         if str(j.get("employmentType", "")).lower() == "intern":
             job.job_type = "internship"
@@ -423,7 +544,7 @@ def fetch_workday(host: str, tenant: str, site: str, role: str, days: int,
                     location=item.get("locationsText", ""),
                     url=f"https://{host}/{site}{path}", source="workday",
                     posted=posted, date_kind="relative" if posted else "unknown",
-                    description=""), path))
+                    description="", apply_url=f"https://{host}/{site}{path}/apply"), path))
             if len(postings) < 20:
                 break
             time.sleep(REQUEST_DELAY)
@@ -489,8 +610,12 @@ def fetch_board_cached(name: str, slug: str) -> list[Job]:
 # 5. Filtering + ranking
 # --------------------------------------------------------------------------
 
+BATCH_ORDER = {"yes": 0, "internship": 1, "unverified": 2, "unspecified": 3, "": 4}
+
+
 def filter_jobs(jobs: list[Job], role: str, max_exp: int, days: int,
-                include_internships: bool = True, now: datetime | None = None) -> list[Job]:
+                include_internships: bool = True, now: datetime | None = None,
+                grad_year: int | None = None, include_unspecified: bool = False) -> list[Job]:
     now = now or datetime.now(timezone.utc)
     cutoff = now - timedelta(days=days)
     kept = []
@@ -512,12 +637,21 @@ def filter_jobs(jobs: list[Job], role: str, max_exp: int, days: int,
                     continue
             elif job.posted < cutoff:
                 continue
+        if grad_year is not None:
+            batch = batch_eligibility(job.title, job.description, grad_year, job.job_type == "internship")
+            if batch.status == "no":
+                continue                                      # names only other graduation years
+            if batch.status == "unspecified" and not include_unspecified:
+                continue                                      # full-time job that never says which batch
+            job.batch, job.batch_note = batch.status, batch.note
         job.match, job.experience = m, exp
         job.min_years = min_years_required(f"{job.title}. {job.description}")
+        job.apply_url = job.apply_url or job.url
         kept.append(job)
 
     far_past = datetime.min.replace(tzinfo=timezone.utc)
     kept.sort(key=lambda j: (
+        BATCH_ORDER.get(j.batch, 4),              # jobs that name your graduation year first
         j.match != "exact",                       # exact first
         j.posted is None,                         # known dates before unknown
         -(j.posted or far_past).timestamp(),      # newest first
@@ -530,7 +664,8 @@ def filter_jobs(jobs: list[Job], role: str, max_exp: int, days: int,
 # --------------------------------------------------------------------------
 
 def _run_search(label: str, fetchers: list, role: str, max_exp: int, days: int,
-                include_internships: bool, not_found_msg: str) -> dict:
+                include_internships: bool, not_found_msg: str,
+                grad_year: int | None = None, include_unspecified: bool = False) -> dict:
     all_jobs, reached, errors, scanned = [], False, [], 0
     for name, fetch in fetchers:
         try:
@@ -545,21 +680,25 @@ def _run_search(label: str, fetchers: list, role: str, max_exp: int, days: int,
     if not reached:
         return {"company": label, "status": "unreachable",
                 "reason": "; ".join(errors) if errors else not_found_msg, "jobs": []}
-    matches = filter_jobs(all_jobs, role, max_exp, days, include_internships)
+    matches = filter_jobs(all_jobs, role, max_exp, days, include_internships,
+                          grad_year=grad_year, include_unspecified=include_unspecified)
     return {"company": label, "status": "found" if matches else "no_role",
             "scanned": scanned, "jobs": matches}
 
 
 def search_company(slug: str, role: str, max_exp: int, days: int,
-                   include_internships: bool = True) -> dict:
+                   include_internships: bool = True, grad_year: int | None = None,
+                   include_unspecified: bool = False) -> dict:
     """Try Greenhouse and Lever using a company slug."""
     fetchers = [(n, (lambda n=n: fetch_board_cached(n, slug))) for n in ADAPTERS]
     return _run_search(slug, fetchers, role, max_exp, days, include_internships,
-                       "not found on Greenhouse, Lever or Ashby - paste its careers page link with --url instead")
+                       "not found on Greenhouse, Lever or Ashby - paste its careers page link with --url instead",
+                       grad_year=grad_year, include_unspecified=include_unspecified)
 
 
 def search_url(url: str, role: str, max_exp: int, days: int,
-               include_internships: bool = True) -> dict:
+               include_internships: bool = True, grad_year: int | None = None,
+               include_unspecified: bool = False) -> dict:
     """Detect the portal from a careers page link, then search it."""
     d = detect_from_url(url)
     if d is None:
@@ -572,7 +711,8 @@ def search_url(url: str, role: str, max_exp: int, days: int,
         label = f"{d['slug']} ({d['ats']})"
         fetchers = [(d["ats"], lambda: fetch_board_cached(d["ats"], d["slug"]))]
     return _run_search(label, fetchers, role, max_exp, days, include_internships,
-                       "careers site not found - check the link")
+                       "careers site not found - check the link",
+                       grad_year=grad_year, include_unspecified=include_unspecified)
 
 
 # --------------------------------------------------------------------------

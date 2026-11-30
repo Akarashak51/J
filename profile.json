@@ -1,6 +1,24 @@
 {
-  "roles": ["Software Engineer", "Embedded Engineer"],
-  "max_exp": 2,
-  "days": 3,
-  "include_internships": true
+  "roles": [
+    "Software Engineer",
+    "Software Developer",
+    "Associate Software Engineer",
+    "Full Stack Developer",
+    "Backend Developer",
+    "Frontend Developer",
+    "Web Developer",
+    "Python Developer",
+    "DevOps Engineer",
+    "Cloud Engineer",
+    "Site Reliability Engineer",
+    "QA Engineer",
+    "Data Engineer",
+    "Data Analyst",
+    "Data Scientist"
+  ],
+  "max_exp": 0,
+  "days": 1,
+  "include_internships": true,
+  "grad_year": 2027,
+  "include_unspecified_batch": true
 }
