@@ -15,6 +15,7 @@ Options:
 """
 
 import argparse
+import hmac
 import json
 import os
 import threading
@@ -186,7 +187,22 @@ def create_app(companies_path="companies.json", profile_path="profile.json",
     def from_this_computer() -> bool:
         """Refuse clicks that come from another website (a page cannot read this one, but it could try to press buttons)."""
         origin = request.headers.get("Origin")
-        return not origin or urlparse(origin).hostname in ("127.0.0.1", "localhost")
+        if not origin:
+            return True
+        host = urlparse(origin).hostname
+        # localhost, or the same site that served this page (needed when hosted, e.g. on Render)
+        return host in ("127.0.0.1", "localhost") or host == request.host.split(":")[0]
+
+    @app.before_request
+    def require_password():
+        """Optional: if DASHBOARD_PASSWORD is set (hosted use), ask for it via HTTP Basic auth."""
+        pw = os.environ.get("DASHBOARD_PASSWORD")
+        if not pw:
+            return None
+        auth = request.authorization
+        if auth and hmac.compare_digest(auth.password or "", pw):
+            return None
+        return Response("Login required", 401, {"WWW-Authenticate": 'Basic realm="Dashboard"'})
 
     @app.get("/")
     def route_index():
@@ -290,9 +306,11 @@ def main() -> int:
                 app.trigger()                          # type: ignore[attr-defined]
         threading.Thread(target=loop, daemon=True).start()
 
-    print(f"Dashboard: http://127.0.0.1:{args.port}   (Ctrl+C to stop)")
-    # 127.0.0.1 only: this tool is private to your computer, not exposed to your network.
-    app.run(host="127.0.0.1", port=args.port, debug=False)
+    # Hosted (Render etc.) sets PORT: listen on all interfaces. Locally, stay private on 127.0.0.1.
+    port = int(os.environ.get("PORT", args.port))
+    host = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
+    print(f"Dashboard: http://{host}:{port}   (Ctrl+C to stop)")
+    app.run(host=host, port=port, debug=False)
     return 0
 
 
