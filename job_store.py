@@ -163,7 +163,8 @@ def ingest_run(db_path: str, data: dict) -> dict:
                 roles = sorted(set(json.loads(row["roles"] or "[]")) | set(j["roles"]))
                 con.execute(
                     "UPDATE jobs SET title=?, location=?, url=?, source=?, job_type=?, match=?, experience=?, "
-                    "min_years=?, date_kind=?, posted=?, description=?, note=?, apply_url=?, batch=?, batch_note=?, "
+                    "min_years=?, date_kind=?, posted=?, description=COALESCE(NULLIF(?, ''), description), note=?, "
+                    "apply_url=?, batch=?, batch_note=?, "
                     "roles=?, last_seen=?, "
                     "last_run=?, times_seen=times_seen+1 WHERE job_key=?",
                     fields + (json.dumps(roles), stamp, run_id, j["job_key"]))
@@ -252,6 +253,29 @@ def load_jobs(db_path: str) -> list[dict]:
         j["age_text"] = age_text(j["posted"], j["date_kind"])
         jobs.append(j)
     return jobs
+
+
+def get_job(db_path: str, key: str) -> dict | None:
+    """One stored job INCLUDING its full description (load_jobs leaves the long text out)."""
+    if not os.path.exists(db_path):
+        return None
+    with closing(connect(db_path)) as con:
+        row = con.execute("SELECT * FROM jobs WHERE job_key=?", (key,)).fetchone()
+    if row is None:
+        return None
+    job = dict(row)
+    job["roles"] = json.loads(job["roles"] or "[]")
+    for field in ("description", "batch", "batch_note", "note"):
+        job[field] = job.get(field) or ""
+    job["apply_url"] = job.get("apply_url") or job["url"]
+    job["age_text"] = age_text(job["posted"], job["date_kind"])
+    return job
+
+
+def set_description(db_path: str, key: str, text: str) -> None:
+    """Save a description that was fetched on demand, so it is only fetched once."""
+    with closing(connect(db_path)) as con, con:
+        con.execute("UPDATE jobs SET description=? WHERE job_key=?", (text, key))
 
 
 def counts(db_path: str) -> dict:

@@ -433,6 +433,73 @@ def test_one_word_roles_only_match_titles_containing_that_word():
     assert ja.match_title("Senior Analyst", "Analyst") == ""                                  # seniority is still refused
 
 
+def test_job_descriptions_keep_their_paragraphs_and_bullets():
+    html_in = ("&lt;h2&gt;What you&amp;#39;ll do&lt;/h2&gt;&lt;p&gt;Build things &amp;amp; ship them.&lt;/p&gt;"
+               "&lt;ul&gt;&lt;li&gt;Write Python&lt;/li&gt;&lt;li&gt;Review code&lt;br/&gt;daily&lt;/li&gt;&lt;/ul&gt;"
+               "&lt;p&gt;Fresh&amp;nbsp;grads welcome&lt;/p&gt;&lt;script&gt;alert(1)&lt;/script&gt;")
+    text = ja.html_to_text(html_in)                                   # Greenhouse sends it escaped, like this
+    assert text == "What you'll do\n\nBuild things & ship them.\n\n\u2022 Write Python\n\u2022 Review code\ndaily\n\nFresh grads welcome"
+    assert "alert" not in text and "<" not in text
+    assert ja.html_to_text("<p>a</p>\n\n\n\n<p>b</p>") == "a\n\nb"            # never more than one blank line
+    assert ja.html_to_text(None) == "" and ja.html_to_text("") == ""
+
+
+def test_lever_description_includes_the_requirement_lists():
+    posting = {"descriptionPlain": "About the role.", "lists": [
+        {"text": "What you'll do", "content": "<li>Build APIs</li><li>Write tests</li>"},
+        {"text": "Requirements", "content": "<li>4+ years of experience</li><li>Python</li>"}],
+        "additionalPlain": "We welcome 2027 graduates."}
+    text = ja.lever_full_text(posting)
+    assert text == ("About the role.\n\nWhat you'll do\n\u2022 Build APIs\n\u2022 Write tests\n\n"
+                    "Requirements\n\u2022 4+ years of experience\n\u2022 Python\n\nWe welcome 2027 graduates.")
+    assert ja.min_years_required(text) == 4 and ja.batch_eligibility("Engineer", text, 2027).status == "yes"   # now visible to the rules
+    assert ja.lever_full_text({"description": "<p>Only html</p>"}) == "Only html"
+    assert ja.lever_full_text({}) == ""
+
+
+def test_the_rules_give_the_same_verdicts_on_a_formatted_multi_line_description():
+    jd = ("<p>NVIDIA has been transforming computer graphics for more than 25 years.</p><h3>What We Need To See</h3>"
+          "<ul><li>BS/MS in Computer Science, or equivalent experience.</li><li>4+ years developing production software.</li></ul>"
+          "<h3>Ways To Stand Out</h3><ul><li>1 year of Rust.</li></ul><p>We welcome 2025, 2026 and 2027 graduates.</p>")
+    text = ja.html_to_text(jd)
+    assert "\n" in text and ja.min_years_required(text) == 4
+    assert ja.classify_experience("Software Engineer", text, 2) == "reject"
+    assert ja.batch_eligibility("Software Engineer", text, 2027).status == "yes"
+
+
+def test_workday_description_on_demand():
+    assert ja.workday_detail_url("https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Title_JR1") == \
+        "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Title_JR1"
+    assert ja.workday_detail_url("https://x.wd1.myworkdayjobs.com/en-US/Careers/job/Pune/Dev_R2").endswith("/cxs/x/Careers/job/Pune/Dev_R2")
+    for bad in ("https://boards.greenhouse.io/x/jobs/1", "https://x.wd1.myworkdayjobs.com/OnlySite"):
+        try:
+            ja.workday_detail_url(bad)
+            raise AssertionError("should have refused " + bad)
+        except ja.PortalError:
+            pass
+    seen = []
+    ja.http_get_json = lambda url: seen.append(url) or {"jobPostingInfo": {"jobDescription": "<p>Hello</p><ul><li>One</li></ul>"}}
+    assert ja.fetch_workday_description("https://x.wd1.myworkdayjobs.com/Careers/job/Pune/Dev_R2") == "Hello\n\n\u2022 One"
+    assert seen == ["https://x.wd1.myworkdayjobs.com/wday/cxs/x/Careers/job/Pune/Dev_R2"]
+
+
+def test_experience_is_read_from_the_whole_jd_in_every_wording():
+    f = lambda jd, mx=2: ja.classify_experience("Software Engineer", jd, mx)
+    for jd in ("Requires three years of experience.", "Minimum five (5) years of relevant experience.",
+               "3 to 5 years experience needed", "At least 3+ yrs of experience in Java.", "Experience: 5-8 years",
+               "You bring 36 months of experience."):
+        assert f(jd) == "reject", jd                                              # words, ranges, months: all above 2 years
+    for jd in ("0-2 years of experience", "Up to 2 years of experience preferred", "Up to three years of experience", "1 to 2 years experience", "2 to 4 years experience (a minimum of 2 qualifies)",
+               "18 months of experience", "Freshers can apply.", "No prior experience required.", "Open to recent graduates and entry-level candidates.",
+               "Zero years of experience is fine."):
+        assert f(jd, 3 if "three" in jd else 2) == "fit", jd
+    assert f("We build great products. Join our team.") == "unspecified"          # nothing about experience anywhere: still shown
+    assert f("Six month internship. Notice period of 3 months. 12 months contract.") == "unspecified"   # durations are not requirements
+    assert ja.min_years_required("Experience in Python: five years") == 5 and ja.min_years_required("up to 2 years of experience") == 0
+    assert f("Responsibilities: build APIs. ... Minimum requirements: 4 years of experience. ... Preferred: 1 year of Rust.") == "reject"
+    assert ja.classify_experience("Graduate Trainee", "3+ years of experience", 2) == "fit"           # a fresher title still wins
+
+
 def test_relative_date_boundary():
     j = mk("Software Engineer", hours_ago=72)
     j.date_kind = "relative"

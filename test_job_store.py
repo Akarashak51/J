@@ -183,6 +183,31 @@ def test_apply_link_and_graduation_verdict_are_stored_and_exported():
         assert {"apply_url", "batch", "batch_note"} <= set(rows[0]) and rows[0]["apply_url"]
 
 
+def test_one_job_can_be_read_back_with_its_full_description():
+    with tempfile.TemporaryDirectory() as tmp:
+        db = os.path.join(tmp, "jobs.db")
+        jd = "About the role.\n\n\u2022 Write Python\n\u2022 Review code"
+        js.ingest_run(db, run(("A", "Software Engineer", [job("With JD", "https://a.com/1", description=jd, apply_url="https://a.com/1/apply"),
+                                                           job("No JD", "https://a.com/2", description="")])))
+        keys = {j["title"]: j["job_key"] for j in js.load_jobs(db)}
+        full = js.get_job(db, keys["With JD"])
+        assert full is not None and full["description"] == jd                                   # line breaks and bullets survive storage
+        assert full["apply_url"] == "https://a.com/1/apply" and full["roles"] == ["Software Engineer"] and full["age_text"]
+        assert "description" not in js.load_jobs(db)[0]                                          # the page data stays small
+        assert js.get_job(db, "nope") is None and js.get_job(os.path.join(tmp, "missing.db"), "x") is None
+        none = js.get_job(db, keys["No JD"])
+        assert none is not None and none["description"] == "" and none["apply_url"] == "https://a.com/2"
+        js.set_description(db, keys["No JD"], "Fetched later")
+        filled = js.get_job(db, keys["No JD"])
+        assert filled is not None and filled["description"] == "Fetched later"
+        js.ingest_run(db, run(("A", "Software Engineer", [job("No JD", "https://a.com/2", description="")])))   # seen again, still unread
+        again = js.get_job(db, keys["No JD"])
+        assert again is not None and again["description"] == "Fetched later"                      # an unread sighting never erases a saved JD
+        js.ingest_run(db, run(("A", "Software Engineer", [job("No JD", "https://a.com/2", description="Updated text")])))
+        updated = js.get_job(db, keys["No JD"])
+        assert updated is not None and updated["description"] == "Updated text"                   # but a real new text replaces it
+
+
 def test_jobs_that_name_your_graduation_year_come_first():
     with tempfile.TemporaryDirectory() as tmp:
         db = os.path.join(tmp, "jobs.db")

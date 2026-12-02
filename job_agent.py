@@ -28,7 +28,7 @@ from dataclasses import dataclass, asdict, replace
 from typing import NamedTuple
 from datetime import datetime, timedelta, timezone
 
-__version__ = "0.4.0"
+__version__ = "0.5.1"
 
 USER_AGENT = "Mozilla/5.0 (JobAgent/0.1; personal fresher job search)"
 TIMEOUT = 15
@@ -169,10 +169,30 @@ FRESHER_KEYWORDS = [
     "0 2 years", "0 1 years", "0 to 2 years",
 ]
 
+NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+                "nine": 9, "ten": 10, "eleven": 11, "twelve": 12}
+_NUM = r"(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)"
+# "3+ years", "2-4 yrs", "five (5) years", "two to three years", "18 months"
 YEARS_RE = re.compile(
-    r"(\d{1,2})\s*(?:\+|plus)?\s*(?:-|–|to)?\s*(\d{1,2})?\s*\+?\s*(?:years?|yrs?)\b",
-    re.IGNORECASE,
-)
+    rf"\b{_NUM}\s*(?:\(\d{{1,2}}\)\s*)?(?:\+|plus)?\s*(?:(?:-|\u2013|to)\s*{_NUM}\s*\+?\s*)?(years?|yrs?|months?)\b",
+    re.IGNORECASE)
+UP_TO_RE = re.compile(r"(?:up\s*to|upto|maximum(?:\s+of)?|max\.?|less\s+than|under|below|within)\s*$", re.IGNORECASE)
+
+
+def _figure_years(m: re.Match, before: str, after: str) -> int | None:
+    word = m.group(1).lower()
+    value = NUMBER_WORDS.get(word, int(word) if word.isdigit() else None)
+    if value is None:
+        return None
+    if m.group(3).lower().startswith("month"):
+        if "experience" not in after[:50].lower():
+            return None                       # '6 months internship', 'notice period of 3 months' are not requirements
+        value //= 12                          # 6 months = 0 years, 18 months = 1 year
+    if UP_TO_RE.search(before):
+        return 0                              # "up to 2 years of experience" means 0-2
+    return value
+
+
 # Phrases right before a number that mean "company history / timeline", not a requirement.
 NOT_A_REQUIREMENT_BEFORE = re.compile(
     r"(more than|over|for|past|last|within|every|after|next|in the)\s*$", re.IGNORECASE)
@@ -208,6 +228,9 @@ def min_years_required(text: str) -> int | None:
     for m in YEARS_RE.finditer(text):
         before = text[max(0, m.start() - 20):m.start()]
         after = text[m.end():m.end() + 60]
+        figure = _figure_years(m, before, after)
+        if figure is None:
+            continue
         if NOT_A_REQUIREMENT_BEFORE.search(before) and "experience" not in after.lower():
             continue                      # e.g. "for more than 25 years"
         if NOT_A_REQUIREMENT_AFTER.match(text, m.end()):
@@ -215,7 +238,7 @@ def min_years_required(text: str) -> int | None:
         context = _context(text, m.start())
         if context == "preferred":
             continue
-        (required if context == "required" else neutral).append(int(m.group(1)))
+        (required if context == "required" else neutral).append(figure)
     if required:
         return max(required)
     return min(neutral) if neutral else None
@@ -248,7 +271,9 @@ def classify_experience(title: str, description: str, max_exp: int) -> str:
         return "fit"
     if years is not None and years <= max_exp:
         return "fit"
-    if any(has_phrase(desc_n, k) for k in ("fresher", "freshers", "entry level", "new grad", "new graduate", "early career")):
+    if any(has_phrase(desc_n, k) for k in ("fresher", "freshers", "entry level", "new grad", "new graduate", "early career", "recent graduate",
+                                                 "recent graduates", "no experience required", "no experience needed",
+                                                 "no prior experience", "no previous experience", "zero years", "0 years")):
         return "fit"
     return "unspecified"
 
@@ -376,6 +401,40 @@ def http_post_json(url: str, payload: dict):
     return _open_json(req, url)
 
 
+def html_to_text(raw: str) -> str:
+    """HTML -> readable text that keeps paragraphs, headings and bullet points (for showing a job description)."""
+    text = html.unescape(raw or "")                                   # Greenhouse sends the HTML escaped
+    text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text)
+    text = re.sub(r"(?i)<\s*br\s*/?\s*>", "\n", text)
+    text = re.sub(r"(?i)</\s*(?:p|div|h[1-6]|ul|ol|tr|table|section|article)\s*>", "\n\n", text)
+    text = re.sub(r"(?i)<\s*li\b[^>]*>", "\n\u2022 ", text)
+    text = re.sub(r"(?i)</\s*li\s*>", "", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text).replace("\xa0", " ")
+    lines, blank = [], 0
+    for line in (re.sub(r"[ \t]+", " ", ln).strip() for ln in text.split("\n")):
+        if line:
+            lines.append(line)
+            blank = 0
+        else:
+            blank += 1
+            if blank == 1 and lines:
+                lines.append("")                                       # at most one blank line in a row
+    return "\n".join(lines).strip()
+
+
+def lever_full_text(j: dict) -> str:
+    """Lever keeps 'What you'll do' / 'Requirements' in separate lists; include them, they are the part you tailor to."""
+    parts = [j.get("descriptionPlain") or html_to_text(j.get("description", ""))]
+    for section in j.get("lists") or []:
+        heading = (section.get("text") or "").strip()
+        body = html_to_text(section.get("content", ""))
+        if heading or body:
+            parts.append((heading + "\n" if heading else "") + body)
+    parts.append(j.get("additionalPlain") or html_to_text(j.get("additional", "")))
+    return "\n\n".join(x.strip() for x in parts if x and x.strip())
+
+
 def strip_html(raw: str) -> str:
     text = html.unescape(raw or "")
     text = re.sub(r"<[^>]+>", " ", text)
@@ -415,7 +474,7 @@ def fetch_greenhouse(slug: str) -> list[Job]:
             source="greenhouse",
             posted=posted,
             date_kind=kind,
-            description=strip_html(j.get("content", "")),
+            description=html_to_text(j.get("content", "")),
             apply_url=greenhouse_apply_url(j.get("absolute_url", "")),
         ))
     return jobs
@@ -444,7 +503,7 @@ def fetch_lever(slug: str) -> list[Job]:
             source="lever",
             posted=posted,
             date_kind="published" if posted else "unknown",
-            description=j.get("descriptionPlain") or strip_html(j.get("description", "")),
+            description=lever_full_text(j),
             apply_url=j.get("applyUrl") or j.get("hostedUrl", ""),
         )
         if is_intern(cats.get("commitment", "") or ""):
@@ -468,7 +527,7 @@ def fetch_ashby(slug: str) -> list[Job]:
             source="ashby",
             posted=posted,
             date_kind="published" if posted else "unknown",
-            description=j.get("descriptionPlain") or strip_html(j.get("descriptionHtml", "")),
+            description=j.get("descriptionPlain") or html_to_text(j.get("descriptionHtml", "")),
             apply_url=j.get("applyUrl") or j.get("jobUrl") or "",
         )
         if str(j.get("employmentType", "")).lower() == "intern":
@@ -522,8 +581,24 @@ def search_terms(role: str) -> list[str]:
     return terms
 
 
+def workday_detail_url(job_url: str) -> str:
+    """https://HOST/SITE/job/LOCATION/TITLE_ID  ->  the JSON address of that one posting."""
+    u = urlparse(job_url)
+    parts = [x for x in u.path.split("/") if x]
+    if parts and WORKDAY_LOCALE_RE.match(parts[0]):
+        parts = parts[1:]
+    if len(parts) < 2 or not u.netloc.endswith(".myworkdayjobs.com"):
+        raise PortalError(f"not a Workday job link: {job_url}")
+    return f"https://{u.netloc}/wday/cxs/{u.netloc.split('.')[0]}/{parts[0]}/" + "/".join(parts[1:])
+
+
+def fetch_workday_description(job_url: str) -> str:
+    info = http_get_json(workday_detail_url(job_url)).get("jobPostingInfo") or {}
+    return html_to_text(info.get("jobDescription", ""))
+
+
 def fetch_workday(host: str, tenant: str, site: str, role: str, days: int,
-                  max_pages: int = 3, detail_cap: int = 15) -> "JobList":
+                  max_pages: int = 3, detail_cap: int = 40) -> "JobList":
     base = f"https://{host}/wday/cxs/{tenant}/{site}"
     now = datetime.now(timezone.utc)
     seen, cands = set(), []                       # cands: (job, externalPath)
@@ -559,7 +634,7 @@ def fetch_workday(host: str, tenant: str, site: str, role: str, days: int,
         try:
             data = http_get_json(f"{base}{path}")
             info = data.get("jobPostingInfo", {}) or {}
-            job.description = strip_html(info.get("jobDescription", ""))
+            job.description = html_to_text(info.get("jobDescription", ""))
             if not job.description:
                 job.note = (f"detail response had no jobDescription "
                             f"(top keys: {sorted(data)}, info keys: {sorted(info)})")

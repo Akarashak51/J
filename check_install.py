@@ -12,7 +12,7 @@ import os
 import sys
 import time
 
-EXPECTED_JOB_AGENT = (0, 4, 0)
+EXPECTED_JOB_AGENT = (0, 5, 1)
 
 # (module/file, what it must contain, what that feature is)
 CHECKS = [

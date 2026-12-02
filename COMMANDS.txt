@@ -1,0 +1,121 @@
+JOB AGENT - ALL COMMANDS  (Windows PowerShell)
+==============================================
+RULES THAT AVOID MISTAKES
+ - Copy ONE command at a time (each gray block below), paste it, press Enter, wait for it to finish.
+ - Always run commands from your project folder. Open PowerShell and run this first:
+
+cd C:\Users\avesh\Downloads\J-1
+
+
+A. ONE-TIME SETUP
+-----------------
+A1. Install the one required package:
+
+pip install flask
+
+A2. (Optional) only if you want the real-browser test:
+
+pip install playwright
+
+python -m playwright install chromium
+
+
+B. INSTALL OR UPDATE THE CODE
+-----------------------------
+B1. Move your old code files into a backup folder (nothing is deleted):
+
+New-Item -ItemType Directory -Force old_backup | Out-Null
+
+Move-Item .\*.py .\old_backup\ -Force
+
+B2. Unzip the new code into this folder (job_agent_project.zip must be in C:\Users\avesh\Downloads).
+    This keeps your companies.json, profile.json, jobs.db and triage_out folder untouched:
+
+Expand-Archive -Path ..\job_agent_project.zip -DestinationPath . -Force
+
+B3. Check that every file is the current version (last line must say EVERYTHING IS UP TO DATE):
+
+python check_install.py
+
+B4. Run all the tests (last line must say ALL TESTS PASSED):
+
+python run_all_tests.py
+
+
+C. EVERY-DAY USE
+----------------
+C1. Start the dashboard, then open http://127.0.0.1:5000 in your browser. In "Search settings" choose your graduation year,
+    experience, how many days back (1 to 5) and your roles, then press "Run search". Watch the progress bar.
+    Every job has an Apply button. Stop the server with Ctrl+C.
+
+python dashboard_server.py
+
+C2. Run a search without the browser (also saves the jobs to jobs.db):
+
+python run_batch.py
+
+C3. See how many jobs are remembered:
+
+python job_store.py stats
+
+C4. Save every remembered job to a CSV you can open in Excel:
+
+python job_store.py export jobs_export.csv
+
+
+D. THE COMPANY LIST
+-------------------
+D1. Add one company from its careers-page link:
+
+python add_company.py "https://boards.greenhouse.io/stripe"
+
+D2. Sort a big company list (try 30 first):
+
+python triage_companies.py --limit 30
+
+D3. Sort the whole list (safe to stop with Ctrl+C and run again):
+
+python triage_companies.py
+
+D4. Retry the failed ones and the ones that used a portal that was not supported before:
+
+python triage_companies.py --retry-dead --retry-other
+
+D5. Put a few real job titles next to each uncertain company in triage_out\review.csv:
+
+python triage_companies.py --enrich-review
+
+D6. Add all the confirmed companies to your search list:
+
+python triage_companies.py --audit --merge companies.json
+
+D7. After typing yes / no in the "approve" column of triage_out\review.csv and SAVING it,
+    apply your answers and add the approved companies. This is ONE line (do not split it):
+
+python triage_companies.py --apply-review triage_out\review.csv --merge companies.json
+
+
+E. VS CODE SHOWS RED ERRORS THAT DO NOT MATCH THE FILES
+--------------------------------------------------------
+E1. In VS Code use File > Open Folder and open exactly C:\Users\avesh\Downloads\J-1
+E2. Press Ctrl+Shift+P, type  Python: Restart Language Server  and press Enter.
+E3. Press Ctrl+Shift+P, type  Developer: Reload Window  and press Enter.
+E4. Proof that the code itself is fine (must print: missing: [] ):
+
+python -c "import run_batch as r; print('missing:', [n for n in ('DEFAULT_PROFILE','run_batch','run_one','refresh','serialise','load_json') if not hasattr(r, n)])"
+
+E5. List the copies of the main files. If you see names like "run_batch (1).py" or "run_batch_1.py", delete the extras:
+
+Get-ChildItem *.py | Select-Object Name, Length, LastWriteTime
+
+E6. Delete one extra file whose name has brackets (example):
+
+Remove-Item -LiteralPath ".\run_batch (1).py"
+
+
+F. IF SOMETHING FAILS, SEND ME THE OUTPUT OF THESE TWO COMMANDS
+----------------------------------------------------------------
+
+python check_install.py
+
+python run_all_tests.py
