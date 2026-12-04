@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Fresher Job Dashboard</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="auth">
+  <section class="auth-side" aria-label="About">
+    <div class="brandmark"><i></i>Fresher Jobs</div>
+    <div>
+      <h1>Fresh engineering jobs, in the countries you choose.</h1>
+      <p>Pick your roles, your graduation year and your countries once. Every search checks hundreds of company career pages and keeps only what fits you.</p>
+    </div>
+    <div class="codes" aria-hidden="true" id="codes"></div>
+  </section>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h2 id="title">Sign in</h2>
+      <div class="seg" role="tablist" aria-label="Sign in or create an account">
+        <button type="button" role="tab" id="tab-login" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" id="tab-register" aria-selected="false">Create account</button>
+      </div>
+
+      <div id="google-box" hidden>
+        <div id="google-button"></div>
+        <div class="divider" style="margin-top:16px">or use your email</div>
+      </div>
+
+      <form id="form" novalidate autocomplete="on">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <label class="field" id="name-field" hidden>Full name
+            <input type="text" id="name" name="name" autocomplete="name" maxlength="80">
+          </label>
+          <label class="field">Email
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+          </label>
+          <label class="field">Password
+            <span class="pw">
+              <input type="password" id="password" name="password" autocomplete="current-password" required>
+              <button type="button" class="btn link small" id="show">Show</button>
+            </span>
+          </label>
+          <p class="fine" id="hint" hidden>Use at least 8 characters.</p>
+          <div class="msg bad" id="error" role="alert" hidden></div>
+          <button class="btn primary" id="submit" type="submit">Sign in</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+<script src="/static/login.js"></script>
+</body>
+</html>

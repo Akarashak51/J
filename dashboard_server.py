@@ -1,316 +1,371 @@
 """
 dashboard_server.py
-Local web dashboard. Choose your roles and experience on the page, press "Run search",
-and see only the jobs you have not seen before. Everything older stays saved in the database.
+The job dashboard as a real website: sign in with email + password or Google, every person has their own saved
+profile and their own jobs, stored in MongoDB.
 
-Setup (once):   pip install flask
+Setup (once):   pip install -r requirements.txt        then copy .env.example to .env and fill it in
 Run:            python dashboard_server.py
 Then open:      http://127.0.0.1:5000
 
 Options:
-  --db jobs.db       the job database (remembers every job, so you only see new ones)
-  --port 5000        port to listen on
-  --workers 4        parallel portal searches
-  --auto-hours 6     also run the search automatically every N hours (0 = off, default)
+  --port 5000        port to listen on (the PORT environment variable wins; hosts like Render set it)
+  --workers 12       parallel portal downloads per search
+  --auto-hours 0     (unused, kept so old commands still work)
 """
 
 import argparse
+import gzip
 import hmac
 import json
 import os
-import threading
-import time
-from datetime import datetime, timezone
+import secrets
+from datetime import timedelta
 from pathlib import Path
-from typing import Any
 from urllib.parse import urlparse
 
-from flask import Flask, Response, jsonify, request, send_file
+from flask import Flask, Response, abort, jsonify, redirect, request, send_from_directory, session
+from werkzeug.middleware.proxy_fix import ProxyFix
 
-import build_dashboard as bd
-import job_store as store
-import run_batch as rb
+import config as cfg
+import geo
+import jobs_mongo as store
+import users as accounts
+from db import connect, ensure_indexes, utcnow
+from profile_settings import (MAX_DAYS, MAX_EXPERIENCE_YEARS, MAX_GRAD_YEAR, MAX_ROLES, MIN_GRAD_YEAR, ROLE_GROUPS,
+                              normalize_name, normalize_settings)
+from search_service import SearchManager
 
-MIN_GAP_SECONDS = 60       # ignore Run clicks that arrive right after a finished run (unless the settings changed)
+HERE = Path(__file__).resolve().parent
+STATIC = HERE / "static"
+SESSION_DAYS = 14
+GZIP_MIN_BYTES = 1024
 
-MAX_ROLES = 15
-MAX_ROLE_LENGTH = 60
-MAX_EXPERIENCE_YEARS = 10
-MAX_DAYS = 5                # jobs older than about 5 days have usually collected too many applicants
-MIN_GRAD_YEAR = 2024
-MAX_GRAD_YEAR = 2032
-
-# Roles offered as one-click choices on the page, in groups. Anything else can be typed in.
-ROLE_GROUPS = [
-    {"group": "Software", "roles": [
-        "Software Engineer", "Software Developer", "Associate Software Engineer", "Software Development Engineer",
-        "Full Stack Developer", "Backend Developer", "Frontend Developer", "Web Developer", "Mobile Developer",
-        "Java Developer", "Python Developer", "Application Developer", "DevOps Engineer", "Cloud Engineer",
-        "Site Reliability Engineer", "Platform Engineer", "QA Engineer", "Test Engineer", "Security Engineer",
-        "Data Engineer", "Data Analyst", "Data Scientist", "Machine Learning Engineer", "AI Engineer",
-        "Business Analyst"]},
-    {"group": "ECE / hardware", "roles": [
-        "Embedded Engineer", "Firmware Engineer", "IoT Engineer", "Hardware Engineer", "Electronics Engineer",
-        "VLSI Engineer", "RTL Design Engineer", "Design Verification Engineer", "Physical Design Engineer",
-        "Analog Design Engineer", "FPGA Engineer", "PCB Design Engineer", "Validation Engineer",
-        "Power Electronics Engineer", "RF Engineer", "Wireless Engineer", "Network Engineer", "Telecom Engineer",
-        "Signal Processing Engineer", "Robotics Engineer"]},
-    {"group": "General (any branch)", "roles": [
-        "Intern", "Graduate Engineer Trainee", "Graduate Trainee", "Management Trainee", "Trainee Engineer",
-        "Associate Engineer", "Analyst", "Project Engineer", "Product Engineer", "Technical Support Engineer"]},
-]
-ROLE_PRESETS = [role for group in ROLE_GROUPS for role in group["roles"]]
+CSP = ("default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; "
+       "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; "
+       "frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/; "
+       "img-src 'self' https: data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
 
 
-def _whole_number(value: object, label: str, low: int, high: int) -> int:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
-        raise ValueError(f"{label} must be a whole number")
-    try:
-        number = int(str(value).strip())
-    except ValueError:
-        raise ValueError(f"{label} must be a whole number") from None
-    if not low <= number <= high:
-        raise ValueError(f"{label} must be between {low} and {high}")
-    return number
+def verify_google_token(token: str, client_id: str) -> dict:
+    """Check a Google ID token (signature, audience, expiry) and return its claims. Raises ValueError if invalid."""
+    from google.auth.transport import requests as g_requests
+    from google.oauth2 import id_token
+    return id_token.verify_oauth2_token(token, g_requests.Request(), client_id)
 
 
-def normalize_settings(raw: object, current: dict) -> dict:
-    """Check what the page sent and return the profile to save. Raises ValueError with a message for the user."""
-    if not isinstance(raw, dict):
-        raise ValueError("the settings are missing")
-    roles_in = raw.get("roles")
-    if not isinstance(roles_in, list):
-        raise ValueError("choose at least one role")
-    roles: list[str] = []
-    for item in roles_in:
-        if not isinstance(item, str):
-            raise ValueError("each role must be text")
-        role = " ".join(item.split())
-        if not role:
-            continue
-        if len(role) > MAX_ROLE_LENGTH:
-            raise ValueError(f"a role name is too long (maximum {MAX_ROLE_LENGTH} characters)")
-        if role.lower() not in [r.lower() for r in roles]:
-            roles.append(role)
-    if not roles:
-        raise ValueError("choose at least one role")
-    if len(roles) > MAX_ROLES:
-        raise ValueError(f"choose at most {MAX_ROLES} roles")
-    max_exp = _whole_number(raw.get("max_exp"), "experience", 0, MAX_EXPERIENCE_YEARS)
-    days = _whole_number(raw.get("days"), "days", 1, MAX_DAYS)
-    include = raw.get("include_internships")
-    if not isinstance(include, bool):
-        raise ValueError("internships must be on or off")
-    grad_year: int | None = None                            # None = do not filter by graduation year
-    year_in = raw.get("grad_year", current.get("grad_year"))
-    if year_in not in (None, "", "any"):
-        grad_year = _whole_number(year_in, "graduation year", MIN_GRAD_YEAR, MAX_GRAD_YEAR)
-    unspecified = raw.get("include_unspecified_batch", current.get("include_unspecified_batch", False))
-    if not isinstance(unspecified, bool):
-        raise ValueError("showing jobs that do not mention a batch must be on or off")
-    return {**current, "roles": roles, "max_exp": max_exp, "days": days, "include_internships": include,
-            "grad_year": grad_year, "include_unspecified_batch": unspecified}
+def create_app(db, companies_path: str = "companies.json", config: cfg.Config | None = None, runner=None,
+               google_verifier=None, workers: int = 12, min_gap: float = 60) -> Flask:
+    config = config or cfg.from_env()
+    app = Flask(__name__, static_folder=None)
+    app.config.update(
+        SECRET_KEY=config.secret_key, SESSION_COOKIE_NAME="ja_session", SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=config.cookie_secure,
+        PERMANENT_SESSION_LIFETIME=timedelta(days=SESSION_DAYS), MAX_CONTENT_LENGTH=64 * 1024)
+    if config.hosted or os.environ.get("TRUST_PROXY") == "1":
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)      # type: ignore[method-assign]
+    verifier = google_verifier or verify_google_token
 
+    companies_cache: dict = {"mtime": None, "list": []}
 
-def create_app(companies_path="companies.json", profile_path="profile.json",
-               results_path="results.json", workers=4, runner=None, min_gap: float = MIN_GAP_SECONDS,
-               db_path="jobs.db"):
-    app = Flask(__name__)
-    lock = threading.Lock()
-    state: dict[str, Any] = {"running": False, "started_at": None, "finished_at": None, "error": None,
-                             "done": 0, "total": 0}
-
-    def report_progress(done: int, total: int) -> None:
-        with lock:
-            state.update(done=done, total=total)
-
-    def default_run() -> dict:
-        """What Run search does when no custom runner is given: the real search, saved to the database."""
-        return rb.refresh(companies_path, profile_path, results_path, workers, db_path=db_path,
-                          on_progress=report_progress)
-
-    run = runner or default_run
-
-    def _worker():
-        error = None
+    def load_companies() -> list[dict]:
+        """companies.json, re-read only when the file changes."""
         try:
-            run()
-        except Exception as e:                       # report it on the page, keep the server alive
-            error = f"{type(e).__name__}: {e}"
-        with lock:
-            state.update(running=False, finished_at=time.time(), error=error)
-
-    def trigger(force: bool = False) -> dict:
-        """Start a background run unless one is already running (or one just finished and nothing changed)."""
-        with lock:
-            if state["running"]:
-                return {"started": False, "reason": "already running"}
-            if not force and state["finished_at"] and time.time() - state["finished_at"] < min_gap:
-                return {"started": False, "reason": "a run just finished"}
-            state.update(running=True, started_at=time.time(), error=None, done=0, total=0)
-        threading.Thread(target=_worker, daemon=True).start()
-        return {"started": True}
-
-    def load_profile() -> dict:
-        try:
-            return {**rb.DEFAULT_PROFILE, **rb.load_json(profile_path)}
+            mtime = os.path.getmtime(companies_path)
+            if companies_cache["mtime"] != mtime:
+                with open(companies_path, encoding="utf-8") as f:
+                    companies_cache.update(mtime=mtime, list=json.load(f))
         except (OSError, json.JSONDecodeError):
-            return dict(rb.DEFAULT_PROFILE)
+            companies_cache.update(mtime=None, list=[])
+        return companies_cache["list"]
 
-    def save_profile(profile: dict) -> None:
-        tmp = profile_path + ".tmp"                  # write aside, then swap: never a half-written file
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(profile, f, indent=2, ensure_ascii=False)
-        os.replace(tmp, profile_path)
+    def company_names() -> list[str]:
+        return [c.get("name") or c.get("slug") or c.get("url") or "?" for c in load_companies()]
 
-    def count_companies() -> int:
-        try:
-            return len(rb.load_json(companies_path))
-        except (OSError, json.JSONDecodeError, TypeError):
-            return 0
+    manager = SearchManager(db, load_companies, workers=workers, runner=runner, min_gap=min_gap)
 
-    def load_data() -> dict:
-        """Everything the page needs: remembered jobs, the last run's company statuses, and the saved settings."""
-        extras = {"settings": load_profile(), "presets": ROLE_PRESETS, "role_groups": ROLE_GROUPS,
-                  "companies_count": count_companies()}
-        last = store.last_run(db_path)
-        if last is None:                                   # nothing has ever been stored
-            return {"generated_at": datetime.now(timezone.utc).isoformat(), "profile": load_profile(),
-                    "results": [], "jobs": [], "live": True, "never_run": True, **extras}
-        try:
-            data = dict(json.loads(Path(results_path).read_text(encoding="utf-8")))
-        except (OSError, json.JSONDecodeError):
-            data = {"profile": load_profile(), "results": []}
-        data.update(generated_at=last["finished_at"], live=True, jobs=store.load_jobs(db_path), last_run=last, **extras)
-        return data
+    # ---- helpers -------------------------------------------------------------------------------------------------
 
-    def from_this_computer() -> bool:
-        """Refuse clicks that come from another website (a page cannot read this one, but it could try to press buttons)."""
+    def current_user() -> dict | None:
+        uid = session.get("uid")
+        return accounts.get_user(db, uid) if uid else None
+
+    def client_ip() -> str:
+        return request.remote_addr or ""
+
+    def same_site() -> bool:
+        """Refuse clicks that come from another website: a request's Origin must be this site."""
         origin = request.headers.get("Origin")
-        if not origin:
-            return True
-        host = urlparse(origin).hostname
-        # localhost, or the same site that served this page (needed when hosted, e.g. on Render)
-        return host in ("127.0.0.1", "localhost") or host == request.host.split(":")[0]
+        return not origin or urlparse(origin).netloc == request.host
+
+    def need_user() -> dict:
+        user = current_user()
+        if not user:
+            abort(401, description="sign in first")
+        return user
+
+    def api_error(message: str, status: int):
+        return jsonify(error=message), status
+
+    def start_session(user: dict) -> dict:
+        session.clear()                                  # new session id after sign-in
+        session.permanent = True
+        session["uid"] = str(user["_id"])
+        session["csrf"] = secrets.token_urlsafe(24)
+        return {"user": accounts.public_user(user), "csrf": session["csrf"]}
+
+    def body_json() -> dict:
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            abort(400, description="expected a JSON body")
+        return body
+
+    def me_payload(user: dict) -> dict:
+        return {"user": accounts.public_user(user), "profile": accounts.get_profile(user), "csrf": session.get("csrf", "")}
 
     @app.before_request
-    def require_password():
-        """Optional: if DASHBOARD_PASSWORD is set (hosted use), ask for it via HTTP Basic auth."""
-        pw = os.environ.get("DASHBOARD_PASSWORD")
-        if not pw:
-            return None
-        auth = request.authorization
-        if auth and hmac.compare_digest(auth.password or "", pw):
-            return None
-        return Response("Login required", 401, {"WWW-Authenticate": 'Basic realm="Dashboard"'})
+    def guard():
+        if request.method in ("POST", "PUT", "DELETE") and request.path.startswith("/api/"):
+            if not same_site():
+                return api_error("request refused: it did not come from this site", 403)
+            public = request.path in ("/api/auth/login", "/api/auth/register", "/api/auth/google")
+            if not public:
+                if not session.get("uid"):
+                    return api_error("sign in first", 401)
+                sent = request.headers.get("X-CSRF-Token", "")
+                if not sent or not hmac.compare_digest(sent, session.get("csrf", "")):
+                    return api_error("the page is out of date: reload it and try again", 403)
+        return None
+
+    @app.after_request
+    def finish(resp: Response):
+        resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+        resp.headers.setdefault("X-Frame-Options", "DENY")
+        resp.headers.setdefault("Referrer-Policy", "same-origin")
+        resp.headers.setdefault("Content-Security-Policy", CSP)
+        if request.path.startswith("/api/"):
+            resp.headers["Cache-Control"] = "no-store"
+            if (resp.mimetype == "application/json" and not resp.direct_passthrough
+                    and "gzip" in request.headers.get("Accept-Encoding", "")):
+                data = resp.get_data()
+                if len(data) >= GZIP_MIN_BYTES:
+                    resp.set_data(gzip.compress(data, 5))
+                    resp.headers["Content-Encoding"] = "gzip"
+                    resp.headers["Vary"] = "Accept-Encoding"
+        return resp
+
+    @app.errorhandler(400)
+    @app.errorhandler(401)
+    @app.errorhandler(404)
+    @app.errorhandler(405)
+    @app.errorhandler(413)
+    def http_error(e):
+        if request.path.startswith("/api/"):
+            return api_error(getattr(e, "description", "error"), e.code or 400)
+        return Response("Not found" if e.code == 404 else "Request refused", e.code, mimetype="text/plain")
+
+    @app.errorhandler(accounts.AuthError)
+    def auth_error(e: accounts.AuthError):
+        return api_error(str(e), e.status)
+
+    # ---- pages ---------------------------------------------------------------------------------------------------
+
+    def page(name: str):
+        resp = send_from_directory(STATIC, name)
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
 
     @app.get("/")
     def route_index():
-        data = load_data()
-        page = Response(bd.build_html(data, live=True), mimetype="text/html")
-        if not data.get("never_run"):
-            store.mark_shown(db_path)                      # these New jobs have now been displayed to you
-        return page
+        return page("app.html") if current_user() else redirect("/login")
 
-    @app.post("/job/status")
-    def route_job_status():
-        if not from_this_computer():
-            return jsonify(error="request refused: it did not come from this computer"), 403
-        body = request.get_json(silent=True)               # only accepts real JSON, which other sites cannot send
-        if not isinstance(body, dict):
-            return jsonify(error="expected a JSON body"), 400
+    @app.get("/login")
+    def route_login():
+        return redirect("/") if current_user() else page("login.html")
+
+    @app.get("/static/<path:name>")
+    def route_static(name: str):
+        resp = send_from_directory(STATIC, name)
+        resp.headers["Cache-Control"] = "no-cache"          # always revalidated (cheap 304) so updates show at once
+        return resp
+
+    @app.get("/healthz")
+    def route_health():
+        db.command("ping")
+        return jsonify(ok=True)
+
+    # ---- sign in / sign up ---------------------------------------------------------------------------------------
+
+    @app.get("/api/config")
+    def route_config():
+        return jsonify(google_client_id=config.google_client_id)
+
+    @app.post("/api/auth/register")
+    def route_register():
+        body = body_json()
+        key = f"reg:{client_ip()}"
+        if db.login_attempts.count_documents({"key": key, "at": {"$gte": utcnow() - timedelta(hours=1)}}) >= 10:
+            return api_error("Too many new accounts from this address. Try again later.", 429)
+        user = accounts.register(db, body.get("email"), body.get("password"), body.get("name"))
+        db.login_attempts.insert_one({"key": key, "at": utcnow()})
+        return jsonify({**start_session(user), "profile": accounts.get_profile(user)}), 201
+
+    @app.post("/api/auth/login")
+    def route_signin():
+        body = body_json()
+        user = accounts.login(db, body.get("email"), body.get("password"), client_ip())
+        return jsonify({**start_session(user), "profile": accounts.get_profile(user)})
+
+    @app.post("/api/auth/google")
+    def route_google():
+        if not config.google_client_id:
+            return api_error("Google sign-in is not set up on this server.", 503)
+        token = body_json().get("credential")
+        if not isinstance(token, str) or not token:
+            return api_error("Google did not send a sign-in token.", 400)
         try:
-            status = store.set_status(db_path, str(body.get("job_key", "")), str(body.get("status", "")))
+            claims = verifier(token, config.google_client_id)
+        except Exception:
+            return api_error("Google sign-in could not be verified. Try again.", 401)
+        user = accounts.login_with_google(db, claims)
+        return jsonify({**start_session(user), "profile": accounts.get_profile(user)})
+
+    @app.post("/api/auth/logout")
+    def route_logout():
+        session.clear()
+        return jsonify(ok=True)
+
+    # ---- profile -------------------------------------------------------------------------------------------------
+
+    @app.get("/api/me")
+    def route_me():
+        user = need_user()
+        if "csrf" not in session:
+            session["csrf"] = secrets.token_urlsafe(24)
+        return jsonify(me_payload(user))
+
+    @app.get("/api/meta")
+    def route_meta():
+        need_user()
+        return jsonify(countries=geo.catalogue(), regions=geo.REGION_ORDER, role_groups=ROLE_GROUPS,
+                       companies=sorted(set(company_names()), key=str.lower), max_roles=MAX_ROLES,
+                       years=list(range(MIN_GRAD_YEAR, MAX_GRAD_YEAR + 1)), max_exp=MAX_EXPERIENCE_YEARS, max_days=MAX_DAYS)
+
+    @app.put("/api/profile")
+    def route_profile():
+        user = need_user()
+        body = body_json()
+        try:
+            new = normalize_settings(body.get("settings"), accounts.get_profile(user), company_names())
+            name = normalize_name(body["name"]) if "name" in body else None
         except ValueError as e:
-            return jsonify(error=str(e)), 400
+            return api_error(str(e), 400)
+        accounts.save_profile(db, user["_id"], new, name)
+        return jsonify(saved=True, settings=new, name=name or user.get("name", ""))
+
+    # ---- jobs ----------------------------------------------------------------------------------------------------
+
+    @app.get("/api/summary")
+    def route_summary():
+        user = need_user()
+        return jsonify(counts=store.tab_counts(db, user["_id"]), last_run=store.last_run(db, user["_id"]),
+                       facets=store.facets(db, user["_id"]), companies_total=len(load_companies()))
+
+    @app.get("/api/jobs")
+    def route_jobs():
+        user = need_user()
+        a = request.args
+        try:
+            result = store.query_jobs(
+                db, user["_id"], tab=a.get("tab", "new"), q=a.get("q", ""), role=a.get("role", ""),
+                company=a.get("company", ""), country=a.get("country", ""), job_type=a.get("type", ""),
+                exp=a.get("exp", ""), match=a.get("match", ""), batch=a.get("batch", ""), sort=a.get("sort", "best"),
+                page=int(a.get("page", 1)), per_page=int(a.get("per_page", store.PAGE_SIZE)))
+        except ValueError as e:
+            return api_error(str(e), 400)
+        if a.get("tab", "new") == "new":
+            store.mark_shown(db, user["_id"], [j["job_key"] for j in result["jobs"]])
+        return jsonify(result)
+
+    @app.post("/api/jobs/status")
+    def route_job_status():
+        body = body_json()
+        try:
+            status = store.set_status(db, need_user()["_id"], str(body.get("job_key", "")), str(body.get("status", "")))
+        except ValueError as e:
+            return api_error(str(e), 400)
         return jsonify(job_key=body["job_key"], status=status)
 
-    @app.post("/settings")
-    def route_settings():
-        if not from_this_computer():
-            return jsonify(error="request refused: it did not come from this computer"), 403
-        body = request.get_json(silent=True)
-        if not isinstance(body, dict):
-            return jsonify(error="expected a JSON body"), 400
-        try:
-            new = normalize_settings(body.get("settings"), load_profile())
-        except ValueError as e:
-            return jsonify(error=str(e)), 400
-        try:
-            save_profile(new)
-        except OSError as e:
-            return jsonify(error=f"could not save {profile_path}: {e}"), 500
-        return jsonify(saved=True, settings=new)
+    @app.post("/api/jobs/description")
+    def route_job_description():
+        user = need_user()
+        text = store.get_description(db, user["_id"], str(body_json().get("job_key", "")))
+        if text is None:
+            return api_error("unknown job", 404)
+        return jsonify(description=text)
 
-    @app.get("/export.csv")
+    @app.get("/api/export.csv")
     def route_export_csv():
-        return Response("\ufeff" + store.export_csv_text(db_path), mimetype="text/csv",
+        user = need_user()
+        return Response("﻿" + store.export_csv_text(db, user["_id"]), mimetype="text/csv",
                         headers={"Content-Disposition": "attachment; filename=jobs_export.csv"})
 
-    @app.get("/status")
-    def route_status():
-        with lock:
-            return jsonify(dict(state))
+    # ---- search --------------------------------------------------------------------------------------------------
 
-    @app.post("/refresh")
-    def route_refresh():
-        if not from_this_computer():
-            return jsonify(error="request refused: it did not come from this computer"), 403
+    @app.get("/api/search/status")
+    def route_search_status():
+        user = need_user()
+        return jsonify(manager.status(str(user["_id"])))
+
+    @app.post("/api/search")
+    def route_search():
+        user = need_user()
         body = request.get_json(silent=True)
-        if isinstance(body, dict) and "settings" in body:      # Run search: save the chosen settings, then start
+        current = accounts.get_profile(user)
+        changed = False
+        if isinstance(body, dict) and "settings" in body:      # Run search: save what is on screen, then start
             try:
-                new = normalize_settings(body["settings"], load_profile())
+                new = normalize_settings(body["settings"], current, company_names())
             except ValueError as e:
-                return jsonify(error=str(e)), 400
-            with lock:
-                busy = state["running"]
-            if busy:                                           # never change settings under a running search
+                return api_error(str(e), 400)
+            if manager.status(str(user["_id"]))["running"]:
                 return jsonify(started=False, reason="already running")
-            changed = new != load_profile()
+            changed = new != current
             if changed:
-                try:
-                    save_profile(new)
-                except OSError as e:
-                    return jsonify(error=f"could not save {profile_path}: {e}"), 500
-            return jsonify(trigger(force=changed))
-        return jsonify(trigger())
+                accounts.save_profile(db, user["_id"], new)
+            current = new
+        return jsonify(manager.start(str(user["_id"]), current, force=changed))
 
-    @app.get("/results.json")
-    def route_results_file():
-        if not Path(results_path).exists():
-            return jsonify({"error": "no results yet"}), 404
-        return send_file(Path(results_path).resolve(), mimetype="application/json")
-
-    app.trigger = trigger                              # type: ignore[attr-defined]
-    app.report_progress = report_progress              # type: ignore[attr-defined]
+    app.manager = manager                                       # type: ignore[attr-defined]
     return app
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="Local job dashboard server")
+    p = argparse.ArgumentParser(description="Job dashboard website")
     p.add_argument("--companies", default="companies.json")
-    p.add_argument("--profile", default="profile.json")
-    p.add_argument("--results", default="results.json")
-    p.add_argument("--db", default="jobs.db")
-    p.add_argument("--port", type=int, default=5000)
-    p.add_argument("--workers", type=int, default=4)
-    p.add_argument("--auto-hours", type=float, default=0, help="run the search automatically every N hours (0 = off)")
+    p.add_argument("--port", type=int, default=None)
+    p.add_argument("--workers", type=int, default=12, help="parallel portal downloads per search")
+    p.add_argument("--auto-hours", type=float, default=0, help="unused: every person now starts their own search")
     args = p.parse_args()
 
-    app = create_app(args.companies, args.profile, args.results, args.workers, db_path=args.db)
-
-    if args.auto_hours > 0:
-        def loop():
-            while True:
-                time.sleep(args.auto_hours * 3600)
-                app.trigger()                          # type: ignore[attr-defined]
-        threading.Thread(target=loop, daemon=True).start()
-
-    # Hosted (Render etc.) sets PORT: listen on all interfaces. Locally, stay private on 127.0.0.1.
-    port = int(os.environ.get("PORT", args.port))
-    host = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
-    print(f"Dashboard: http://{host}:{port}   (Ctrl+C to stop)")
-    app.run(host=host, port=port, debug=False)
+    config = cfg.from_env()
+    port = args.port or config.port
+    try:
+        db = connect(config.mongodb_uri, config.mongodb_db)
+    except ConnectionError as e:
+        print(f"\n{e}\n")
+        return 1
+    ensure_indexes(db)
+    app = create_app(db, args.companies, config, workers=args.workers)
+    if config.secret_is_random:
+        print("Note: SECRET_KEY is not set, so everyone is signed out whenever the server restarts. Set it in .env.")
+    if not config.google_client_id:
+        print("Note: GOOGLE_CLIENT_ID is not set, so the 'Continue with Google' button is hidden.")
+    print(f"Dashboard: http://{config.host}:{port}   (Ctrl+C to stop)")
+    try:
+        from waitress import serve
+        serve(app, host=config.host, port=port, threads=8)
+    except ImportError:
+        app.run(host=config.host, port=port, debug=False)
     return 0
 
 

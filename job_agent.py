@@ -15,6 +15,7 @@ Usage:
 """
 
 import argparse
+import gzip
 import html
 import json
 import re
@@ -24,11 +25,13 @@ import time
 import urllib.error
 import urllib.request
 from urllib.parse import urlparse
-from dataclasses import dataclass, asdict, replace
+from dataclasses import dataclass, asdict, field, replace
 from typing import NamedTuple
+
+import geo
 from datetime import datetime, timedelta, timezone
 
-__version__ = "0.5.1"
+__version__ = "0.6.0"
 
 USER_AGENT = "Mozilla/5.0 (JobAgent/0.1; personal fresher job search)"
 TIMEOUT = 15
@@ -56,6 +59,8 @@ class Job:
     apply_url: str = ""         # direct link to the application (falls back to url)
     batch: str = ""             # graduation-year check: "yes" | "internship" | "unverified" | "unspecified"
     batch_note: str = ""        # the sentence from the posting that decided it
+    countries: list = field(default_factory=list)   # countries found in the location text, e.g. ["India"]
+    geo: str = ""               # "yes" | "remote" | "unknown" (against the countries the user chose)
 
 
 # --------------------------------------------------------------------------
@@ -379,7 +384,10 @@ class PortalError(Exception):
 def _open_json(req: urllib.request.Request, url: str):
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+            body = resp.read()
+            if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+                body = gzip.decompress(body)                    # boards are large JSON: compressed they download ~8x faster
+            return json.loads(body.decode("utf-8"))
     except urllib.error.HTTPError as e:
         if e.code == 404:
             raise PortalNotFound(url) from e
@@ -389,7 +397,8 @@ def _open_json(req: urllib.request.Request, url: str):
 
 
 def http_get_json(url: str):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json",
+                                          "Accept-Encoding": "gzip"})
     return _open_json(req, url)
 
 
@@ -397,7 +406,7 @@ def http_post_json(url: str, payload: dict):
     req = urllib.request.Request(
         url, data=json.dumps(payload).encode("utf-8"), method="POST",
         headers={"User-Agent": USER_AGENT, "Accept": "application/json",
-                 "Content-Type": "application/json"})
+                 "Accept-Encoding": "gzip", "Content-Type": "application/json"})
     return _open_json(req, url)
 
 
@@ -598,7 +607,8 @@ def fetch_workday_description(job_url: str) -> str:
 
 
 def fetch_workday(host: str, tenant: str, site: str, role: str, days: int,
-                  max_pages: int = 3, detail_cap: int = 40) -> "JobList":
+                  max_pages: int = 3, detail_cap: int = 40, countries: list[str] | None = None,
+                  include_remote: bool = True, include_unknown: bool = True) -> "JobList":
     base = f"https://{host}/wday/cxs/{tenant}/{site}"
     now = datetime.now(timezone.utc)
     seen, cands = set(), []                       # cands: (job, externalPath)
@@ -626,7 +636,8 @@ def fetch_workday(host: str, tenant: str, site: str, role: str, days: int,
     # Only fetch full descriptions for jobs that already pass title + date.
     shortlist = [(j, path) for j, path in cands
                  if match_title(j.title, role)
-                 and (j.posted is None or (now - j.posted).days <= days)]
+                 and (j.posted is None or (now - j.posted).days <= days)
+                 and geo.location_allowed(j.location, countries, include_remote, include_unknown)]   # no detail download for other countries
     for job, path in shortlist[detail_cap:]:
         job.note = "description skipped (too many candidates)"
     for job, path in shortlist[:detail_cap]:
@@ -649,35 +660,43 @@ def fetch_workday(host: str, tenant: str, site: str, role: str, days: int,
 
 ADAPTERS = {"greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby": fetch_ashby}
 
-_BOARD_CACHE: dict = {}
+BOARD_TTL = 900            # seconds a downloaded board is reused (shared by every user and every role)
+ERROR_TTL = 60             # a failed download is retried after this long
+_BOARD_CACHE: dict = {}    # (portal, slug) -> (time.monotonic() when stored, jobs or exception)
 _BOARD_LOCKS: dict = {}
 _BOARD_GUARD = threading.Lock()
 
 
 def clear_board_cache() -> None:
-    """Forget downloaded boards. Called at the start of every batch so results are always fresh."""
+    """Forget downloaded boards, so the next search downloads everything again."""
     with _BOARD_GUARD:
         _BOARD_CACHE.clear()
         _BOARD_LOCKS.clear()
 
 
+def _cache_fresh(entry: tuple) -> bool:
+    stored, value = entry
+    ttl = ERROR_TTL if isinstance(value, Exception) else BOARD_TTL
+    return time.monotonic() - stored < ttl
+
+
 def fetch_board_cached(name: str, slug: str) -> list[Job]:
-    """Download a board once per batch, even when several roles (threads) ask for it."""
+    """Download a board once per BOARD_TTL, even when several roles, users or threads ask for it at the same time."""
     key = (name, slug)
     with _BOARD_GUARD:
         lock = _BOARD_LOCKS.setdefault(key, threading.Lock())
     with lock:
-        if key in _BOARD_CACHE:
-            hit = _BOARD_CACHE[key]
-            if isinstance(hit, Exception):
-                raise hit
-            return hit
+        hit = _BOARD_CACHE.get(key)
+        if hit is not None and _cache_fresh(hit):
+            if isinstance(hit[1], Exception):
+                raise hit[1]
+            return hit[1]
         try:
             jobs = ADAPTERS[name](slug)
         except (PortalNotFound, PortalError) as e:
-            _BOARD_CACHE[key] = e
+            _BOARD_CACHE[key] = (time.monotonic(), e)
             raise
-        _BOARD_CACHE[key] = jobs
+        _BOARD_CACHE[key] = (time.monotonic(), jobs)
         return jobs
 
 
@@ -690,7 +709,9 @@ BATCH_ORDER = {"yes": 0, "internship": 1, "unverified": 2, "unspecified": 3, "":
 
 def filter_jobs(jobs: list[Job], role: str, max_exp: int, days: int,
                 include_internships: bool = True, now: datetime | None = None,
-                grad_year: int | None = None, include_unspecified: bool = False) -> list[Job]:
+                grad_year: int | None = None, include_unspecified: bool = False,
+                countries: list[str] | None = None, include_remote: bool = True,
+                include_unknown_location: bool = True) -> list[Job]:
     now = now or datetime.now(timezone.utc)
     cutoff = now - timedelta(days=days)
     kept = []
@@ -699,6 +720,11 @@ def filter_jobs(jobs: list[Job], role: str, max_exp: int, days: int,
         m = match_title(job.title, role)
         if not m:
             continue
+        place, _label = geo.location_check(job.location, countries)         # cheap, so it runs before the text analysis
+        if (place == "no" or (place == "remote" and not include_remote)
+                or (place == "unknown" and not include_unknown_location)):
+            continue
+        job.countries, job.geo = geo.detect_countries(job.location), place
         if is_intern(job.title):
             job.job_type = "internship"
         if job.job_type == "internship" and not include_internships:
@@ -740,7 +766,8 @@ def filter_jobs(jobs: list[Job], role: str, max_exp: int, days: int,
 
 def _run_search(label: str, fetchers: list, role: str, max_exp: int, days: int,
                 include_internships: bool, not_found_msg: str,
-                grad_year: int | None = None, include_unspecified: bool = False) -> dict:
+                grad_year: int | None = None, include_unspecified: bool = False,
+                geo_opts: dict | None = None) -> dict:
     all_jobs, reached, errors, scanned = [], False, [], 0
     for name, fetch in fetchers:
         try:
@@ -756,24 +783,24 @@ def _run_search(label: str, fetchers: list, role: str, max_exp: int, days: int,
         return {"company": label, "status": "unreachable",
                 "reason": "; ".join(errors) if errors else not_found_msg, "jobs": []}
     matches = filter_jobs(all_jobs, role, max_exp, days, include_internships,
-                          grad_year=grad_year, include_unspecified=include_unspecified)
+                          grad_year=grad_year, include_unspecified=include_unspecified, **(geo_opts or {}))
     return {"company": label, "status": "found" if matches else "no_role",
             "scanned": scanned, "jobs": matches}
 
 
 def search_company(slug: str, role: str, max_exp: int, days: int,
                    include_internships: bool = True, grad_year: int | None = None,
-                   include_unspecified: bool = False) -> dict:
+                   include_unspecified: bool = False, geo_opts: dict | None = None) -> dict:
     """Try Greenhouse and Lever using a company slug."""
     fetchers = [(n, (lambda n=n: fetch_board_cached(n, slug))) for n in ADAPTERS]
     return _run_search(slug, fetchers, role, max_exp, days, include_internships,
                        "not found on Greenhouse, Lever or Ashby - paste its careers page link with --url instead",
-                       grad_year=grad_year, include_unspecified=include_unspecified)
+                       grad_year=grad_year, include_unspecified=include_unspecified, geo_opts=geo_opts)
 
 
 def search_url(url: str, role: str, max_exp: int, days: int,
                include_internships: bool = True, grad_year: int | None = None,
-               include_unspecified: bool = False) -> dict:
+               include_unspecified: bool = False, geo_opts: dict | None = None) -> dict:
     """Detect the portal from a careers page link, then search it."""
     d = detect_from_url(url)
     if d is None:
@@ -781,13 +808,16 @@ def search_url(url: str, role: str, max_exp: int, days: int,
                 "reason": "portal type not recognised (supported: Workday, Greenhouse, Lever, Ashby links)"}
     if d["ats"] == "workday":
         label = f"{d['tenant']} (workday)"
-        fetchers = [("workday", lambda: fetch_workday(d["host"], d["tenant"], d["site"], role, days))]
+        g = geo_opts or {}
+        fetchers = [("workday", lambda: fetch_workday(
+            d["host"], d["tenant"], d["site"], role, days, countries=g.get("countries"),
+            include_remote=g.get("include_remote", True), include_unknown=g.get("include_unknown_location", True)))]
     else:
         label = f"{d['slug']} ({d['ats']})"
         fetchers = [(d["ats"], lambda: fetch_board_cached(d["ats"], d["slug"]))]
     return _run_search(label, fetchers, role, max_exp, days, include_internships,
                        "careers site not found - check the link",
-                       grad_year=grad_year, include_unspecified=include_unspecified)
+                       grad_year=grad_year, include_unspecified=include_unspecified, geo_opts=geo_opts)
 
 
 # --------------------------------------------------------------------------

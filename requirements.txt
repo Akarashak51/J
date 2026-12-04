@@ -1,5 +1,10 @@
-# Required (the dashboard server):
+# Required (the website):
 flask>=3.0
+pymongo>=4.6          # MongoDB driver (use "pymongo[srv]" if your Atlas link starts with mongodb+srv:// and it fails)
+google-auth>=2.20     # checks the Google sign-in token
+requests>=2.31        # used by google-auth
+waitress>=3.0         # production web server that also works on Windows
 
-# Optional (only for test_dashboard_ui.py, the real-browser test):
-# playwright
+# Optional (only for the tests):
+# mongomock           # in-memory MongoDB used by test_dashboard_server.py
+# playwright          # real-browser test: test_dashboard_ui.py

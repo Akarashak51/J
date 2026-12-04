@@ -27,7 +27,8 @@ import job_agent as ja
 import job_store as store
 
 DEFAULT_PROFILE = {"roles": ["Software Engineer"], "max_exp": 2, "days": 3, "include_internships": True,
-                   "grad_year": 2027, "include_unspecified_batch": False}
+                   "grad_year": 2027, "include_unspecified_batch": False,
+                   "countries": [], "include_remote": True, "include_unknown_location": True}   # no countries = any
 
 
 def load_json(path: str):
@@ -52,10 +53,15 @@ def run_one(entry: dict, role: str, profile: dict) -> dict:
         raw_year = profile.get("grad_year")
         grad_year = int(raw_year) if raw_year not in (None, "", 0) else None     # None = do not filter by graduation year
         unspecified = bool(profile.get("include_unspecified_batch", False))
+        extra = {}
+        if profile.get("countries"):                       # only pass the country options when the user chose countries
+            extra["geo_opts"] = {"countries": list(profile["countries"]),
+                                 "include_remote": bool(profile.get("include_remote", True)),
+                                 "include_unknown_location": bool(profile.get("include_unknown_location", True))}
         if entry.get("url"):
-            res = ja.search_url(entry["url"], role, max_exp, days, include, grad_year, unspecified)
+            res = ja.search_url(entry["url"], role, max_exp, days, include, grad_year, unspecified, **extra)
         elif entry.get("slug"):
-            res = ja.search_company(entry["slug"], role, max_exp, days, include, grad_year, unspecified)
+            res = ja.search_company(entry["slug"], role, max_exp, days, include, grad_year, unspecified, **extra)
         else:
             res = {"status": "unreachable", "reason": "entry needs a 'slug' or a 'url'", "jobs": []}
     except Exception as e:  # one bad company must not stop the whole run
@@ -72,8 +78,9 @@ def _elapsed(start: float) -> str:
 
 def run_batch(companies: list[dict], profile: dict, workers: int = 4,
               progress: Callable[[str], None] | None = print,
-              on_progress: Callable[[int, int], None] | None = None) -> list[dict]:
-    ja.clear_board_cache()                      # every batch starts with fresh downloads
+              on_progress: Callable[[int, int], None] | None = None, fresh: bool = True) -> list[dict]:
+    if fresh:
+        ja.clear_board_cache()                  # the command line starts with fresh downloads; the server reuses recent ones
     pairs = [(c, r) for r in profile["roles"] for c in companies]
     results: list = [None] * len(pairs)
     start = time.time()

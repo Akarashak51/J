@@ -1,7 +1,7 @@
 JOB AGENT - ALL COMMANDS  (Windows PowerShell)
 ==============================================
 RULES THAT AVOID MISTAKES
- - Copy ONE command at a time (each gray block below), paste it, press Enter, wait for it to finish.
+ - Copy ONE command at a time (each block below), paste it, press Enter, wait for it to finish.
  - Always run commands from your project folder. Open PowerShell and run this first:
 
 cd C:\Users\avesh\Downloads\J-1
@@ -9,58 +9,69 @@ cd C:\Users\avesh\Downloads\J-1
 
 A. ONE-TIME SETUP
 -----------------
-A1. Install the one required package:
+A1. Install the packages (Flask, MongoDB driver, Google sign-in check, web server):
 
-pip install flask
+pip install -r requirements.txt
 
-A2. (Optional) only if you want the real-browser test:
+A2. MongoDB. Pick ONE:
+    (a) MongoDB Atlas (free, online): create a free cluster at https://www.mongodb.com/atlas, make a database user,
+        under "Network Access" add your IP address, then "Connect > Drivers" and copy the connection string.
+    (b) MongoDB installed on this computer: nothing to copy, the default address mongodb://localhost:27017 works.
 
-pip install playwright
+A3. Make your settings file and open it in Notepad:
+
+Copy-Item .env.example .env
+
+notepad .env
+
+    Fill in:  MONGODB_URI   (your Atlas string, or leave the default for local MongoDB)
+              SECRET_KEY    (make one with the next command and paste it)
+
+python -c "import secrets; print(secrets.token_hex(32))"
+
+A4. (Optional) "Continue with Google":
+    Google Cloud Console > APIs & Services > Credentials > Create credentials > OAuth client ID > "Web application".
+    Under "Authorised JavaScript origins" add  http://127.0.0.1:5000  and  http://localhost:5000
+    (and your website address when hosted). Paste the client ID into .env as GOOGLE_CLIENT_ID=...
+    Without it the page simply hides the Google button; email + password still works.
+
+A5. Check the connection and create the database indexes (last line must say "Indexes are ready"):
+
+python manage.py check
+
+A6. (Optional) only for the tests:
+
+pip install mongomock playwright
 
 python -m playwright install chromium
 
 
-B. INSTALL OR UPDATE THE CODE
------------------------------
-B1. Move your old code files into a backup folder (nothing is deleted):
-
-New-Item -ItemType Directory -Force old_backup | Out-Null
-
-Move-Item .\*.py .\old_backup\ -Force
-
-B2. Unzip the new code into this folder (job_agent_project.zip must be in C:\Users\avesh\Downloads).
-    This keeps your companies.json, profile.json, jobs.db and triage_out folder untouched:
-
-Expand-Archive -Path ..\job_agent_project.zip -DestinationPath . -Force
-
-B3. Check that every file is the current version (last line must say EVERYTHING IS UP TO DATE):
+B. CHECK THE CODE
+-----------------
+B1. Check that every file is the current version (last line must say EVERYTHING IS UP TO DATE):
 
 python check_install.py
 
-B4. Run all the tests (last line must say ALL TESTS PASSED):
+B2. Run all the tests (last line must say ALL TESTS PASSED):
 
 python run_all_tests.py
 
 
 C. EVERY-DAY USE
 ----------------
-C1. Start the dashboard, then open http://127.0.0.1:5000 in your browser. In "Search settings" choose your graduation year,
-    experience, how many days back (1 to 5) and your roles, then press "Run search". Watch the progress bar.
-    Every job has an Apply button. Stop the server with Ctrl+C.
+C1. Start the website, then open http://127.0.0.1:5000 . Create an account (or sign in with Google), choose your roles,
+    graduation year, experience, COUNTRIES and companies on the left, and press "Run search".
+    Every person who signs in has their own settings and their own jobs. Stop the server with Ctrl+C.
 
 python dashboard_server.py
 
-C2. Run a search without the browser (also saves the jobs to jobs.db):
+C2. Copy the jobs of your OLD jobs.db into your new account (create the account on the website first):
 
-python run_batch.py
+python manage.py import-sqlite you@example.com jobs.db
 
-C3. See how many jobs are remembered:
+C3. See how much is stored:
 
-python job_store.py stats
-
-C4. Save every remembered job to a CSV you can open in Excel:
-
-python job_store.py export jobs_export.csv
+python manage.py stats
 
 
 D. THE COMPANY LIST
@@ -95,27 +106,26 @@ D7. After typing yes / no in the "approve" column of triage_out\review.csv and S
 python triage_companies.py --apply-review triage_out\review.csv --merge companies.json
 
 
-E. VS CODE SHOWS RED ERRORS THAT DO NOT MATCH THE FILES
---------------------------------------------------------
-E1. In VS Code use File > Open Folder and open exactly C:\Users\avesh\Downloads\J-1
-E2. Press Ctrl+Shift+P, type  Python: Restart Language Server  and press Enter.
-E3. Press Ctrl+Shift+P, type  Developer: Reload Window  and press Enter.
-E4. Proof that the code itself is fine (must print: missing: [] ):
-
-python -c "import run_batch as r; print('missing:', [n for n in ('DEFAULT_PROFILE','run_batch','run_one','refresh','serialise','load_json') if not hasattr(r, n)])"
-
-E5. List the copies of the main files. If you see names like "run_batch (1).py" or "run_batch_1.py", delete the extras:
-
-Get-ChildItem *.py | Select-Object Name, Length, LastWriteTime
-
-E6. Delete one extra file whose name has brackets (example):
-
-Remove-Item -LiteralPath ".\run_batch (1).py"
+E. HOSTING (for example on Render)
+----------------------------------
+ - Start command:  python dashboard_server.py
+ - Environment variables to set on the host: MONGODB_URI, SECRET_KEY, GOOGLE_CLIENT_ID (optional).
+   The host sets PORT itself; the cookie is then marked Secure (HTTPS only) automatically.
+ - In Google Cloud Console add your website address under "Authorised JavaScript origins".
+ - Do NOT upload the .env file.
 
 
-F. IF SOMETHING FAILS, SEND ME THE OUTPUT OF THESE TWO COMMANDS
-----------------------------------------------------------------
+F. THE OLD COMMAND-LINE TOOLS STILL WORK
+----------------------------------------
+python run_batch.py            search from the command line (uses profile.json and the old jobs.db)
+python build_dashboard.py      make a single offline dashboard.html from results.json
+
+
+G. IF SOMETHING FAILS, SEND ME THE OUTPUT OF THESE COMMANDS
+-----------------------------------------------------------
 
 python check_install.py
+
+python manage.py check
 
 python run_all_tests.py

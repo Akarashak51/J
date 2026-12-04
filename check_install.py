@@ -10,9 +10,8 @@ import inspect
 import json
 import os
 import sys
-import time
 
-EXPECTED_JOB_AGENT = (0, 5, 1)
+EXPECTED_JOB_AGENT = (0, 6, 0)
 
 # (module/file, what it must contain, what that feature is)
 CHECKS = [
@@ -25,13 +24,22 @@ CHECKS = [
     ("run_batch", "run_batch:progress", "progress counter"),
     ("run_batch", "refresh:db_path", "remembering jobs in the database"),
     ("run_batch", "refresh:on_progress", "the progress bar"),
-    ("dashboard_server", "normalize_settings", "choosing roles and experience on the dashboard"),
+    ("dashboard_server", "normalize_settings", "choosing roles, experience, countries and companies on the dashboard"),
     ("dashboard_server", "ROLE_GROUPS", "grouped role choices (Software / ECE / General)"),
+    ("geo", "catalogue", "the country list (80+ countries)"),
+    ("geo", "location_allowed", "searching only the countries you chose"),
+    ("job_agent", "filter_jobs:countries", "country filter in the job search"),
+    ("users", "login_with_google", "Google sign-in"),
+    ("users", "register", "email and password accounts"),
+    ("jobs_mongo", "ingest_run", "job storage in MongoDB"),
+    ("jobs_mongo", "query_jobs", "fast filtered job lists from MongoDB"),
+    ("search_service", "SearchManager", "a separate search for every signed-in person"),
+    ("db", "ensure_indexes", "MongoDB indexes"),
     ("job_store", "ingest_run", "job database (only new jobs are shown)"),
     ("job_store", "set_status", "Applied / Save for later / Skip"),
     ("job_store", "_migrate", "automatic upgrade of an older jobs.db"),
     ("build_dashboard", "build_html:live", "dashboard page with settings panel"),
-    ("dashboard_server", "create_app:db_path", "dashboard server with job tracking"),
+    ("dashboard_server", "create_app:db", "dashboard server connected to MongoDB"),
     ("add_company", "add_entry", "add_company helper"),
     ("triage_companies", "strict_name_match", "strict company-name matching"),
     ("triage_companies", "audit_cache", "--audit"),
@@ -73,31 +81,34 @@ def main() -> int:
 
     ds = loaded.get("dashboard_server")
     if ds is not None and hasattr(ds, "create_app"):
-        wired = "rb.refresh(" in inspect.getsource(ds.create_app) and "def route_refresh" in inspect.getsource(ds.create_app)
+        wired = "SearchManager(" in inspect.getsource(ds.create_app) and "def route_search" in inspect.getsource(ds.create_app)
         print(f"[{'OK' if wired else 'EDITED'}] dashboard_server.py - the Run search button is wired to the real search")
         if not wired:
             problems.append("dashboard_server.py has been edited (the Run search button would fail)")
 
     print()
-    for path, what in (("companies.json", "company list"), ("profile.json", "search settings")):
+    for path, what in (("companies.json", "company list"),):
         try:
             data = json.load(open(path, encoding="utf-8"))
-            detail = f"{len(data)} companies" if isinstance(data, list) else f"roles: {data.get('roles')}"
+            detail = f"{len(data)} companies"
             print(f"[OK] {path} - {detail}")
         except (OSError, json.JSONDecodeError) as e:
             print(f"[!!] {path} - cannot read the {what}: {e}")
+    for path in ("static/app.html", "static/app.js", "static/app.css", "static/login.html", "static/login.js"):
+        ok = os.path.exists(path)
+        print(f"[{'OK' if ok else 'MISSING'}] {path}")
+        if not ok:
+            problems.append(f"{path} is missing")
+    env = os.environ.get("MONGODB_URI") or (os.path.exists(".env") and "MONGODB_URI" in open(".env", encoding="utf-8-sig").read())
+    print("[OK] MongoDB address is set" if env else "[--] .env not found: copy .env.example to .env and fill in MONGODB_URI (default is a local MongoDB)")
     if "job_store" in loaded:
         store = loaded["job_store"]
         if os.path.exists("jobs.db"):
             n = store.counts("jobs.db")
-            print(f"[OK] jobs.db - {sum(n.values())} jobs remembered: " + ", ".join(f"{v} {k}" for k, v in n.items()))
+            print(f"[OK] jobs.db (old database) - {sum(n.values())} jobs. Copy them into your account with: "
+                  "python manage.py import-sqlite you@example.com jobs.db")
         else:
-            print("[--] jobs.db - not created yet (your first search creates it)")
-    try:
-        age_h = (time.time() - os.path.getmtime("results.json")) / 3600
-        print(f"[OK] results.json - last updated {age_h:.1f} hours ago" + ("  (stale: press Run search)" if age_h > 24 else ""))
-    except OSError:
-        print("[--] results.json - not created yet (press Run search)")
+            print("[--] no old jobs.db - nothing to import")
 
     print()
     if problems:
