@@ -177,8 +177,20 @@ def _public(doc: dict, latest_run: int | None) -> dict:
     }
 
 
+def _scope(f: dict, scope_countries: list[str] | None, country: str = "") -> None:
+    """Strict countries: with countries chosen, only jobs located in one of them are visible."""
+    if scope_countries:
+        if country and country not in scope_countries:
+            f["countries"] = {"$in": []}                    # asked for a country that is not chosen: nothing matches
+        else:
+            f["countries"] = country or {"$in": list(scope_countries)}
+    elif country:
+        f["countries"] = country
+
+
 def build_filter(user_id: ObjectId, *, tab: str = "new", q: str = "", role: str = "", company: str = "",
-                 country: str = "", job_type: str = "", exp: str = "", match: str = "", batch: str = "") -> dict:
+                 country: str = "", job_type: str = "", exp: str = "", match: str = "", batch: str = "",
+                 scope_countries: list[str] | None = None) -> dict:
     f: dict = {"user_id": user_id}
     if tab in ("new", "saved", "applied", "skipped", "seen"):
         f["status"] = tab
@@ -192,8 +204,7 @@ def build_filter(user_id: ObjectId, *, tab: str = "new", q: str = "", role: str 
         f["roles"] = role
     if company:
         f["company"] = company
-    if country:
-        f["countries"] = country
+    _scope(f, scope_countries, country)
     if job_type in ("full-time", "internship"):
         f["job_type"] = job_type
     if exp in ("fit", "unspecified"):
@@ -222,19 +233,25 @@ def query_jobs(db, user_id: ObjectId, *, sort: str = "best", page: int = 1, per_
             "pages": max(1, -(-total // per_page))}
 
 
-def tab_counts(db, user_id: ObjectId) -> dict:
+def tab_counts(db, user_id: ObjectId, scope_countries: list[str] | None = None) -> dict:
     counts = {s: 0 for s in ALL_STATUSES}
-    for row in db.jobs.aggregate([{"$match": {"user_id": user_id}}, {"$group": {"_id": "$status", "n": {"$sum": 1}}}]):
+    match: dict = {"user_id": user_id}
+    _scope(match, scope_countries)
+    for row in db.jobs.aggregate([{"$match": match}, {"$group": {"_id": "$status", "n": {"$sum": 1}}}]):
         counts[row["_id"]] = row["n"]
     counts["all"] = sum(counts[s] for s in ALL_STATUSES)
     return counts
 
 
-def facets(db, user_id: ObjectId) -> dict:
+def facets(db, user_id: ObjectId, scope_countries: list[str] | None = None) -> dict:
     """Values for the filter drop-downs on the page."""
-    return {"companies": sorted(db.jobs.distinct("company", {"user_id": user_id}), key=str.lower),
-            "roles": sorted(db.jobs.distinct("roles", {"user_id": user_id}), key=str.lower),
-            "countries": sorted(db.jobs.distinct("countries", {"user_id": user_id}))}
+    flt: dict = {"user_id": user_id}
+    _scope(flt, scope_countries)
+    countries = db.jobs.distinct("countries", flt)
+    if scope_countries:
+        countries = [c for c in countries if c in scope_countries]
+    return {"companies": sorted(db.jobs.distinct("company", flt), key=str.lower),
+            "roles": sorted(db.jobs.distinct("roles", flt), key=str.lower), "countries": sorted(countries)}
 
 
 def get_description(db, user_id: ObjectId, key: str) -> str | None:

@@ -158,7 +158,8 @@ def login_with_google(db, claims: dict) -> dict:
 # ---- profile ------------------------------------------------------------------------------------------------------
 
 def get_profile(user: dict) -> dict:
-    return {**DEFAULT_PROFILE, **(user.get("profile") or {})}
+    # accounts saved before strict countries may still carry the old "include remote / unclear" switches: ignore them
+    return {**DEFAULT_PROFILE, **(user.get("profile") or {}), "include_remote": False, "include_unknown_location": False}
 
 
 def save_profile(db, user_id: ObjectId, profile: dict, name: str | None = None) -> None:

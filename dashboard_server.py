@@ -267,8 +267,9 @@ def create_app(db, companies_path: str = "companies.json", config: cfg.Config | 
     @app.get("/api/summary")
     def route_summary():
         user = need_user()
-        return jsonify(counts=store.tab_counts(db, user["_id"]), last_run=store.last_run(db, user["_id"]),
-                       facets=store.facets(db, user["_id"]), companies_total=len(load_companies()))
+        scope = accounts.get_profile(user)["countries"]
+        return jsonify(counts=store.tab_counts(db, user["_id"], scope), last_run=store.last_run(db, user["_id"]),
+                       facets=store.facets(db, user["_id"], scope), companies_total=len(load_companies()))
 
     @app.get("/api/jobs")
     def route_jobs():
@@ -279,7 +280,8 @@ def create_app(db, companies_path: str = "companies.json", config: cfg.Config | 
                 db, user["_id"], tab=a.get("tab", "new"), q=a.get("q", ""), role=a.get("role", ""),
                 company=a.get("company", ""), country=a.get("country", ""), job_type=a.get("type", ""),
                 exp=a.get("exp", ""), match=a.get("match", ""), batch=a.get("batch", ""), sort=a.get("sort", "best"),
-                page=int(a.get("page", 1)), per_page=int(a.get("per_page", store.PAGE_SIZE)))
+                page=int(a.get("page", 1)), per_page=int(a.get("per_page", store.PAGE_SIZE)),
+                scope_countries=accounts.get_profile(user)["countries"])
         except ValueError as e:
             return api_error(str(e), 400)
         if a.get("tab", "new") == "new":

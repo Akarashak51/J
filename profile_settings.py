@@ -12,7 +12,7 @@ MAX_EXPERIENCE_YEARS = 10
 MAX_DAYS = 5                # jobs older than about 5 days have usually collected too many applicants
 MIN_GRAD_YEAR = 2024
 MAX_GRAD_YEAR = 2032
-MAX_COMPANIES = 400
+MAX_COMPANIES = 3000
 MAX_NAME_LENGTH = 80
 
 # Roles offered as one-click choices on the page, in groups. Anything else can be typed in.
@@ -38,8 +38,8 @@ ROLE_PRESETS = [role for group in ROLE_GROUPS for role in group["roles"]]
 
 DEFAULT_PROFILE = {
     "roles": ["Software Engineer"], "max_exp": 0, "days": 3, "include_internships": True, "grad_year": 2027,
-    "include_unspecified_batch": True, "countries": ["India"], "include_remote": True,
-    "include_unknown_location": True, "companies": [],
+    "include_unspecified_batch": True, "countries": ["India"], "include_remote": False,
+    "include_unknown_location": False, "companies": [],   # companies: empty = never chosen yet (treated as all)
 }
 
 
@@ -120,6 +120,8 @@ def normalize_settings(raw: object, current: dict, known_companies: list[str] | 
     companies_in = raw.get("companies", current.get("companies", []))
     if not isinstance(companies_in, list) or not all(isinstance(c, str) for c in companies_in):
         raise ValueError("companies must be a list of names")
+    if "companies" in raw and not [c for c in companies_in if c.strip()]:
+        raise ValueError("choose at least one company")
     allowed = set(known_companies) if known_companies is not None else None
     companies = []
     for name in companies_in:
@@ -133,5 +135,6 @@ def normalize_settings(raw: object, current: dict, known_companies: list[str] | 
             "grad_year": grad_year, "countries": countries, "companies": companies,
             "include_unspecified_batch": _flag(raw, "include_unspecified_batch", current,
                                                "showing jobs that do not mention a batch"),
-            "include_remote": _flag(raw, "include_remote", current, "remote jobs"),
-            "include_unknown_location": _flag(raw, "include_unknown_location", current, "jobs with an unclear location")}
+            # strict countries: when countries are chosen, only jobs located in them are kept (no "remote" or
+            # "unclear location" extras)
+            "include_remote": False, "include_unknown_location": False}

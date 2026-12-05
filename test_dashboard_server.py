@@ -222,11 +222,15 @@ def test_profile_is_saved_per_person_with_countries_and_companies():
     assert saved["profile"]["roles"] == ["Embedded Engineer", "VLSI Engineer"]
     assert saved["profile"]["countries"] == ["Russia", "China", "Germany"]         # names, codes and case all accepted
     assert saved["profile"]["companies"] == ["Beta"] and saved["profile"]["include_remote"] is False
+    a.post("/api/profile", {"settings": {**settings, "include_remote": True, "include_unknown_location": True}}, method="put")
+    again = a.get("/api/me").get_json()["profile"]
+    assert again["include_remote"] is False and again["include_unknown_location"] is False    # strict: cannot be switched on
     assert saved["user"]["name"] == "Asha K"
     other = b.get("/api/me").get_json()                                            # the other person is untouched
     assert other["profile"]["roles"] == ["Software Engineer"] and other["profile"]["countries"] == ["India"]
     for bad in ({**settings, "countries": ["Atlantis"]}, {**settings, "roles": []}, {**settings, "max_exp": 99},
-                {**settings, "days": 9}, {**settings, "countries": "India"}, {**settings, "companies": [1]}):
+                {**settings, "days": 9}, {**settings, "countries": "India"}, {**settings, "companies": [1]},
+                {**settings, "companies": []}):                                     # at least one company must be ticked
         assert a.post("/api/profile", {"settings": bad}, method="put").status_code == 400
     assert a.post("/api/profile", {"settings": {**settings, "countries": []}}, method="put").status_code == 200
 
@@ -263,6 +267,8 @@ def test_server_side_filters_sorting_and_paging():
     env = Env()
     c = env.client()
     c.signup()
+    assert c.post("/api/profile", {"settings": {"roles": ["Software Engineer"], "max_exp": 0, "days": 3, "include_internships": True,
+                                                "grad_year": 2027, "countries": [], "companies": ["Alpha"]}}, method="put").status_code == 200
     jobs = [job(f"Software Engineer {i}", f"https://x.com/{i}", posted=f"2026-12-0{1 + i % 3}T05:00:00+00:00") for i in range(30)]
     jobs.append(job("Intern Hardware", "https://x.com/h", location="Moscow", countries=["Russia"], job_type="internship",
                     match="related", batch="internship"))
@@ -287,6 +293,33 @@ def test_server_side_filters_sorting_and_paging():
     assert best["match"] == "exact" and best["batch"] == "yes"
     facets = c.get("/api/summary").get_json()["facets"]
     assert facets["companies"] == ["Alpha", "Beta"] and facets["countries"] == ["India", "Russia"]
+
+
+def test_countries_are_strict_in_the_lists_counts_and_filters():
+    env = Env()
+    c = env.client()
+    c.signup()
+    rows = [job("India job", "https://x.com/in"),
+            job("Russia job", "https://x.com/ru", location="Moscow", countries=["Russia"]),
+            job("China job", "https://x.com/cn", location="Shanghai", countries=["China"]),
+            job("Remote job", "https://x.com/rm", location="Remote", countries=[], geo="remote"),
+            job("Unclear job", "https://x.com/un", location="2 Locations", countries=[], geo="unknown")]
+    seed(env, "a@example.com", ("Alpha", "Software Engineer", rows))
+    titles = lambda url: sorted(j["title"] for j in c.get(url).get_json()["jobs"])
+    base = {"roles": ["Software Engineer"], "max_exp": 0, "days": 3, "include_internships": True, "grad_year": 2027}
+
+    def choose(countries):
+        assert c.post("/api/profile", {"settings": {**base, "countries": countries, "companies": ["Alpha"]}}, method="put").status_code == 200
+    choose(["India"])                                                                    # the default: India only
+    assert titles("/api/jobs?tab=all") == ["India job"]
+    assert c.get("/api/summary").get_json()["counts"]["all"] == 1
+    choose(["Russia", "China"])
+    assert titles("/api/jobs?tab=all") == ["China job", "Russia job"]                    # no remote, no unclear, no India
+    assert c.get("/api/summary").get_json()["facets"]["countries"] == ["China", "Russia"]
+    assert titles("/api/jobs?tab=all&country=Russia") == ["Russia job"]
+    assert titles("/api/jobs?tab=all&country=India") == []                               # not chosen: never shown
+    choose([])                                                                           # no country chosen = every job
+    assert len(titles("/api/jobs?tab=all")) == 5
 
 
 def test_new_jobs_are_shown_once_then_filed_as_seen_at_the_next_search():
@@ -327,7 +360,8 @@ def test_search_uses_the_signed_in_persons_profile_and_stores_results_under_thei
         calls.append(profile)
         on_progress(1, 2)
         on_progress(2, 2)
-        rows = [job(f"{r} job", f"https://x.com/{r.replace(' ', '')}") for r in profile["roles"]]
+        where = (profile["countries"] or ["India"])[:1]
+        rows = [job(f"{r} job", f"https://x.com/{r.replace(' ', '')}", countries=where) for r in profile["roles"]]
         return results(("Alpha", profile["roles"][0], rows))
 
     env = Env(runner=runner)
@@ -430,6 +464,9 @@ def test_import_from_the_old_sqlite_database():
     user = env.db.users.find_one({"email": "a@example.com"})
     assert store.import_sqlite(env.db, user["_id"], path) == 1
     assert store.import_sqlite(env.db, user["_id"], path) == 1                         # running it twice adds nothing
+    assert c.get("/api/jobs?tab=applied").get_json()["total"] == 0                    # default scope is India: a Berlin job is hidden
+    c.post("/api/profile", {"settings": {"roles": ["Software Engineer"], "max_exp": 0, "days": 3, "include_internships": True,
+                                         "countries": ["Germany"], "companies": ["Alpha"]}}, method="put")
     got = c.get("/api/jobs?tab=applied").get_json()
     assert got["total"] == 1 and got["jobs"][0]["countries"] == ["Germany"]
 

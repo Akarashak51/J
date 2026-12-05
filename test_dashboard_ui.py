@@ -82,6 +82,19 @@ def test_login_countries_search_and_separate_profiles():
             a.fill("#country-q", "chi")
             assert a.locator(".country").count() == 2                                # China, Chile
             a.fill("#country-q", "")
+            assert a.inner_text("#company-count") == "2 of 2 chosen"                  # first time: all companies are ticked
+            a.click("#company-none")
+            assert a.inner_text("#company-count") == "0 of 2 chosen"
+            a.click("#run")
+            assert "Tick at least one company" in a.inner_text("#rstatus")             # nothing chosen: no search
+            a.click("#company-all")                                                  # one click ticks every company
+            assert a.inner_text("#company-count") == "2 of 2 chosen"
+            a.fill("#company-q", "down")
+            a.click("#company-none")                                                 # Clear only touches the listed ones
+            assert a.inner_text("#company-count") == "1 of 2 chosen"
+            a.fill("#company-q", "")
+            a.click('#companies label:has-text("Down Co") input')
+            a.click("#company-all")
             a.click('.country[title="Russia"] >> nth=0')
             a.click('.country[title="China"] >> nth=0')
             a.click('.chip:text-is("Embedded Engineer")')

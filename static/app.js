@@ -161,7 +161,7 @@
   }
   function paintCompanyCount() {
     const total = S.meta.companies.length;
-    $("company-count").textContent = draft.companies.length ? draft.companies.length + " of " + total + " chosen" : "all " + total;
+    $("company-count").textContent = draft.companies.length + " of " + total + " chosen";
   }
 
   function readDraft() {
@@ -170,8 +170,6 @@
     draft.grad_year = $("s_year").value === "" ? null : Number($("s_year").value);
     draft.include_internships = $("s_intern").checked;
     draft.include_unspecified_batch = $("s_unspec").checked;
-    draft.include_remote = $("s_remote").checked;
-    draft.include_unknown_location = $("s_unknown").checked;
     return draft;
   }
   function paintDraft() {
@@ -180,8 +178,6 @@
     fillSelect($("s_year"), [["", "Any year (no filtering)"]].concat(S.meta.years.map((y) => [y, y + " graduates"])), draft.grad_year == null ? "" : draft.grad_year);
     $("s_intern").checked = !!draft.include_internships;
     $("s_unspec").checked = !!draft.include_unspecified_batch;
-    $("s_remote").checked = !!draft.include_remote;
-    $("s_unknown").checked = !!draft.include_unknown_location;
     $("s_unspec_label").hidden = draft.grad_year == null;
     renderRoles();
     renderCountries();
@@ -228,6 +224,7 @@
   async function runSearch() {
     readDraft();
     if (!draft.roles.length) { say("Choose at least one role first.", true); return; }
+    if (!draft.companies.length) { say("Tick at least one company first (or press Select all).", true); return; }
     setBusy(true);
     say("Starting...");
     $("done").hidden = true;
@@ -246,10 +243,13 @@
   async function saveSettings() {
     readDraft();
     if (!draft.roles.length) { say("Choose at least one role first.", true); return; }
+    if (!draft.companies.length) { say("Tick at least one company first (or press Select all).", true); return; }
     try {
       await api("PUT", "/api/profile", { settings: draft });
       S.profile = JSON.parse(JSON.stringify(draft));
-      say("Settings saved. They are used the next time you search.");
+      say("Settings saved. The list now shows only your chosen countries.");
+      S.page = 1;
+      await refreshAll();
     } catch (e) { say(e.message, true); }
   }
 
@@ -386,6 +386,7 @@
       S.me = me.user; S.csrf = me.csrf; S.meta = meta; S.profile = me.profile;
     } catch (e) { return; }
     draft = JSON.parse(JSON.stringify(S.profile));
+    if (!draft.companies.length) draft.companies = S.meta.companies.slice();   // never chosen yet: start with all ticked
     paintUser();
     paintDraft();
     await loadSummary();
@@ -402,7 +403,9 @@
   $("custom-role").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addCustomRole(); } });
   $("country-q").addEventListener("input", (e) => { S.countryQ = e.target.value; renderCountries(); });
   $("company-q").addEventListener("input", (e) => { S.companyQ = e.target.value; renderCompanies(); });
-  $("company-all").onclick = () => { draft.companies = []; renderCompanies(); };
+  const shownCompanies = () => S.meta.companies.filter((c) => !S.companyQ.trim() || c.toLowerCase().includes(S.companyQ.trim().toLowerCase()));
+  $("company-all").onclick = () => { draft.companies = [...new Set(draft.companies.concat(shownCompanies()))]; renderCompanies(); };
+  $("company-none").onclick = () => { const gone = new Set(shownCompanies()); draft.companies = draft.companies.filter((c) => !gone.has(c)); renderCompanies(); };
   $("s_year").addEventListener("change", () => { $("s_unspec_label").hidden = $("s_year").value === ""; });
   let timer = null;
   const reload = () => { S.page = 1; loadJobs(); };
@@ -414,7 +417,9 @@
   $("rename").onclick = () => { $("name-edit").hidden = !$("name-edit").hidden; $("name-input").value = S.me.name; $("name-input").focus(); };
   $("name-save").onclick = async () => {
     try {
-      const r = await api("PUT", "/api/profile", { settings: S.profile, name: $("name-input").value });
+      const keep = Object.assign({}, S.profile);
+      if (!keep.companies.length) delete keep.companies;   // never chosen yet: leave it unset
+      const r = await api("PUT", "/api/profile", { settings: keep, name: $("name-input").value });
       S.me.name = r.name; paintUser(); $("name-edit").hidden = true; toast("Name saved");
     } catch (e) { say(e.message, true); }
   };

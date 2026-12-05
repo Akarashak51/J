@@ -62,15 +62,18 @@
       <h3>Countries <small id="country-count"></small></h3>
       <input type="search" id="country-q" placeholder="Search countries" aria-label="Search countries">
       <div class="atlas" id="atlas"></div>
-      <label class="toggle"><input type="checkbox" id="s_remote"> Include remote jobs that name no country</label>
-      <label class="toggle"><input type="checkbox" id="s_unknown"> Include jobs whose location is unclear</label>
+      <p class="count-line" id="country-note">Strict: only jobs located in the countries you tick are shown. Remote jobs and jobs with no clear country are left out.</p>
     </div>
 
     <div class="sec">
       <h3>Companies <small id="company-count"></small></h3>
       <input type="search" id="company-q" placeholder="Search companies" aria-label="Search companies">
       <div class="companies-box" id="companies"></div>
-      <div class="add"><button class="btn small" id="company-all" type="button">Search all companies</button></div>
+      <div class="add">
+        <button class="btn small" id="company-all" type="button">Select all</button>
+        <button class="btn small" id="company-none" type="button">Clear</button>
+      </div>
+      <p class="count-line">Only the ticked companies are searched.</p>
     </div>
   </aside>
 
