@@ -9,7 +9,7 @@ Then open:      http://127.0.0.1:5000
 
 Options:
   --port 5000        port to listen on (the PORT environment variable wins; hosts like Render set it)
-  --workers 12       parallel portal downloads per search
+  --workers 6        parallel portal downloads per search
   --auto-hours 0     (unused, kept so old commands still work)
 """
 
@@ -54,7 +54,7 @@ def verify_google_token(token: str, client_id: str) -> dict:
 
 
 def create_app(db, companies_path: str = "companies.json", config: cfg.Config | None = None, runner=None,
-               google_verifier=None, workers: int = 12, min_gap: float = 60) -> Flask:
+               google_verifier=None, workers: int = 6, min_gap: float = 60, max_concurrent: int = 1) -> Flask:
     config = config or cfg.from_env()
     app = Flask(__name__, static_folder=None)
     app.config.update(
@@ -81,7 +81,8 @@ def create_app(db, companies_path: str = "companies.json", config: cfg.Config | 
     def company_names() -> list[str]:
         return [c.get("name") or c.get("slug") or c.get("url") or "?" for c in load_companies()]
 
-    manager = SearchManager(db, load_companies, workers=workers, runner=runner, min_gap=min_gap)
+    manager = SearchManager(db, load_companies, workers=workers, runner=runner, min_gap=min_gap,
+                            max_concurrent=max_concurrent)
 
     # ---- helpers -------------------------------------------------------------------------------------------------
 
@@ -345,7 +346,8 @@ def main() -> int:
     p = argparse.ArgumentParser(description="Job dashboard website")
     p.add_argument("--companies", default="companies.json")
     p.add_argument("--port", type=int, default=None)
-    p.add_argument("--workers", type=int, default=12, help="parallel portal downloads per search")
+    p.add_argument("--workers", type=int, default=int(os.environ.get("SEARCH_WORKERS", "6")),
+                   help="parallel portal downloads per search (lower = less memory; SEARCH_WORKERS in .env)")
     p.add_argument("--auto-hours", type=float, default=0, help="unused: every person now starts their own search")
     args = p.parse_args()
 
@@ -357,7 +359,8 @@ def main() -> int:
         print(f"\n{e}\n")
         return 1
     ensure_indexes(db)
-    app = create_app(db, args.companies, config, workers=args.workers)
+    app = create_app(db, args.companies, config, workers=args.workers,
+                     max_concurrent=int(os.environ.get("MAX_CONCURRENT_SEARCHES", "1")))
     if config.secret_is_random:
         print("Note: SECRET_KEY is not set, so everyone is signed out whenever the server restarts. Set it in .env.")
     if not config.google_client_id:

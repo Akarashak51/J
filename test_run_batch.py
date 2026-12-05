@@ -191,6 +191,95 @@ def test_sample_config_files_are_valid():
     assert prof["roles"] and prof["max_exp"] >= 0
 
 
+def test_board_cache_is_compressed_bounded_and_never_shared_between_callers():
+    import job_agent as ja
+    from datetime import datetime, timezone
+    calls = []
+
+    def adapter(slug):
+        calls.append(slug)
+        return [ja.Job(title="Software Engineer", company=slug, location="Pune", url=f"https://x/{slug}/{i}", source="greenhouse",
+                       posted=datetime.now(timezone.utc), date_kind="published", description="text " * 2000) for i in range(30)]
+    saved = dict(ja.ADAPTERS), ja.BOARD_CACHE_BYTES
+    ja.ADAPTERS["greenhouse"] = adapter
+    ja.clear_board_cache()
+    try:
+        a = ja.fetch_board_cached("greenhouse", "one")
+        b = ja.fetch_board_cached("greenhouse", "one")
+        assert calls == ["one"] and a is not b                                   # downloaded once, but separate copies
+        a[0].countries = ["Russia"]
+        assert ja.fetch_board_cached("greenhouse", "one")[0].countries == []      # one caller cannot change another's jobs
+        blob = ja._BOARD_CACHE[("greenhouse", "one")][2]
+        assert blob < 30 * 10000 / 5                                               # far smaller than the raw text
+        with ja.board_scope():                                                     # inside a scope: unpacked once
+            assert ja.fetch_board_cached("greenhouse", "one") is ja.fetch_board_cached("greenhouse", "one")
+        ja.BOARD_CACHE_BYTES = int(blob * 2.5)                                     # room for two boards only
+        for slug in ("two", "three", "four"):
+            ja.fetch_board_cached("greenhouse", slug)
+        assert sum(e[2] for e in ja._BOARD_CACHE.values()) <= ja.BOARD_CACHE_BYTES and len(ja._BOARD_CACHE) <= 2
+        assert ("greenhouse", "four") in ja._BOARD_CACHE                           # the newest stays, the oldest go
+    finally:
+        ja.ADAPTERS.clear()
+        ja.ADAPTERS.update(saved[0])
+        ja.BOARD_CACHE_BYTES = saved[1]
+        ja.clear_board_cache()
+
+
+def test_a_cached_not_found_error_does_not_leak_memory():
+    import gc
+    import weakref
+    import job_agent as ja
+    from datetime import datetime, timezone
+
+    class Marker(list):
+        pass
+    holder = []
+
+    def adapter(slug):
+        raise ja.PortalNotFound("no such board")
+    saved = dict(ja.ADAPTERS)
+    ja.ADAPTERS["lever"] = adapter
+    ja.clear_board_cache()
+    try:
+        depth = 0
+        for _ in range(60):
+            big = Marker([ja.Job(title="t", company="c", location="l", url="u", source="s", posted=datetime.now(timezone.utc),
+                                 date_kind="published", description="x" * 1000)])
+            holder.append(weakref.ref(big))
+            try:
+                ja.fetch_board_cached("lever", "nope")
+            except ja.PortalNotFound as e:
+                tb, depth = e.__traceback__, 0
+                while tb:
+                    depth, tb = depth + 1, tb.tb_next
+            del big
+        gc.collect()
+        assert depth <= 2                                                          # a fresh exception each time: no growing chain
+        assert sum(1 for r in holder if r() is not None) == 0                      # nothing keeps earlier job lists alive
+    finally:
+        ja.ADAPTERS.clear()
+        ja.ADAPTERS.update(saved)
+        ja.clear_board_cache()
+
+
+def test_run_batch_loads_each_company_once_for_all_roles_and_keeps_result_order():
+    import job_agent as ja
+    import run_batch as rb
+    seen, inside = [], []
+    real = rb.run_one
+    rb.run_one = lambda entry, role, profile: (seen.append((entry["name"], role)), inside.append(getattr(ja._SCOPE, "memo", None) is not None),
+                                               {"status": "no_role", "jobs": [], "company": entry["name"], "role": role})[2]
+    ticks = []
+    try:
+        out = rb.run_batch([{"name": "A", "slug": "a"}, {"name": "B", "slug": "b"}, {"name": "C", "slug": "c"}],
+                           {"roles": ["R1", "R2"]}, workers=3, progress=None, on_progress=lambda d, t: ticks.append((d, t)))
+    finally:
+        rb.run_one = real
+    assert [(r["company"], r["role"]) for r in out] == [(c, r) for r in ("R1", "R2") for c in "ABC"]   # role-major, stable
+    assert len(seen) == 6 and all(inside) and ticks[0] == (0, 6) and ticks[-1] == (6, 6)
+    assert [d for d, _ in ticks] == list(range(7))
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

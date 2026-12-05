@@ -340,6 +340,32 @@ def test_read_rows_checks_columns():
             assert "company_name" in str(e)
 
 
+def test_a_site_that_never_answers_cannot_freeze_the_run():
+    import time as _t
+    rows = [row("Slow", "https://slow.com/careers", status="200")] + [row(f"Ok{i}", f"https://ok{i}.com/c", status="200") for i in range(5)]
+    real = tr.triage_one
+
+    def fake(r, probe=True, offline=False):
+        if r["company_name"] == "Slow":
+            _t.sleep(30)                                    # hangs far longer than the budget
+        return {"company": r["company_name"], "original_url": r["original_url"], "bucket": "custom_alive",
+                "ats": "", "entry_url": "", "evidence": "", "detail": ""}
+
+    lines = []
+    with tempfile.TemporaryDirectory() as tmp:
+        tr.triage_one = fake
+        try:
+            start = _t.time()
+            out = tr.run(rows, os.path.join(tmp, "c.json"), workers=2, progress=lines.append, budget=2)
+            assert _t.time() - start < 15
+        finally:
+            tr.triage_one = real
+        assert len(out) == 6 and {r["company"]: r["bucket"] for r in out}["Slow"] == "dead"
+        assert "no answer within" in [r for r in out if r["company"] == "Slow"][0]["detail"]
+        assert len(json.load(open(os.path.join(tmp, "c.json")))) == 6
+    assert any("6/6" in l for l in lines)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

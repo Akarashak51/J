@@ -48,21 +48,21 @@ SUPPORTED = ("workday", "greenhouse", "lever", "ashby")
 # Portals the agent cannot read yet. Counting them tells us which adapter to build next.
 UNSUPPORTED_PATTERNS = [
     ("smartrecruiters", r"smartrecruiters\.com/[A-Za-z0-9_.-]+"),
-    ("icims", r"[a-z0-9-]+\.icims\.com"),
-    ("taleo", r"[a-z0-9-]+\.taleo\.net"),
-    ("successfactors", r"[a-z0-9.-]*(?:successfactors|sapsf)\.(?:com|eu)"),
-    ("oracle-cloud", r"[a-z0-9.-]+\.oraclecloud\.com/hcmUI"),
-    ("darwinbox", r"[a-z0-9-]+\.darwinbox\.(?:in|com)"),
-    ("keka", r"[a-z0-9-]+\.keka\.com"),
-    ("zoho-recruit", r"[a-z0-9-]+\.zohorecruit\.(?:com|in|eu)"),
+    ("icims", r"(?<![a-z0-9-])[a-z0-9-]{1,63}\.icims\.com"),
+    ("taleo", r"(?<![a-z0-9-])[a-z0-9-]{1,63}\.taleo\.net"),
+    ("successfactors", r"(?<![a-z0-9.-])[a-z0-9.-]{0,60}(?:successfactors|sapsf)\.(?:com|eu)"),
+    ("oracle-cloud", r"(?<![a-z0-9.-])[a-z0-9.-]{1,80}\.oraclecloud\.com/hcmUI"),
+    ("darwinbox", r"(?<![a-z0-9-])[a-z0-9-]{1,63}\.darwinbox\.(?:in|com)"),
+    ("keka", r"(?<![a-z0-9-])[a-z0-9-]{1,63}\.keka\.com"),
+    ("zoho-recruit", r"(?<![a-z0-9-])[a-z0-9-]{1,63}\.zohorecruit\.(?:com|in|eu)"),
     ("workable", r"apply\.workable\.com/[A-Za-z0-9_.-]+"),
-    ("bamboohr", r"[a-z0-9-]+\.bamboohr\.com"),
-    ("recruitee", r"[a-z0-9-]+\.recruitee\.com"),
-    ("freshteam", r"[a-z0-9-]+\.freshteam\.com"),
+    ("bamboohr", r"(?<![a-z0-9-])[a-z0-9-]{1,63}\.bamboohr\.com"),
+    ("recruitee", r"(?<![a-z0-9-])[a-z0-9-]{1,63}\.recruitee\.com"),
+    ("freshteam", r"(?<![a-z0-9-])[a-z0-9-]{1,63}\.freshteam\.com"),
     ("jobvite", r"jobs\.jobvite\.com/[A-Za-z0-9_.-]+"),
-    ("personio", r"[a-z0-9-]+\.jobs\.personio\.(?:de|com)"),
-    ("teamtailor", r"[a-z0-9-]+\.teamtailor\.com"),
-    ("pinpoint", r"[a-z0-9-]+\.pinpointhq\.com"),
+    ("personio", r"(?<![a-z0-9-])[a-z0-9-]{1,63}\.jobs\.personio\.(?:de|com)"),
+    ("teamtailor", r"(?<![a-z0-9-])[a-z0-9-]{1,63}\.teamtailor\.com"),
+    ("pinpoint", r"(?<![a-z0-9-])[a-z0-9-]{1,63}\.pinpointhq\.com"),
 ]
 
 WORKDAY_RE = re.compile(r"https?://[a-z0-9-]+\.wd\d{1,3}\.myworkdayjobs\.com[^\s\"'<>\\)]*", re.I)
@@ -89,6 +89,7 @@ GATE_DELAY = 0.15
 def find_ats(text: str) -> list[dict]:
     """All portal hits in the text, in the order they appear. Each hit:
        {"ats", "entry_url" (supported & complete) | None, "complete": bool}"""
+    text = text[:600_000]            # portal links are near the top; huge pages only waste time
     hits = []
     for m in WORKDAY_RE.finditer(text):
         url = re.split(r"[&?#]", m.group(0))[0].rstrip(".,;")
@@ -152,7 +153,12 @@ def fetch_page(url: str, timeout: int = 12, max_bytes: int = 1_500_000) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": ja.USER_AGENT, "Accept": "text/html,*/*"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            raw = resp.read(max_bytes)
+            raw, deadline = b"", time.time() + timeout * 2      # a server that trickles data cannot stall us
+            while len(raw) < max_bytes and time.time() < deadline:
+                chunk = resp.read(min(65536, max_bytes - len(raw)))
+                if not chunk:
+                    break
+                raw += chunk
             charset = resp.headers.get_content_charset() or "utf-8"
             return {"ok": True, "status": resp.status, "final": resp.geturl(),
                     "text": raw.decode(charset, errors="replace"), "error": ""}
@@ -377,35 +383,94 @@ def save_json_atomic(path: str, data) -> None:
     os.replace(tmp, path)
 
 
+COMPANY_BUDGET = 75      # seconds: one company may never hold the run up longer than this
+SAVE_EVERY = 10          # save the results file after this many companies, so nothing is lost
+
+
+def _failed_record(row: dict, why: str) -> dict:
+    return {"company": row["company_name"], "original_url": row["original_url"], "bucket": "dead",
+            "ats": "", "entry_url": "", "evidence": "", "detail": why}
+
+
 def run(rows: list[dict], cache_path: str, workers: int = 8, probe: bool = True, offline: bool = False,
         retry_dead: bool = False, retry_other: bool = False,
-        progress: Callable[[str], None] | None = print) -> list[dict]:
+        progress: Callable[[str], None] | None = print, budget: float = COMPANY_BUDGET) -> list[dict]:
+    """Checks every company. A site that never answers is given up on after `budget` seconds (marked 'dead', retry
+    later with --retry-dead) instead of freezing the whole run. Progress is printed and saved all the time."""
     cache = {} if offline else load_cache(cache_path)
     todo = [r for r in rows if r["original_url"] not in cache
             or (retry_dead and cache[r["original_url"]]["bucket"] in ("dead", "check_failed"))
             or (retry_other and cache[r["original_url"]]["bucket"] == "other_ats")]
     say = progress or (lambda message: None)
-    say(f"{len(rows)} companies | {len(rows) - len(todo)} already done | {len(todo)} to check")
+    say(f"{len(rows)} companies | {len(rows) - len(todo)} already done | {len(todo)} to check  [new version: {int(budget)}s limit per company, press Ctrl+C any time to save and stop]")
 
-    def work(row):
-        try:
-            return triage_one(row, probe=probe, offline=offline)
-        except Exception as e:  # one bad row must never stop the run
-            return {"company": row["company_name"], "original_url": row["original_url"], "bucket": "dead",
-                    "ats": "", "entry_url": "", "evidence": "", "detail": f"unexpected error: {type(e).__name__}: {e}"}
+    import queue
+    tasks: "queue.Queue[dict]" = queue.Queue()
+    for r in todo:
+        tasks.put(r)
+    results: "queue.Queue[tuple[dict, dict]]" = queue.Queue()
+    lock = threading.Lock()
+    active: dict[int, tuple[dict, float]] = {}       # worker id -> (row, started)
+    abandoned: set[int] = set()
+    counter = [0]
 
-    done = 0
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        futures = [pool.submit(work, r) for r in todo]
-        for fut in as_completed(futures):
-            rec = fut.result()
+    def worker():
+        me = threading.get_ident()
+        while True:
+            try:
+                row = tasks.get_nowait()
+            except queue.Empty:
+                return
+            with lock:
+                active[me] = (row, time.time())
+            try:
+                rec = triage_one(row, probe=probe, offline=offline)
+            except Exception as e:  # one bad row must never stop the run
+                rec = _failed_record(row, f"unexpected error: {type(e).__name__}: {e}")
+            with lock:
+                if me in abandoned:                  # gave up on this one already; this thread just ends
+                    return
+                active.pop(me, None)
+            results.put((row, rec))
+
+    def start_worker():
+        threading.Thread(target=worker, daemon=True).start()
+
+    for _ in range(max(1, min(workers, len(todo)))):
+        start_worker()
+
+    done, last_print = 0, time.time()
+    try:
+        while done < len(todo):
+            try:
+                row, rec = results.get(timeout=1)
+            except queue.Empty:
+                row = rec = None
+                now = time.time()
+                with lock:
+                    stuck = [(t, r) for t, (r, started) in active.items() if now - started > budget]
+                    for t, _r in stuck:
+                        abandoned.add(t)
+                        active.pop(t, None)
+                for _t, r in stuck:
+                    results.put((r, _failed_record(r, f"no answer within {int(budget)}s (retry with --retry-dead)")))
+                    start_worker()                   # replace the stuck worker so the speed stays the same
+                if not stuck and now - last_print > 30:
+                    say(f"  ...still working: {done}/{len(todo)} done, {len(active)} sites being checked")
+                    last_print = now
+                continue
             cache[rec["original_url"]] = rec
             done += 1
-            if not offline and done % 50 == 0:
+            last_print = time.time()
+            if not offline and done % SAVE_EVERY == 0:
                 save_json_atomic(cache_path, cache)
-                say(f"  ...{done}/{len(todo)}")
-    if not offline:
-        save_json_atomic(cache_path, cache)
+            if done % SAVE_EVERY == 0 or done == len(todo):
+                say(f"  ...{done}/{len(todo)}  (last: {rec['company'][:40]} -> {rec['bucket']})")
+    except KeyboardInterrupt:
+        say("\nStopped by you. Saving what is finished - run the same command again to continue.")
+    finally:
+        if not offline:
+            save_json_atomic(cache_path, cache)
     return [cache[r["original_url"]] for r in rows if r["original_url"] in cache]
 
 

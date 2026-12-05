@@ -18,14 +18,18 @@ import argparse
 import gzip
 import html
 import json
+import os
+import pickle
 import re
 import sys
 import threading
 import time
 import urllib.error
 import urllib.request
+import zlib
 from urllib.parse import urlparse
 from dataclasses import dataclass, asdict, field, replace
+from functools import lru_cache
 from typing import NamedTuple
 
 import geo
@@ -116,14 +120,28 @@ SENIORITY_WORDS = [
 ]
 
 
-def norm(text: str) -> str:
+def _norm(text: str) -> str:
     text = text.lower().replace("&", " and ")
     text = re.sub(r"[^a-z0-9+ ]", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
+_norm_short = lru_cache(maxsize=100_000)(_norm)
+
+
+def norm(text: str) -> str:
+    """Lower-case words only. Short texts (titles, role names) are remembered; long ones (job descriptions) are not,
+    otherwise the memory would fill up with thousands of descriptions."""
+    return _norm_short(text) if len(text) <= 200 else _norm(text)
+
+
+@lru_cache(maxsize=4096)
+def _phrase_re(phrase: str) -> re.Pattern:
+    return re.compile(rf"\b{re.escape(phrase)}\b")
+
+
 def has_phrase(text: str, phrase: str) -> bool:
-    return re.search(rf"\b{re.escape(phrase)}\b", text) is not None
+    return _phrase_re(phrase).search(text) is not None
 
 
 def is_intern(text: str) -> bool:
@@ -136,17 +154,23 @@ def has_seniority(title_n: str) -> bool:
 
 
 def families_for_query(query_n: str) -> list[str]:
+    return list(_families_for_query(query_n))
+
+
+@lru_cache(maxsize=4096)
+def _families_for_query(query_n: str) -> tuple[str, ...]:
     """Families whose aliases overlap with the user's query.
     A one-word query ('Analyst', 'Intern', 'Trainee') is too broad to expand: it matches titles containing that word only."""
     if len(query_n.split()) < 2:
-        return []
+        return ()
     found = []
     for fam, aliases in ROLE_FAMILIES.items():
         if any(has_phrase(query_n, a) or has_phrase(a, query_n) for a in aliases):
             found.append(fam)
-    return found
+    return tuple(found)
 
 
+@lru_cache(maxsize=300_000)         # the same titles come back for every role and every search
 def match_title(title: str, query: str) -> str:
     """Return 'exact', 'related' or '' (no match)."""
     t, q = norm(title), norm(query)
@@ -662,9 +686,12 @@ ADAPTERS = {"greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby": fetch
 
 BOARD_TTL = 900            # seconds a downloaded board is reused (shared by every user and every role)
 ERROR_TTL = 60             # a failed download is retried after this long
-_BOARD_CACHE: dict = {}    # (portal, slug) -> (time.monotonic() when stored, jobs or exception)
+BOARD_CACHE_BYTES = int(os.environ.get("BOARD_CACHE_MB", "64")) * 1024 * 1024   # memory budget of the shared cache
+# (portal, slug) -> (time.monotonic() when stored, zlib-compressed pickle of the jobs | (error class, message), size)
+_BOARD_CACHE: dict = {}
 _BOARD_LOCKS: dict = {}
 _BOARD_GUARD = threading.Lock()
+_SCOPE = threading.local()
 
 
 def clear_board_cache() -> None:
@@ -675,29 +702,68 @@ def clear_board_cache() -> None:
 
 
 def _cache_fresh(entry: tuple) -> bool:
-    stored, value = entry
-    ttl = ERROR_TTL if isinstance(value, Exception) else BOARD_TTL
+    stored, value, _size = entry
+    ttl = ERROR_TTL if isinstance(value, tuple) else BOARD_TTL
     return time.monotonic() - stored < ttl
+
+
+def _trim_cache() -> None:
+    """Keep the cache inside its memory budget: drop expired boards first, then the oldest ones.
+    (A big company board is several MB of text. Without a budget a long search on a small host runs out of memory
+    and the host restarts the server, which the browser sees as '502'.)"""
+    with _BOARD_GUARD:
+        for key in [k for k, e in _BOARD_CACHE.items() if not _cache_fresh(e)]:
+            del _BOARD_CACHE[key]
+        total = sum(e[2] for e in _BOARD_CACHE.values())
+        for key in sorted(_BOARD_CACHE, key=lambda k: _BOARD_CACHE[k][0]):
+            if total <= BOARD_CACHE_BYTES:
+                break
+            total -= _BOARD_CACHE.pop(key)[2]
+
+
+class board_scope:
+    """Inside `with board_scope():` a thread unpacks each board only once (for all roles of one company), then the
+    memory is released when the block ends. Outside it, every call gets its own fresh copy of the jobs, so two people
+    searching at the same time can never change each other's job objects."""
+
+    def __enter__(self):
+        _SCOPE.memo = {}
+        return self
+
+    def __exit__(self, *exc):
+        _SCOPE.memo = None
 
 
 def fetch_board_cached(name: str, slug: str) -> list[Job]:
     """Download a board once per BOARD_TTL, even when several roles, users or threads ask for it at the same time."""
     key = (name, slug)
+    memo = getattr(_SCOPE, "memo", None)
+    if memo is not None and key in memo:
+        return memo[key]
     with _BOARD_GUARD:
         lock = _BOARD_LOCKS.setdefault(key, threading.Lock())
     with lock:
         hit = _BOARD_CACHE.get(key)
-        if hit is not None and _cache_fresh(hit):
-            if isinstance(hit[1], Exception):
-                raise hit[1]
-            return hit[1]
-        try:
-            jobs = ADAPTERS[name](slug)
-        except (PortalNotFound, PortalError) as e:
-            _BOARD_CACHE[key] = (time.monotonic(), e)
-            raise
-        _BOARD_CACHE[key] = (time.monotonic(), jobs)
-        return jobs
+        if hit is None or not _cache_fresh(hit):
+            try:
+                jobs = ADAPTERS[name](slug)
+            except (PortalNotFound, PortalError) as e:
+                hit = (time.monotonic(), (type(e), str(e)), 0)      # remember the message, never the exception object
+            else:
+                blob = zlib.compress(pickle.dumps(jobs, protocol=4), 1)       # ~6x smaller than the live objects
+                hit = (time.monotonic(), blob, len(blob))
+            with _BOARD_GUARD:
+                _BOARD_CACHE[key] = hit
+            _trim_cache()
+        value = hit[1]
+    if isinstance(value, tuple):
+        # A NEW exception each time. Re-raising one stored exception object makes its traceback grow with every raise,
+        # and every traceback frame keeps that search's whole job list alive: a memory leak that filled the server.
+        raise value[0](value[1]) from None
+    jobs = pickle.loads(zlib.decompress(value))
+    if memo is not None:
+        memo[key] = jobs
+    return jobs
 
 
 # --------------------------------------------------------------------------

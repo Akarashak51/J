@@ -17,9 +17,10 @@ import argparse
 import json
 import os
 import sys
+import threading
 import time
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from datetime import datetime, timezone
 
@@ -81,21 +82,35 @@ def run_batch(companies: list[dict], profile: dict, workers: int = 4,
               on_progress: Callable[[int, int], None] | None = None, fresh: bool = True) -> list[dict]:
     if fresh:
         ja.clear_board_cache()                  # the command line starts with fresh downloads; the server reuses recent ones
-    pairs = [(c, r) for r in profile["roles"] for c in companies]
-    results: list = [None] * len(pairs)
+    roles = profile["roles"]
+    total = len(roles) * len(companies)
+    results: list = [None] * total                          # role-major order, whatever order the threads finish in
     start = time.time()
+    lock = threading.Lock()
+    done = 0
     if on_progress:
-        on_progress(0, len(pairs))                         # lets the dashboard show "0 of N" straight away
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        futures = {pool.submit(run_one, c, r, profile): i for i, (c, r) in enumerate(pairs)}
-        done = 0
-        for fut in as_completed(futures):
-            results[futures[fut]] = fut.result()           # run_one never raises, and the order stays stable
+        on_progress(0, total)                              # lets the dashboard show "0 of N" straight away
+
+    def tick() -> None:
+        nonlocal done
+        with lock:
             done += 1
             if on_progress:
-                on_progress(done, len(pairs))
-            if progress and (done % 25 == 0 or done == len(pairs)):
-                progress(f"  ...{done}/{len(pairs)} searches done ({_elapsed(start)})")
+                on_progress(done, total)
+            if progress and (done % 25 == 0 or done == total):
+                progress(f"  ...{done}/{total} searches done ({_elapsed(start)})")
+
+    def run_company(ci: int, company: dict) -> None:
+        # One thread takes one company for ALL roles: its board is unpacked once and freed afterwards, so memory
+        # stays small however many roles are chosen.
+        with ja.board_scope():
+            for ri, role in enumerate(roles):
+                results[ri * len(companies) + ci] = run_one(company, role, profile)   # never raises
+                tick()
+
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for fut in [pool.submit(run_company, ci, c) for ci, c in enumerate(companies)]:
+            fut.result()
     return results
 
 

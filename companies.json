@@ -1086,5 +1086,45 @@
   {
     "name": "Abbott India",
     "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers"
+  },
+  {
+    "name": "Intel",
+    "url": "https://intel.wd1.myworkdayjobs.com/External"
+  },
+  {
+    "name": "Workday",
+    "url": "https://workday.wd5.myworkdayjobs.com/Workday"
+  },
+  {
+    "name": "Ambarella",
+    "url": "https://ambarella.wd108.myworkdayjobs.com/Ambarella"
+  },
+  {
+    "name": "Kraken",
+    "url": "https://jobs.ashbyhq.com/kraken.com"
+  },
+  {
+    "name": "Marvell",
+    "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers"
+  },
+  {
+    "name": "Sophos",
+    "url": "https://jobs.ashbyhq.com/sophos"
+  },
+  {
+    "name": "Composio",
+    "url": "https://jobs.ashbyhq.com/composio"
+  },
+  {
+    "name": "VMware",
+    "url": "https://broadcom.wd1.myworkdayjobs.com/External_Career"
+  },
+  {
+    "name": "Zynga",
+    "url": "https://boards.greenhouse.io/zyngacareers"
+  },
+  {
+    "name": "Sonos",
+    "url": "https://sonos.wd1.myworkdayjobs.com/Sonos"
   }
 ]

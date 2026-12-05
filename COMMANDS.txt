@@ -76,6 +76,21 @@ python manage.py stats
 
 D. THE COMPANY LIST
 -------------------
+D0. IMPORT YOUR VERIFIED MASTER LIST (verified_india_tech_careers_master.csv). Put the CSV in this folder, then:
+    It adds the companies that already use a readable portal to companies.json, skips shut-down/merged companies,
+    and writes master_for_triage.csv for the rest.
+
+python import_companies.py verified_india_tech_careers_master.csv
+
+    Then find the real hiring portal behind the other careers pages (needs internet; slow; safe to stop with
+    Ctrl+C and run again):
+
+python triage_companies.py --csv master_for_triage.csv
+
+    Add everything that tested OK to your company list (restart the website afterwards):
+
+python triage_companies.py --audit --merge companies.json
+
 D1. Add one company from its careers-page link:
 
 python add_company.py "https://boards.greenhouse.io/stripe"
