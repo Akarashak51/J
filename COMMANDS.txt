@@ -91,6 +91,34 @@ python triage_companies.py --csv master_for_triage.csv
 
 python triage_companies.py --audit --merge companies.json
 
+D0b. USE THE CORRECTED LINKS (triage_out/needs_new_link.csv), then READ THE CUSTOM CAREER SITES.
+    The first command adds companies whose new link is Workday/Greenhouse/Lever/Ashby. The second opens every
+    other company's careers page with the new readers (Oracle, SmartRecruiters, Workable and any custom page) and adds
+    ONLY the ones where jobs were really read. Safe to stop with Ctrl+C and run again.
+
+python apply_new_links.py triage_out/needs_new_link.csv --companies companies.json
+python probe_custom.py --merge companies.json
+
+    Results per company: triage_out/custom_report.csv.  Pages built only with JavaScript show as "no_jobs".
+
+D0c. JAVASCRIPT CAREER SITES (browser mode). One-time setup, then run:
+
+pip install playwright
+python -m playwright install chromium
+python probe_custom.py --browser --limit 10
+python probe_custom.py --browser --merge companies.json
+
+    Each page is opened once in a hidden browser; the address it loads its jobs from is found, tested without a
+    browser and saved in companies.json. Searching afterwards needs no browser. Results: triage_out/browser_report.csv
+
+D0d. CLEAN UP (do this once after the probes). Removes wrong name-guesses (e.g. TCS -> a nursing agency) and lists
+    that were mistaken for jobs. First put review_suggested.csv in triage_out/ as review.csv (or edit your own),
+    then:
+
+python triage_companies.py --apply-review triage_out/review.csv
+python clean_companies.py --companies companies.json
+python triage_companies.py --merge companies.json
+
 D1. Add one company from its careers-page link:
 
 python add_company.py "https://boards.greenhouse.io/stripe"

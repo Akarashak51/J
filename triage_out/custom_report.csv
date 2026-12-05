@@ -1,0 +1,1306 @@
+﻿company,result,reader,link,detail
+1mg (Tata Digital),dead,,https://www.1mg.com/careers,page not found
+99acres,dead,,https://www.99acres.com/careers,could not read: HTTP 403 from https://www.99acres.com/careers
+Acko Insurance,no_jobs,custom,https://acko.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Activision Blizzard,no_jobs,custom,https://careers.activisionblizzard.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Adobe,dead,,https://adobe.wd5.myworkdayjobs.com,could not read: HTTP 429 from https://adobe.wd5.myworkdayjobs.com
+Aerospike,no_jobs,custom,https://www.aerospike.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Altran (Capgemini Engineering),no_jobs,custom,https://www.capgemini-engineering.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Amazon,dead,,https://www.amazon.jobs/en/locations/india,page not found
+Apna,no_jobs,custom,https://apna.co/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Apple,ready,custom,https://www.apple.com/careers,3 jobs read (custom)
+Arista Networks,no_jobs,custom,https://www.arista.com/en/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ARM,no_jobs,custom,https://careers.arm.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ather Energy,dead,,https://atherenergy.com/careers,could not read: HTTP 403 from https://atherenergy.com/careers
+Atlassian,ready,custom,https://www.atlassian.com/company/careers,10 jobs read (custom)
+Atos,ready,custom,https://atos.net/en/careers,12 jobs read (custom)
+Automattic,no_jobs,custom,https://automattic.com/work-with-us,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bain & Company Tech,ready,custom,https://www.bain.com/careers,8 jobs read (custom)
+BCG Digital Ventures,dead,,https://www.bcgdv.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+BeatO,no_jobs,custom,https://www.beatoapp.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+BigBasket,no_jobs,custom,https://www.bigbasket.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Biosense,no_jobs,custom,https://www.biosense.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+BlackBuck,dead,,https://www.blackbuck.com/careers,page not found
+Blinkit,dead,,https://blinkit.com/careers,could not read: HTTP 403 from https://blinkit.com/careers
+Boat,no_jobs,custom,https://www.boat-lifestyle.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Booking.com,ready,custom,https://careers.booking.com,3 jobs read (custom)
+Bosch,no_jobs,custom,https://www.bosch-career.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bounce,dead,,https://www.bounce.in/careers,could not read: URLError: <urlopen error [Errno 11002] getaddrinfo failed>
+Bounce Infinity,dead,,https://www.bounceinfinity.com/careers,"could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.bounceinfinity.com'. (_ssl.c:1082)>"
+Broadcom,no_jobs,custom,https://www.broadcom.com/company/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Byju’s,ready,custom,https://byjus.com/careers,13 jobs read (custom)
+Capgemini,ready,custom,https://www.capgemini.com/in-en/careers,7 jobs read (custom)
+CarDekho,no_jobs,custom,https://careers.cardekho.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cars24,no_jobs,custom,https://www.cars24.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CGI,ready,custom,https://www.cgi.com/en/careers,6 jobs read (custom)
+Check Point Software,no_jobs,custom,https://www.checkpoint.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cisco,dead,,https://jobs.cisco.com,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Classplus,no_jobs,custom,https://classplusapp.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ClearTax,dead,,https://cleartax.in/careers,page not found
+Cleartrip,no_jobs,custom,https://www.cleartrip.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CleverTap,no_jobs,custom,https://www.clevertap.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Coding Ninjas,no_jobs,custom,https://www.codingninjas.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cognizant,no_jobs,custom,https://careers.cognizant.com/in/en,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Confluent,no_jobs,custom,https://www.confluent.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Continental AG,ready,custom,https://www.continental.com/en/career,14 jobs read (custom)
+Couchbase,dead,,https://www.couchbase.com/careers,could not read: HTTP 403 from https://www.couchbase.com/careers
+CRED,no_jobs,custom,https://jobs.lever.co/cred,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CureBay,dead,,https://www.curebay.com/careers,page not found
+CureFit,no_jobs,custom,https://www.cult.fit/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CureSkin,no_jobs,custom,https://www.cureskin.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+DailyHunt,no_jobs,custom,https://www.dailyhunt.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Darwinbox,no_jobs,custom,https://darwinbox.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Datastax,no_jobs,custom,https://www.datastax.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Delhivery,no_jobs,custom,https://www.delhivery.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Dell Technologies,ready,custom,https://jobs.dell.com,4 jobs read (custom)
+Deloitte Digital,ready,custom,https://www2.deloitte.com/global/en/careers,52 jobs read (custom)
+Digit Insurance,no_jobs,custom,https://www.godigit.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Dozee,no_jobs,custom,https://jobs.lever.co/dozee,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Dream11,dead,,https://jobs.lever.co/dreamsports,page not found
+Droom,ready,custom,https://droom.in/,6 jobs read (custom)
+EasyMyTrip,no_jobs,custom,https://www.easemytrip.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Electronic Arts (EA),ready,custom,https://www.ea.com/careers,5 jobs read (custom)
+Endava,ready,custom,https://careers.endava.com,6 jobs read (custom)
+EPAM Systems,dead,,https://careers.epam-corp.com,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Ericsson,ready,custom,https://www.ericsson.com/en/careers,17 jobs read (custom)
+Eruditus,no_jobs,custom,https://eruditus.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+EXL Service,ready,custom,https://www.exlservice.com/careers,12 jobs read (custom)
+Expedia India,dead,,https://lifeatexpedia.com,could not read: URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+EY Technology,ready,custom,https://www.ey.com/en_gl/careers,19 jobs read (custom)
+FarEye,no_jobs,custom,https://fareye.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Fire-Boltt,no_jobs,custom,https://www.fireboltt.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Flipkart,no_jobs,custom,https://www.flipkartcareers.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Fortinet,no_jobs,custom,https://www.fortinet.com/corporate/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Forus Health,no_jobs,custom,https://www.forushealth.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Freshworks,no_jobs,custom,https://www.freshworks.com/company/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Fujitsu,no_jobs,custom,https://www.fujitsu.com/global/about/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Furlenco,no_jobs,custom,https://www.furlenco.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Gartner,ready,custom,https://jobs.gartner.com,3 jobs read (custom)
+GE Digital,dead,,https://jobs.gecareers.com,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+GitHub,no_jobs,custom,https://github.com/about/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Globant,dead,,https://www.globant.com/careers,could not read: HTTP 403 from https://www.globant.com/careers
+Goibibo,dead,,https://www.goibibo.com/careers,could not read: TimeoutError: The read operation timed out
+Google,no_jobs,custom,https://careers.google.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Happiest Minds,no_jobs,custom,https://www.happiestminds.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Hasura,no_jobs,custom,https://hasura.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+HCLTech,no_jobs,custom,https://www.hcltech.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+HealthifyMe,no_jobs,custom,https://www.healthifyme.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+HealthPlix,no_jobs,custom,https://www.healthplix.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Honeywell,ready,custom,https://careers.honeywell.com,5 jobs read (custom)
+Housing.com,dead,,https://housing.com/careers,could not read: HTTP 406 from https://housing.com/careers
+HP Inc.,ready,custom,https://jobs.hp.com,19 jobs read (custom)
+HPE,no_jobs,custom,https://careers.hpe.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Huawei,no_jobs,custom,https://career.huawei.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+IBM,ready,custom,https://www.ibm.com/careers,7 jobs read (custom)
+Incedo,no_jobs,custom,https://www.incedoinc.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+INDmoney,no_jobs,custom,https://indmoney.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Infosys,dead,,https://careers.infosys.com,could not read: HTTP 403 from https://careers.infosys.com
+Infra.Market,ready,custom,https://www.infra.market/careers,20 jobs read (custom)
+Innovaccer,no_jobs,custom,https://innovaccer.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Intel,dead,,https://jobs.intel.com,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Intuit,ready,custom,https://careers.intuit.com,9 jobs read (custom)
+Ixigo,no_jobs,custom,https://www.ixigo.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Jabong,dead,,https://www.jabong.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Jupiter Money,no_jobs,custom,https://jupiter.money/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Khatabook,no_jobs,custom,https://khatabook.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Koo App,dead,,https://www.kooapp.com/,page not found
+KPMG Technology,ready,custom,https://home.kpmg/xx/en/home/careers.html,4 jobs read (custom)
+Kutumb,dead,,https://kutumb.app/careers,page not found
+LambdaTest,no_jobs,custom,https://www.lambdatest.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+LG CNS,no_jobs,custom,https://www.lgcns.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+LinkedIn,no_jobs,custom,https://jobs.lever.co/linkedin,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Livspace,no_jobs,custom,https://www.livspace.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Locus.sh,no_jobs,custom,https://locus.sh/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+LTIMindtree,no_jobs,custom,https://www.ltimindtree.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Luxoft,ready,custom,https://career.luxoft.com,6 jobs read (custom)
+MagicBricks,ready,custom,https://www.magicbricks.com/careers,4 jobs read (custom)
+Mahindra Comviva,no_jobs,custom,https://www.mahindracomviva.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mahindra Electric,no_jobs,custom,https://www.mahindraelectric.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+MakeMyTrip,no_jobs,custom,https://careers.makemytrip.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mamaearth,no_jobs,custom,https://mamaearth.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mastek,ready,custom,https://www.mastek.com/careers,3 jobs read (custom)
+McKinsey Digital,dead,,https://www.mckinsey.com/careers,could not read: TimeoutError: The read operation timed out
+MedCords,no_jobs,custom,https://www.medcords.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+MedGenome,no_jobs,custom,https://www.medgenome.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Medibuddy,dead,,https://www.medibuddy.in/careers,could not read: HTTP 502 from https://www.medibuddy.in/careers
+Meesho,no_jobs,custom,https://jobs.lever.co/meesho,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Meta,no_jobs,custom,https://www.metacareers.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+MFine,no_jobs,custom,https://www.mfine.co/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Micron Technology,ready,custom,https://micron.com/careers,3 jobs read (custom)
+Microsoft,no_jobs,custom,https://careers.microsoft.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+MoEngage,no_jobs,custom,https://www.moengage.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mphasis,dead,,https://www.mphasis.com/careers,page not found
+MPL,no_jobs,custom,https://mplgaming.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mu Sigma,no_jobs,custom,https://www.mu-sigma.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Myntra,dead,,https://careers.myntra.com,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Navi,ready,custom,https://navi.com/careers,6 jobs read (custom)
+Nazara Technologies,no_jobs,custom,https://www.nazara.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+NEC Corporation,dead,,https://www.nec.com/en/global/careers,could not read: HTTP 403 from https://www.nec.com/en/global/careers
+Netflix,no_jobs,custom,https://jobs.netflix.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Niantic,no_jobs,custom,https://nianticlabs.com/jobs,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+NielsenIQ,ready,custom,https://nielseniq.com/global/en/careers,9 jobs read (custom)
+Niki.ai,dead,,https://niki.ai/,could not read: HTTP 403 from https://niki.ai/
+Niramai,ready,custom,https://www.niramai.com/careers,4 jobs read (custom)
+NoBroker,dead,,https://www.nobroker.in/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Noise,no_jobs,custom,https://www.gonoise.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Nokia,ready,custom,https://www.nokia.com/about-us/careers,12 jobs read (custom)
+NVIDIA,dead,,https://nvidia.wd5.myworkdayjobs.com,could not read: HTTP 429 from https://nvidia.wd5.myworkdayjobs.com
+Nykaa,dead,,https://www.nykaa.com/careers,could not read: HTTP 403 from https://www.nykaa.com/careers
+OfBusiness,dead,,https://www.ofbusiness.com/careers,page not found
+OkCredit,no_jobs,custom,https://okcredit.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ola,no_jobs,custom,https://www.olacabs.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ola Electric,no_jobs,custom,https://olaelectric.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Onsurity,no_jobs,custom,https://www.onsurity.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Open Financial,no_jobs,custom,https://open.money/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Oracle,no_jobs,custom,https://careers.oracle.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Oxyzo,no_jobs,custom,https://www.oxyzo.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+OYO Rooms,no_jobs,custom,https://www.oyorooms.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Panasonic,dead,,https://www.panasonic.com/global/corporate/jobs,could not read: HTTP 403 from https://www.panasonic.com/global/corporate/jobs
+PayPal,dead,,https://www.paypal.com/careers,could not read: HTTP 403 from https://www.paypal.com/careers
+PayU,no_jobs,custom,https://corporate.payu.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Pepperfry,dead,,https://www.pepperfry.com/careers,could not read: HTTP 403 from https://www.pepperfry.com/careers
+Phable,dead,,https://www.phablecare.com/careers,could not read: URLError: <urlopen error [Errno 11002] getaddrinfo failed>
+Pharmarack,no_jobs,custom,https://www.pharmarack.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+PharmEasy,no_jobs,custom,https://pharmeasy.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Philips,no_jobs,custom,https://www.careers.philips.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+PhonePe,ready,custom,https://www.phonepe.com/careers,9 jobs read (custom)
+Plaid,ready,custom,https://plaid.com/careers,28 jobs read (custom)
+Plum Insurance,no_jobs,custom,https://www.plumhq.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+PolicyBazaar,no_jobs,custom,https://www.policybazaar.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Porter,no_jobs,custom,https://porter.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Postman,no_jobs,custom,https://www.postman.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Practo,no_jobs,custom,https://www.practo.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Pristyn Care,no_jobs,custom,https://www.pristyncare.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Purplle,no_jobs,custom,https://www.purplle.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+PwC Digital,dead,,https://www.pwc.com/careers,could not read: HTTP 403 from https://www.pwc.com/careers
+Qualcomm,no_jobs,custom,https://www.qualcomm.com/company/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Quikr,ready,custom,https://www.quikr.com/,3 jobs read (custom)
+Qure.ai,no_jobs,custom,https://qure.ai/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ramco Systems,ready,custom,https://www.ramco.com/careers,3 jobs read (custom)
+Rapido,no_jobs,custom,https://rapido.bike/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+RazorThink,no_jobs,custom,https://www.razorthink.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+RedBus,dead,,https://www.redbus.in/careers,could not read: TimeoutError: The read operation timed out
+Redis Labs,no_jobs,custom,https://redis.com/company/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Relevel,dead,,https://relevel.com/careers,could not read: HTTP 530 from https://relevel.com/careers
+Remidio,no_jobs,custom,https://www.remidio.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ReNew Power,dead,,https://renewpower.in/careers,could not read: URLError: <urlopen error timed out>
+Rentomojo,no_jobs,custom,https://www.rentomojo.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Revolut,ready,custom,https://www.revolut.com/careers,5 jobs read (custom)
+Salesforce,ready,custom,https://www.salesforce.com/company/careers,4 jobs read (custom)
+Samsung R&D,no_jobs,custom,https://www.samsung.com/in/aboutsamsung/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+SAP,no_jobs,custom,https://jobs.sap.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Scaler,ready,custom,https://www.scaler.com/careers,6 jobs read (custom)
+Seagate Technology,dead,,https://jobs.seagate.com,could not read: HTTP 302 from https://jobs.seagate.com
+ServiceNow,no_jobs,custom,https://careers.servicenow.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Shadowfax,no_jobs,custom,https://shadowfax.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ShareChat,dead,,https://careers.sharechat.com,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+ShopClues,no_jobs,custom,https://www.shopclues.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Shopify,ready,custom,https://www.shopify.com/careers,27 jobs read (custom)
+Siemens,dead,,https://jobs.siemens.com,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1082)>
+Siemens Healthineers,dead,,https://jobs.siemens-healthineers.com,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1082)>
+SigTuple,no_jobs,custom,https://www.sigtuple.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Simplilearn,no_jobs,custom,https://www.simplilearn.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Skyscanner,ready,custom,https://www.skyscanner.net/jobs,7 jobs read (custom)
+Smallcase,no_jobs,custom,https://www.smallcase.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Snapdeal,no_jobs,custom,https://www.snapdeal.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Snowflake,no_jobs,custom,https://careers.snowflake.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Snowplow Analytics,ready,custom,https://snowplow.io/careers,12 jobs read (custom)
+Sopra Steria,ready,custom,https://www.soprasteria.com/en/careers,20 jobs read (custom)
+SoundCloud,no_jobs,custom,https://soundcloud.com/jobs,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Spinny,no_jobs,custom,https://www.spinny.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Splunk,no_jobs,custom,https://www.splunk.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Spotify,no_jobs,custom,https://jobs.lever.co/spotify,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Square (Block Inc.),no_jobs,custom,https://boards.greenhouse.io/block,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Square Enix,no_jobs,custom,https://www.square-enix.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Square Yards,no_jobs,custom,https://www.squareyards.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Subex,no_jobs,custom,https://www.subex.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sutherland,no_jobs,custom,https://www.sutherlandglobal.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Swasth Digital Health,no_jobs,custom,https://swasth.org/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Swiggy,no_jobs,custom,https://careers.swiggy.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tata Digital,no_jobs,custom,https://www.tatadigital.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tata Elxsi,no_jobs,custom,https://www.tataelxsi.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+TCS,ready,custom,https://boards.greenhouse.io/tcs,50 jobs read (custom)
+Teachmint,ready,custom,https://teachmint.com/careers,42 jobs read (custom)
+Tech Mahindra,ready,custom,https://careers.techmahindra.com,3 jobs read (custom)
+Tesla,dead,,https://www.tesla.com/careers,could not read: HTTP 403 from https://www.tesla.com/careers
+Texas Instruments,no_jobs,custom,https://careers.ti.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ThoughtSpot,no_jobs,custom,https://www.thoughtspot.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tiger Analytics,no_jobs,custom,https://www.tigeranalytics.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Toppr,dead,,https://www.toppr.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1082)>
+Tracxn,no_jobs,custom,https://tracxn.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tricog,no_jobs,custom,https://www.tricog.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+TripAdvisor,dead,,https://tripadvisor.wd1.myworkdayjobs.com,could not read: HTTP 429 from https://tripadvisor.wd1.myworkdayjobs.com
+Turtlemint,no_jobs,custom,https://www.turtlemint.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Uber,no_jobs,custom,https://www.uber.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ubisoft,no_jobs,custom,https://www.ubisoft.com/jobs,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Udaan,dead,,https://careers.udaan.com,could not read: URLError: <urlopen error timed out>
+Unacademy,no_jobs,custom,https://unacademy.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Uni Cards,no_jobs,custom,https://www.uni.cards/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Unity Technologies,ready,custom,https://unity.com/careers,14 jobs read (custom)
+UpGrad,no_jobs,custom,https://www.upgrad.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Upstox,no_jobs,custom,https://upstox.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Urban Company,no_jobs,custom,https://www.urbancompany.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Valve Corporation,ready,custom,https://www.valvesoftware.com/jobs,25 jobs read (custom)
+Vedantu,no_jobs,custom,https://www.vedantu.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+VMware,dead,,https://careers.vmware.com,could not read: URLError: <urlopen error timed out>
+Vogo,no_jobs,custom,https://jobs.lever.co/vogo,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Western Digital,ready,custom,https://jobs.westerndigital.com,5 jobs read (custom)
+WhiteHat Jr,dead,,https://www.whitehatjr.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Wingify,no_jobs,custom,https://wingify.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Wipro,no_jobs,custom,https://careers.wipro.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Wise (TransferWise),ready,custom,https://boards.greenhouse.io/wise,19 jobs read (custom)
+WNS Global Services,no_jobs,custom,https://www.wns.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Workday,dead,,https://workday.wd5.myworkdayjobs.com,could not read: HTTP 429 from https://workday.wd5.myworkdayjobs.com
+Yatra,dead,,https://www.yatra.com/careers,could not read: TimeoutError: The read operation timed out
+Yulu,no_jobs,custom,https://www.yulu.bike/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zapier,ready,custom,https://zapier.com/jobs,3 jobs read (custom)
+Zensar Technologies,ready,custom,https://www.zensar.com/careers,3 jobs read (custom)
+Zepto,no_jobs,custom,https://www.zepto.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zerodha,no_jobs,custom,https://zerodha.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zetwerk,no_jobs,custom,https://www.zetwerk.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zoho,no_jobs,custom,https://careers.zohocorp.com,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zomato,no_jobs,custom,https://www.zomato.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zoomcar,no_jobs,custom,https://www.zoomcar.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zynga,dead,,https://www.zynga.com/careers,could not read: URLError: <urlopen error timed out>
+3i Infotech,no_jobs,custom,https://www.3i-infotech.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+5paisa,ready,custom,https://5paisa.com/careers,6 jobs read (custom)
+Abhibus,no_jobs,custom,https://abhibus.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Adani Green,no_jobs,custom,https://adanigreenenergy.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Adda247,no_jobs,custom,https://adda247.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Addverb,no_jobs,custom,https://addverb.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Aeron Systems,ready,custom,https://aeronsystems.com/careers,12 jobs read (custom)
+Agilisium,no_jobs,custom,https://agilisium.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Agnikul Cosmos,no_jobs,custom,https://agnikul.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+AgroStar,no_jobs,custom,https://agrostar.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Airtel Digital,no_jobs,custom,https://airtel.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ajio,no_jobs,custom,https://careers.ril.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Allsec Technologies,no_jobs,custom,https://allsectech.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Almabetter,no_jobs,custom,https://almabetter.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Amber Enterprises,no_jobs,custom,https://ambergroupindia.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Angel One,no_jobs,custom,https://angelone.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Anthem Software,dead,,https://anthemsoftware.com/careers,could not read: HTTP 403 from https://anthemsoftware.com/careers
+Apollo 24/7,no_jobs,custom,https://apollo247.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Appsecure,no_jobs,custom,https://appsecure.security/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Asian Paints Tech,dead,,https://www.asianpaints.com/careers,page not found
+Aspire Systems,no_jobs,custom,https://aspiresys.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Astra Microwave,dead,,https://astramwp.com/careers,could not read: HTTP 307 from https://astramwp.com/careers
+Ati Motors,no_jobs,custom,https://atimotors.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Atlan,no_jobs,custom,https://atlan.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Attero Recycling,no_jobs,custom,https://attero.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+AU Small Finance Bank Tech,ready,custom,https://aubank.in/careers,3 jobs read (custom)
+Aurionpro,dead,,https://aurionpro.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Autoninja,dead,,https://autoninja.com/,could not read: HTTP 403 from https://autoninja.com/
+Aye Finance,no_jobs,custom,https://ayefin.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bahwan CyberTek,no_jobs,custom,https://bahwancybertek.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bajaj Capital,no_jobs,custom,https://bajajcapital.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bajaj Electricals,no_jobs,custom,https://bajajelectricals.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bajaj Finserv Health,no_jobs,custom,https://bajajfinservhealth.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bandhan Bank Tech,no_jobs,custom,https://bandhanbank.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bank of Baroda Tech,ready,custom,https://www.bankofbaroda.in/careers,6 jobs read (custom)
+Bank of India Tech,dead,,https://bankofindia.co.in/careers,could not read: HTTP 403 from https://bankofindia.co.in/careers
+BankBazaar,no_jobs,custom,https://www.bankbazaar.com/careers.html,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bellatrix Aerospace,no_jobs,custom,https://bellatrix.space/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Betterhome,no_jobs,custom,https://betterhomes.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bewakoof,dead,,https://bewakoof.com/careers,could not read: HTTP 403 from https://bewakoof.com/careers
+Bharat Electronics,dead,,https://bel-india.in/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Bharat FIH,dead,,https://bharatfih.com/careers,page not found
+BharatAgri,dead,,https://bharatagri.co/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+BharatPe,no_jobs,custom,https://bharatpe.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bhuvan ISRO,dead,,https://isro.gov.in/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Biconomy,no_jobs,custom,https://biconomy.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Big Bang Boom Solutions,no_jobs,custom,https://bbbsolutions.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+BigRock,dead,,https://bigrock.in/careers,could not read: HTTP 403 from https://bigrock.in/careers
+Bijak,no_jobs,custom,https://bijak.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+BikeDekho,no_jobs,custom,https://bikedekho.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bikewale,no_jobs,custom,https://bikewale.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bima Pehchan,dead,,https://bimapehchan.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Bira91,dead,,https://bira91.com/careers,could not read: URLError: <urlopen error timed out>
+Birlasoft,dead,,https://birlasoft.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1082)>
+Blue Star,no_jobs,custom,https://www.bluestarindia.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bluepi,no_jobs,custom,https://bluepi.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+BlueStone,ready,custom,https://boards.greenhouse.io/bluestone,38 jobs read (custom)
+Blupine,no_jobs,custom,https://blupineenergy.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Board Infinity,no_jobs,custom,https://boardinfinity.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bombay Shaving Company,no_jobs,custom,https://bombayshavingcompany.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Box8,no_jobs,custom,https://box8.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+BPCL Digital,ready,custom,https://bharatpetroleum.in/careers,8 jobs read (custom)
+Browntape,no_jobs,custom,https://browntape.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bugworks,dead,,https://bugworks.com/careers,could not read: URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>
+Bureau,no_jobs,custom,https://bureau.id/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Busy Infotech,no_jobs,custom,https://busy.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+BYJU'S Tynker,no_jobs,custom,https://tynker.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Calsoft,no_jobs,custom,https://calsoftinc.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Canara Bank Tech,no_jobs,custom,https://canarabank.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Capillary Technologies,dead,,https://capillarytech.com/careers,could not read: HTTP 403 from https://capillarytech.com/careers
+Capital Float,dead,,https://capitalfloat.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+CaratLane,no_jobs,custom,https://caratlane.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cashfree Payments,no_jobs,custom,https://cashfree.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CDAC,no_jobs,custom,https://cdac.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Chargebee,ready,custom,https://chargebee.com/careers,3 jobs read (custom)
+Cigniti Technologies,no_jobs,custom,https://cigniti.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CitiusTech,no_jobs,custom,https://citiustech.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Clickpost,no_jobs,custom,https://clickpost.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Clix Capital,no_jobs,custom,https://clix.capital/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cloudphysician,no_jobs,custom,https://cloudphysician.net/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Club Mahindra,no_jobs,custom,https://clubmahindra.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Coal India,dead,,https://coalindia.in/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+CodeChef,no_jobs,custom,https://codechef.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Codingal,no_jobs,custom,https://codingal.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Coforge,no_jobs,custom,https://coforge.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CoinDCX,no_jobs,custom,https://coindcx.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CoinSwitch,no_jobs,custom,https://coinswitch.co/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CoLive,no_jobs,custom,https://colive.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CometChat,no_jobs,custom,https://cometchat.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Comviva,no_jobs,custom,https://www.comviva.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ConfirmTkt,dead,,https://confirmtkt.com/careers,page not found
+CoRover,ready,custom,https://corover.ai/careers,3 jobs read (custom)
+Country Delight,dead,,https://countrydelight.in/careers,page not found
+Course5 Intelligence,no_jobs,custom,https://course5i.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Coverfox,no_jobs,custom,https://coverfox.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CredAvenue,no_jobs,custom,https://credavenue.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CRIF High Mark,no_jobs,custom,https://crifhighmark.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Crio.do,dead,,https://crio.do/careers,page not found
+Crompton,no_jobs,custom,https://www.crompton.co.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cropin,no_jobs,custom,https://cropin.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CSB Bank Tech,dead,,https://csb.co.in/careers,"could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'csb.co.in'. (_ssl.c:1082)>"
+CtrlS Datacenters,no_jobs,custom,https://ctrls.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cuemath,no_jobs,custom,https://cuemath.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cybage Software,ready,custom,https://cybage.com/careers,8 jobs read (custom)
+Cyient,no_jobs,custom,https://www.cyient.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cyient DLM,no_jobs,custom,https://cyientdlm.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CynLr,no_jobs,custom,https://cynlr.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Daikin India,no_jobs,custom,https://daikinindia.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Damco Solutions,no_jobs,custom,https://damcogroup.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Data Patterns,dead,,https://datapatternsindia.com/careers,"could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'datapatternsindia.com'. (_ssl.c:1082)>"
+Datamatics,dead,,https://www.datamatics.com/careers,page not found
+DealShare,no_jobs,custom,https://dealshare.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Decentro,no_jobs,custom,https://decentro.tech/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+DeHaat,no_jobs,custom,https://agrevolution.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Design Cafe,no_jobs,custom,https://designcafe.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Dhan,no_jobs,custom,https://dhan.co/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Dhruva Interactive,no_jobs,custom,https://dhruva.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Dhruva Space,no_jobs,custom,https://dhruvaspace.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Digantara,dead,,https://digantara.com/careers,could not read: URLError: <urlopen error timed out>
+Digio,no_jobs,custom,https://digio.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Dineout,dead,,https://dineout.co.in/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1082)>
+Directi,no_jobs,custom,https://directi.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Dixon Technologies,no_jobs,custom,https://dixoninfo.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Doubtnut,no_jobs,custom,https://doubtnut.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Drivezy,dead,,https://drivezy.com/careers,could not read: URLError: <urlopen error [Errno 11002] getaddrinfo failed>
+E2E Networks,no_jobs,custom,https://e2enetworks.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+EazyDiner,no_jobs,custom,https://eazydiner.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+eClerx,no_jobs,custom,https://eclerx.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ecom Express,dead,,https://ecomexpress.in/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1082)>
+Edureka,no_jobs,custom,https://edureka.co/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Eidiko Systems,ready,custom,https://eidiko.com/careers,3 jobs read (custom)
+Eka Care,no_jobs,custom,https://eka.care/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ekart,no_jobs,custom,https://ekartlogistics.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Embibe,no_jobs,custom,https://embibe.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Equifax India,no_jobs,custom,https://equifax.co.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Equitas Tech,dead,,https://equitasbank.com/,could not read: HTTP 503 from https://equitasbank.com/
+Eros Now,no_jobs,custom,https://erosnow.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ET Money,no_jobs,custom,https://etmoney.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Euler Motors,dead,,https://eulermotors.com/careers,could not read: HTTP 403 from https://eulermotors.com/careers
+Evalueserve,no_jobs,custom,https://evalueserve.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Even Healthcare,no_jobs,custom,https://even.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Exide Energy,no_jobs,custom,https://www.exideindustries.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Exotel,no_jobs,custom,https://exotel.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Experian India,no_jobs,custom,https://experian.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Extramarks,no_jobs,custom,https://extramarks.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ezetap,no_jobs,custom,https://ezetap.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+FabHotels,no_jobs,custom,https://fabhotels.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Fampay,no_jobs,custom,https://jobs.lever.co/fampay,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Fasal,no_jobs,custom,https://fasal.co/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Fasttrack Carsome,dead,,https://carsome.com/careers,could not read: HTTP 403 from https://carsome.com/careers
+Federal Bank Tech,no_jobs,custom,https://www.federalbank.co.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Finbox,no_jobs,custom,https://finbox.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Fino Payments Bank,dead,,https://finobank.com/careers,could not read: URLError: <urlopen error timed out>
+FirstCry,no_jobs,custom,https://www.firstcry.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Firstsource,ready,custom,https://firstsource.com/careers,3 jobs read (custom)
+Flexmoney,no_jobs,custom,https://flexmoney.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Freecharge,no_jobs,custom,https://freecharge.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Freo,no_jobs,custom,https://freo.money/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+FreshToHome,no_jobs,custom,https://freshtohome.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Fyers,no_jobs,custom,https://fyers.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Gaana,no_jobs,custom,https://gaana.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+GAIL,dead,,https://gailonline.com/careers,could not read: HTTP 403 from https://gailonline.com/careers
+Games24x7,no_jobs,custom,https://games24x7.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Gameskraft,no_jobs,custom,https://gameskraft.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Garuda Aerospace,dead,,https://garudaaerospace.com/,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+GeeksforGeeks,no_jobs,custom,https://geeksforgeeks.org/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Geekster,no_jobs,custom,https://geekster.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Genrobotics,no_jobs,custom,https://genrobotics.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Giottus,no_jobs,custom,https://giottus.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Giva,no_jobs,custom,https://giva.co/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+GoDaddy India,ready,custom,https://boards.greenhouse.io/godaddy,25 jobs read (custom)
+GoMechanic,dead,,https://gomechanic.in/careers,could not read: HTTP 500 from https://gomechanic.in/careers
+Grab a Grub,dead,,https://grabagrub.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Gramener,ready,custom,https://gramener.com/careers,35 jobs read (custom)
+Gramophone,no_jobs,custom,https://gramophone.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Great Learning,no_jobs,custom,https://mygreatlearning.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+greytHR,no_jobs,custom,https://greythr.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+GrowthSchool,no_jobs,custom,https://growthschool.io/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Gupshup,no_jobs,custom,https://gupshup.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+HackerEarth,no_jobs,custom,https://hackerearth.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Haptik,no_jobs,custom,https://haptik.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Havells Tech,dead,,https://havells.com/careers,page not found
+Head Digital Works,dead,,https://headdigitalworks.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Healthians,no_jobs,custom,https://healthians.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Hexaware Technologies,no_jobs,custom,https://hexaware.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+HFCL,ready,custom,https://hfcl.com/careers,1 jobs read (custom)
+Hindalco Tech,no_jobs,custom,https://hindalco.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Hinduja Global Solutions,dead,,https://teamhgs.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Hindustan Aeronautics,no_jobs,custom,https://hal-india.co.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Hirect,dead,,https://hirect.in/careers,could not read: URLError: <urlopen error timed out>
+Hitachi Energy India,ready,custom,https://hitachienergy.com/careers,5 jobs read (custom)
+HomeLane,no_jobs,custom,https://homelane.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Hyperverge,no_jobs,custom,https://hyperverge.co/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ideaForge,dead,,https://ideaforge.co.in/careers,could not read: URLError: <urlopen error timed out>
+Ideas2IT,no_jobs,custom,https://ideas2it.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+IDfy,no_jobs,custom,https://idfy.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+iEnergizer,no_jobs,custom,https://ienergizer.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+IIFL Finance Tech,no_jobs,custom,https://iifl.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Imarticus,no_jobs,custom,https://imarticus.org/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Increff,ready,custom,https://increff.com/careers,4 jobs read (custom)
+IndiaMART,no_jobs,custom,https://indiamart.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Indian Bank Tech,no_jobs,custom,https://indianbank.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Indian Oil Tech,dead,,https://iocl.com/careers,could not read: HTTP 307 from https://iocl.com/careers
+Ineda Systems,no_jobs,custom,https://inedasystems.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Info Edge,no_jobs,custom,https://infoedge.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Innefu Labs,ready,custom,https://innefu.com/careers,4 jobs read (custom)
+Innoviti,no_jobs,custom,https://innoviti.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Instadapp,no_jobs,custom,https://instadapp.io/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Instahyre,no_jobs,custom,https://instahyre.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Instamojo,no_jobs,custom,https://instamojo.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+InsuranceDekho,no_jobs,custom,https://insurancedekho.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Intellect Design Arena,dead,,https://intellectdesign.com/careers,could not read: URLError: <urlopen error timed out>
+Intellipaat,no_jobs,custom,https://intellipaat.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Internshala,ready,custom,https://internshala.com/careers,18 jobs read (custom)
+IRCTC,dead,,https://irctc.co.in/careers,could not read: TimeoutError: The read operation timed out
+ITC Infotech,no_jobs,custom,https://itcinfotech.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ittiam Systems,no_jobs,custom,https://ittiam.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Jar App,no_jobs,custom,https://myjar.app/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Jigsaw Academy,dead,,https://jigsawacademy.com/careers,could not read: HTTP 403 from https://jigsawacademy.com/careers
+JioCinema,no_jobs,custom,https://jiocinema.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+JioMart,no_jobs,custom,https://jiomart.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+JioSaavn,no_jobs,custom,https://jiosaavn.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Jiraaf,no_jobs,custom,https://jiraaf.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+JSW Digital,no_jobs,custom,https://jsw.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Jumbotail,no_jobs,custom,https://jumbotail.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Junglee Games,dead,,https://jungleegames.com/careers,could not read: URLError: <urlopen error timed out>
+Juspay,no_jobs,custom,https://juspay.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Just Dial,no_jobs,custom,https://justdial.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+K7 Computing,no_jobs,custom,https://k7computing.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kapture CX,no_jobs,custom,https://kapture.cx/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Karbonn,no_jobs,custom,https://karbonnmobiles.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Karur Vysya Tech,dead,,https://kvb.co.in/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Kaynes Technology,no_jobs,custom,https://kaynestechnology.co.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Keka,no_jobs,custom,https://keka.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kellton Tech,no_jobs,custom,https://kellton.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kisan Network,no_jobs,custom,https://kisannetwork.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kissflow,no_jobs,custom,https://kissflow.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kissht,no_jobs,custom,https://kissht.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kiwi Credit,no_jobs,custom,https://gokiwi.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Knowlarity,no_jobs,custom,https://knowlarity.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+KPIT Technologies,no_jobs,custom,https://kpit.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kratikal,no_jobs,custom,https://kratikal.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+KreditBee,no_jobs,custom,https://kreditbee.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Krishify,no_jobs,custom,https://krishify.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Krutrim,no_jobs,custom,https://olakrutrim.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ksolves,ready,custom,https://ksolves.com/careers,3 jobs read (custom)
+Kuku FM,no_jobs,custom,https://kukufm.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kuvera,no_jobs,custom,https://kuvera.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+L&T Technology Services,no_jobs,custom,https://ltts.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Larsen Infotech Legacy,no_jobs,custom,https://lntinfotech.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+LatentView Analytics,no_jobs,custom,https://latentview.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Lava International,no_jobs,custom,https://lavamobiles.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+LazyPay,no_jobs,custom,https://lazypay.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+LEAD School,dead,,https://leadschool.in/careers,could not read: HTTP 504 from https://leadschool.in/careers
+Leadsquared,no_jobs,custom,https://leadsquared.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Leena AI,no_jobs,custom,https://leena.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Lendingkart,no_jobs,custom,https://lendingkart.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Lenskart,no_jobs,custom,https://lenskart.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Lentra,no_jobs,custom,https://lentra.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Leverage Edu,no_jobs,custom,https://leverageedu.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+LG Electronics India,ready,custom,https://boards.greenhouse.io/lgelectronics,50 jobs read (custom)
+Licious,ready,custom,https://licious.in/careers,5 jobs read (custom)
+Lila Games,ready,custom,https://lilagames.com/careers,3 jobs read (custom)
+Loadshare Networks,no_jobs,custom,https://loadshare.net/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Log9 Materials,no_jobs,custom,https://log9materials.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Lohum,no_jobs,custom,https://lohum.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Loop Health,no_jobs,custom,https://loophealth.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+M2P Fintech,dead,,https://m2pfintech.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Mad Street Den,no_jobs,custom,https://madstreetden.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Magicpin,no_jobs,custom,https://magicpin.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mahindra Finance Tech,dead,,https://www.mahindrafinance.com/careers,could not read: HTTP 403 from https://www.mahindrafinance.com/careers
+Mahindra Last Mile,no_jobs,custom,https://mahindralastmilemobility.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mahindra Susten,no_jobs,custom,https://mahindrasusten.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mamaearth Honasa,no_jobs,custom,https://honasa.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+MapmyIndia,no_jobs,custom,https://mapmyindia.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Masai School,no_jobs,custom,https://masaischool.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Matter Motor Works,no_jobs,custom,https://matter.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Media.net,no_jobs,custom,https://media.net/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mercedes-Benz R&D India,dead,,https://mercedes-benz.com/careers,page not found
+Meritnation,dead,,https://meritnation.com/careers,could not read: URLError: <urlopen error [Errno 11002] getaddrinfo failed>
+Meru Cabs,dead,,https://merucabs.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1082)>
+Mettl,no_jobs,custom,https://mettl.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Micromax,no_jobs,custom,https://micromaxinfo.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+MilesWeb,no_jobs,custom,https://milesweb.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Milkbasket,no_jobs,custom,https://milkbasket.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mindgrove Technologies,no_jobs,custom,https://mindgrovetech.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mobikwik,no_jobs,custom,https://mobikwik.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+MoneyView,no_jobs,custom,https://moneyview.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Moonfrog Labs,no_jobs,custom,https://moonfroglabs.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Moschip Technologies,no_jobs,custom,https://moschip.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mswipe,no_jobs,custom,https://mswipe.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mudrex,no_jobs,custom,https://mudrex.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Muthoot Fincorp Tech,no_jobs,custom,https://muthootfincorp.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+MX Player,no_jobs,custom,https://mxplayer.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Namma Yatri,no_jobs,custom,https://nammayatri.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Naukri,no_jobs,custom,https://boards.greenhouse.io/naukri,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Nestaway,no_jobs,custom,https://nestaway.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Netcore Cloud,dead,,https://netcorecloud.com/careers,could not read: HTTP 403 from https://netcorecloud.com/careers
+Netmeds,no_jobs,custom,https://netmeds.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Netweb Technologies,no_jobs,custom,https://netwebindia.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Newgen Software,no_jobs,custom,https://newgensoft.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+NewSpace Research,dead,,https://newspaceresearch.com/careers,could not read: URLError: <urlopen error timed out>
+Newton School,no_jobs,custom,https://newtonschool.co/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Neysa,no_jobs,custom,https://neysa.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+NIC India,dead,,https://nic.in/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Nihilent,no_jobs,custom,https://nihilent.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ninjacart,no_jobs,custom,https://ninjacart.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Nitor Infotech,no_jobs,custom,https://nitorinfotech.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Niyo,no_jobs,custom,https://goniyo.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Nodwin Gaming,no_jobs,custom,https://nodwingaming.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+NPCI,dead,,https://npci.org.in/careers,could not read: HTTP 403 from https://npci.org.in/careers
+NTPC Digital,dead,,https://ntpc.co.in/careers,page not found
+Nucleus Software,no_jobs,custom,https://nucleussoftware.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Octro,dead,,https://octro.com/careers,could not read: HTTP 500 from https://octro.com/careers
+Okinawa Autotech,dead,,https://okinawascooters.com/careers,page not found
+Ola Maps,dead,,https://olamaps.io/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+ONDC,dead,,https://ondc.org/careers,page not found
+OneCard,dead,,https://getonecard.app/careers,could not read: HTTP 403 from https://getonecard.app/careers
+Onecard FPL Technologies,dead,,https://fplabs.tech/careers,could not read: HTTP 307 from https://fplabs.tech/careers
+ONGC Digital,dead,,https://ongc.co.in/careers,"could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'ongc.co.in'. (_ssl.c:1082)>"
+Oppo India,dead,,https://oppo.com/careers,page not found
+Orange Health,dead,,https://orangehealth.in/careers,page not found
+Otipy,dead,,https://otipy.com/careers,could not read: URLError: <urlopen error timed out>
+Ozonetel,ready,custom,https://ozonetel.com/careers,6 jobs read (custom)
+Padget Electronics,dead,,https://padget.in/,could not read: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>
+Paisabazaar,no_jobs,custom,https://paisabazaar.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Palmonas,no_jobs,custom,https://palmonas.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Paras Defence,no_jobs,custom,https://parasdefence.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Park+,no_jobs,custom,https://parkplus.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Pay1,no_jobs,custom,https://pay1.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Paytm Money,no_jobs,custom,https://paytmmoney.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Pcloudy,no_jobs,custom,https://pcloudy.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Pegatron India,dead,,https://pegatroncorp.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Peoplestrong,no_jobs,custom,https://peoplestrong.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Perfios,no_jobs,custom,https://perfios.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Persistent Systems,no_jobs,custom,https://persistent.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Pesto Tech,dead,,https://jobs.lever.co/PestoTech,page not found
+PhysicsWallah,ready,custom,https://pw.live/,6 jobs read (custom)
+Pickrr,dead,,https://pickrr.com/careers,could not read: URLError: <urlopen error timed out>
+Pidilite Tech,ready,custom,https://pidilite.com/careers,3 jobs read (custom)
+Pine Labs,no_jobs,custom,https://boards.greenhouse.io/pine,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Pitstop,dead,,https://pitstop.co.in/careers,could not read: URLError: <urlopen error timed out>
+Pocket HRMS,no_jobs,custom,https://pockethrms.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Polycab,no_jobs,custom,https://polycab.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Polygon Labs,no_jobs,custom,https://polygon.technology/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Power Grid,dead,,https://powergrid.in/careers,page not found
+Pramati Technologies,dead,,https://pramati.com/,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1082)>
+Pratilipi,no_jobs,custom,https://pratilipi.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Premier Energies,dead,,https://premierenergies.com/careers,page not found
+Punjab National Bank Tech,ready,custom,https://pnbindia.in/careers,101 jobs read (custom)
+Pyramid IT,no_jobs,custom,https://pyramidci.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Quess Corp,dead,,https://quesscorp.com/careers,could not read: HTTP 307 from https://quesscorp.com/careers
+Quick Heal,no_jobs,custom,https://quickheal.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Quinnox,ready,custom,https://quinnox.com/careers,35 jobs read (custom)
+Qyrus,no_jobs,custom,https://qyrus.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+R Systems,no_jobs,custom,https://rsystems.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Raphe mPhibr,no_jobs,custom,https://raphe.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+RateGain,no_jobs,custom,https://rategain.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+RBL Bank Tech,no_jobs,custom,https://rblbank.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Realme,no_jobs,custom,https://realme.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Rebel Foods,dead,,https://rebelfoods.com/careers,could not read: URLError: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>
+Recykal,no_jobs,custom,https://recykal.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Redcliffe Labs,no_jobs,custom,https://redcliffelabs.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Reliance Jio,no_jobs,custom,https://jio.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Reliance Retail Digital,no_jobs,custom,https://relianceretail.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+RenewBuy,dead,,https://renewbuy.com/careers,could not read: URLError: <urlopen error timed out>
+Rentickle,no_jobs,custom,https://rentickle.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Revolt Motors,dead,,https://revoltmotors.in/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Revv,no_jobs,custom,https://revv.co.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Rezo.ai,no_jobs,custom,https://rezo.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+River Mobility,no_jobs,custom,https://rideriver.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Rocketlane,no_jobs,custom,https://rocketlane.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Route Mobile,no_jobs,custom,https://routemobile.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Router Protocol,no_jobs,custom,https://routerprotocol.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Rupeek,dead,,https://rupeek.com/careers,could not read: TimeoutError: The read operation timed out
+Sagility,no_jobs,custom,https://sagilityhealth.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sahi,no_jobs,custom,https://sahi.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Saksoft,dead,,https://saksoft.com/careers,could not read: HTTP 307 from https://saksoft.com/careers
+Sankalp Semiconductor,no_jobs,custom,https://sankalpsemi.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sasken Technologies,no_jobs,custom,https://sasken.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+SatSure,no_jobs,custom,https://satsure.co/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Scapia,no_jobs,custom,https://scapia.cards/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Scripbox,no_jobs,custom,https://scripbox.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Scrut Automation,no_jobs,custom,https://scrut.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Seclore,no_jobs,custom,https://seclore.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sensibull,no_jobs,custom,https://sensibull.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sequretek,no_jobs,custom,https://sequretek.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Setu,no_jobs,custom,https://setu.co/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Shine.com,no_jobs,custom,https://shine.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Shiprocket,no_jobs,custom,https://shiprocket.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Shipway,no_jobs,custom,https://shipway.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sify Technologies,dead,,https://sifytechnology.com/careers,could not read: URLError: <urlopen error timed out>
+Signzy,no_jobs,custom,https://signzy.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Simpl,no_jobs,custom,https://getsimpl.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Skillenza,dead,,https://skillenza.com/careers,could not read: URLError: <urlopen error [Errno 11002] getaddrinfo failed>
+Skit.ai,no_jobs,custom,https://skit.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Skyroot Aerospace,no_jobs,custom,https://skyroot.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sleepy Owl,no_jobs,custom,https://sleepyowl.co/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Snitch,no_jobs,custom,https://snitch.co.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sona Comstar,no_jobs,custom,https://sonacomstar.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sonata Software,no_jobs,custom,https://sonata-software.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sony India,dead,,https://sony.co.in/careers,could not read: HTTP 403 from https://sony.co.in/careers
+SonyLIV,dead,,https://sonyliv.com/,could not read: TimeoutError: The read operation timed out
+Springworks,ready,custom,https://springworks.in/careers,11 jobs read (custom)
+Sprinto,dead,,https://sprinto.com/careers,could not read: HTTP 403 from https://sprinto.com/careers
+Squareboat,no_jobs,custom,https://squareboat.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Stable Money,no_jobs,custom,https://stablemoney.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Stanza Living,no_jobs,custom,https://stanzaliving.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Stashfin,no_jobs,custom,https://stashfin.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Steel Authority,dead,,https://sail.co.in/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Sterlite Technologies,no_jobs,custom,https://stl.tech/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Streak,no_jobs,custom,https://streak.tech/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sugar Cosmetics,no_jobs,custom,https://sugarcosmetics.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sumhr,no_jobs,custom,https://sumhr.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sunbird ED,ready,custom,https://sunbird.org/,5 jobs read (custom)
+SuperGaming,ready,custom,https://supergaming.com/,4 jobs read (custom)
+Suyash Technologies,dead,,https://suyash.com/careers,could not read: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>
+Suzlon,dead,,https://suzlon.com/careers,could not read: URLError: <urlopen error timed out>
+Syrma SGS,dead,,https://syrmasgs.com/careers,page not found
+Tally Solutions,no_jobs,custom,https://tallysolutions.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tanla Platforms,ready,custom,https://tanla.com/careers,8 jobs read (custom)
+Tata AutoComp,ready,custom,https://tataautocomp.com/careers,5 jobs read (custom)
+Tata CLiQ,no_jobs,custom,https://tatacliq.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tata Communications,no_jobs,custom,https://tatacommunications.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tata Electronics,no_jobs,custom,https://tataelectronics.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tata Power Digital,no_jobs,custom,https://tatapower.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tata Steel Digital,ready,custom,https://tatasteel.com/careers,7 jobs read (custom)
+TCS iON,no_jobs,custom,https://tcsion.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tejas Networks,no_jobs,custom,https://tejasnetworks.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tessolve,dead,,https://tessolve.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Testbook,ready,custom,https://testbook.com/careers,4 jobs read (custom)
+The Souled Store,no_jobs,custom,https://thesouledstore.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Thinkpalm,ready,custom,https://thinkpalm.com/careers,3 jobs read (custom)
+Thomas Cook India,ready,custom,https://thomascook.in/,3 jobs read (custom)
+Tickertape,no_jobs,custom,https://tickertape.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+TimesJobs,dead,,https://timesjobs.com/careers,page not found
+Tinkerhub,no_jobs,custom,https://tinkerhub.org/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tonbo Imaging,no_jobs,custom,https://tonboimaging.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+TransUnion CIBIL,dead,,https://transunioncibil.com/careers,could not read: HTTP 403 from https://transunioncibil.com/careers
+Treebo,no_jobs,custom,https://treebo.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Trigent Software,no_jobs,custom,https://trigent.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Truemeds,dead,,https://truemeds.in/,could not read: HTTP 403 from https://truemeds.in/
+Ultrahuman,no_jobs,custom,https://ultrahuman.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ultratech Tech,ready,custom,https://ultratechcement.com/,20 jobs read (custom)
+Ultraviolette,no_jobs,custom,https://ultraviolette.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Uni Pay,no_jobs,custom,https://uni.club/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Unicommerce,no_jobs,custom,https://unicommerce.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Union Bank Tech,dead,,https://www.unionbankofindia.co.in/english/careers.aspx,could not read: URLError: <urlopen error timed out>
+Univest,no_jobs,custom,https://univest.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Uno Minda,no_jobs,custom,https://unominda.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Unocoin,dead,,https://unocoin.com/,could not read: HTTP 403 from https://unocoin.com/
+Unstop,no_jobs,custom,https://unstop.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Urban Ladder,no_jobs,custom,https://urbanladder.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Vahan,no_jobs,custom,https://vahan.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Vamaship,no_jobs,custom,https://vamaship.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Vayana Network,dead,,https://vayana.com/careers,could not read: URLError: <urlopen error timed out>
+Vedanta Digital,no_jobs,custom,https://vedantalimited.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Verloop,dead,,https://verloop.io/careers,could not read: HTTP 403 from https://verloop.io/careers
+Vested Finance,no_jobs,custom,https://vestedfinance.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Vinculum,no_jobs,custom,https://vinculumgroup.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Vivo India,dead,,https://www.vivo.com/in/careers,page not found
+Vodafone Idea,no_jobs,custom,https://www.myvi.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Voltas,no_jobs,custom,https://voltas.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Vue.ai,no_jobs,custom,https://vue.ai/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+VVDN Technologies,no_jobs,custom,https://vvdntech.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Vyapar,no_jobs,custom,https://vyaparapp.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Vymo,no_jobs,custom,https://getvymo.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Waaree,no_jobs,custom,https://waaree.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Wadhwani AI,no_jobs,custom,https://wadhwaniai.org/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Wakefit,dead,,https://wakefit.co/careers,could not read: HTTP 403 from https://wakefit.co/careers
+WayCool,dead,,https://waycool.in/careers,could not read: URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)>
+WazirX,no_jobs,custom,https://wazirx.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Web Werks,no_jobs,custom,https://webwerks.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+WebEngage,no_jobs,custom,https://webengage.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Whatfix,no_jobs,custom,https://whatfix.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Wheebox,no_jobs,custom,https://wheebox.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Whirlpool India,dead,,https://whirlpoolindia.com/careers,page not found
+Wint Wealth,no_jobs,custom,https://wintwealth.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+WinZO,no_jobs,custom,https://winzogames.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Wistron India,dead,,https://wistron.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+WorkIndia,no_jobs,custom,https://workindia.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Wynk Music,no_jobs,custom,https://wynk.in/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Xoriant,no_jobs,custom,https://xoriant.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+XpressBees,dead,,https://xpressbees.com/careers,page not found
+Xtracover,no_jobs,custom,https://xtracover.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Yellow.ai,no_jobs,custom,https://yellow.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Yotta Infrastructure,dead,,https://yotta.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1082)>
+Yubi,no_jobs,custom,https://go-yubi.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zaggle,no_jobs,custom,https://zaggle.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ZebPay,no_jobs,custom,https://zebpay.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ZEE5,dead,,https://zee5.com/careers,could not read: HTTP 403 from https://zee5.com/careers
+Zen Technologies,no_jobs,custom,https://zentechnologies.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zerodha Tech,no_jobs,custom,https://zerodha.tech/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zeta,no_jobs,custom,https://zeta.tech/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zeus Learning,no_jobs,custom,https://zeuslearning.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zimyo,no_jobs,custom,https://zimyo.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zluri,no_jobs,custom,https://zluri.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zoho Zia Labs,no_jobs,custom,https://zoho.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zolo Stays,no_jobs,custom,https://zolostays.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zopper,dead,,https://zopper.com/careers,page not found
+Zostel,no_jobs,custom,https://zostel.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zupee,no_jobs,custom,https://zupee.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zypp Electric,dead,,https://zyppelectric.com/careers,could not read: URLError: <urlopen error [Errno 11002] getaddrinfo failed>
+2K Games,ready,custom,https://2k.com/careers,3 jobs read (custom)
+8x8,ready,custom,https://8x8.com/careers,8 jobs read (custom)
+A10 Networks,no_jobs,custom,https://a10networks.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ABB,no_jobs,custom,https://abb.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Abnormal Security,dead,,https://boards.greenhouse.io/abnormalsecurity,page not found
+Acer,dead,,https://acer.com/careers,could not read: TimeoutError: The read operation timed out
+Achronix,ready,custom,https://achronix.com/careers,7 jobs read (custom)
+Acronis,ready,custom,https://acronis.com/careers,43 jobs read (custom)
+Adidas Technology,dead,,https://adidas-group.com/careers,"could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'adidas-group.com'. (_ssl.c:1082)>"
+ADP,dead,,https://adp.com/careers,could not read: HTTP 403 from https://adp.com/careers
+Agora,ready,custom,https://agora.io/careers,13 jobs read (custom)
+Airbyte,no_jobs,custom,https://airbyte.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Akamai,dead,,https://akamai.com/careers,could not read: HTTP 403 from https://akamai.com/careers
+Alation,no_jobs,custom,https://alation.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Alibaba,no_jobs,custom,https://alibaba.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Alibaba Cloud,no_jobs,custom,https://alibabacloud.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Alphawave,dead,,https://awaveip.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Altair,no_jobs,custom,https://altair.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Amazon Web Services,ready,custom,https://aws.amazon.com/careers,4 jobs read (custom)
+Ambarella,no_jobs,custom,https://ambarella.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+AMD,no_jobs,custom,https://amd.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Amdocs,ready,custom,https://amdocs.com/careers,4 jobs read (custom)
+American Express Technology,ready,custom,https://americanexpress.com/careers,7 jobs read (custom)
+Ampcus,ready,custom,https://ampcus.com/careers,23 jobs read (custom)
+Ampere Computing,dead,,https://amperecomputing.com/careers,could not read: HTTP 403 from https://amperecomputing.com/careers
+Analog Devices,dead,,https://analog.com/careers,could not read: TimeoutError: The read operation timed out
+Anduril,no_jobs,custom,https://anduril.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ansys,no_jobs,custom,https://ansys.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Apexon,no_jobs,custom,https://apexon.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Apollo.io,no_jobs,custom,https://boards.greenhouse.io/apollo,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+AppDynamics,no_jobs,custom,https://appdynamics.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Applied Materials,dead,,https://appliedmaterials.com/careers,could not read: HTTP 403 from https://appliedmaterials.com/careers
+Applitools,no_jobs,custom,https://applitools.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Aptiv,ready,custom,https://aptiv.com/careers,5 jobs read (custom)
+Aqua Security,no_jobs,custom,https://aquasec.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ascendion,no_jobs,custom,https://ascendion.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Astronomer,ready,custom,https://astronomer.io/careers,24 jobs read (custom)
+Asus,no_jobs,custom,https://asus.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+AT&T,dead,,https://att.com/careers,could not read: HTTP 403 from https://att.com/careers
+Aurora Innovation,no_jobs,custom,https://aurora.tech/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Auth0,no_jobs,custom,https://auth0.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Autodesk,dead,,https://autodesk.com/careers,could not read: HTTP 403 from https://autodesk.com/careers
+Automation Anywhere,no_jobs,custom,https://automationanywhere.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Avalara,no_jobs,custom,https://avalara.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Avaya,no_jobs,custom,https://avaya.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Axtria,no_jobs,custom,https://axtria.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+BAE Systems,dead,,https://baesystems.com/careers,could not read: HTTP 403 from https://baesystems.com/careers
+Baidu,ready,custom,https://boards.greenhouse.io/baidu,27 jobs read (custom)
+Bandai Namco,no_jobs,custom,https://boards.greenhouse.io/bandainamco,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Barclays Technology,no_jobs,custom,https://barclays.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Best Buy Tech,dead,,https://bestbuy.com/careers,could not read: TimeoutError: The read operation timed out
+Bethesda,no_jobs,custom,https://boards.greenhouse.io/bethesda,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+BigCommerce,dead,,https://bigcommerce.com/careers,could not read: HTTP 403 from https://bigcommerce.com/careers
+Binance,no_jobs,custom,https://jobs.lever.co/binance,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bitdefender,no_jobs,custom,https://bitdefender.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bitrix24,no_jobs,custom,https://bitrix24.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Blackboard Anthology,no_jobs,custom,https://anthology.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+BlackRock Technology,no_jobs,custom,https://blackrock.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Blizzard Entertainment,no_jobs,custom,https://blizzard.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bloomberg,dead,,https://bloomberg.com/careers,could not read: HTTP 403 from https://bloomberg.com/careers
+Blue Origin,ready,custom,https://blueorigin.com/careers,12 jobs read (custom)
+BMW Group Tech,dead,,https://bmwgroup.com/careers,could not read: TimeoutError: The read operation timed out
+BNP Paribas Technology,dead,,https://bnpparibas.com/careers,could not read: HTTP 403 from https://bnpparibas.com/careers
+Boomi,no_jobs,custom,https://boomi.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bosch Global Software,ready,custom,https://www.bosch.in/careers,10 jobs read (custom)
+Bose,no_jobs,custom,https://bose.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Box,dead,,https://box.com/careers,could not read: HTTP 403 from https://box.com/careers
+Brillio,dead,,https://brillio.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+BT Group,dead,,https://bt.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Bumble,dead,,https://bumble.com/careers,could not read: HTTP 301 from https://bumble.com/careers
+ByteDance,dead,,https://bytedance.com/careers,page not found
+Cadence Design Systems,no_jobs,custom,https://cadence.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cambium Networks,no_jobs,custom,https://jobs.lever.co/cambiumnetworks,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Camunda,no_jobs,custom,https://camunda.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Canon,dead,,https://canon.com/careers,no answer within 75s (retry with --retry-dead)
+Canva,no_jobs,custom,https://canva.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Capcom,dead,,https://capcom.co.jp/careers,could not read: URLError: <urlopen error timed out>
+Capital One Technology,no_jobs,custom,https://capitalone.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cerebras,no_jobs,custom,https://cerebras.net/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ceridian Dayforce,no_jobs,custom,https://dayforce.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CEVA,no_jobs,custom,https://ceva-ip.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Chainlink Labs,ready,custom,https://chainlinklabs.com/careers,3 jobs read (custom)
+Character.AI,dead,,https://character.ai/careers,could not read: HTTP 403 from https://character.ai/careers
+Charles Schwab Technology,no_jobs,custom,https://schwab.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Charter Communications,dead,,https://charter.com/careers,no answer within 75s (retry with --retry-dead)
+Checkout.com,no_jobs,custom,https://checkout.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Chegg,dead,,https://chegg.com/careers,page not found
+Chime,dead,,https://boards.greenhouse.io/chime,could not read: HTTP 403 from https://boards.greenhouse.io/chime
+Chronosphere,no_jobs,custom,https://chronosphere.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Circle,no_jobs,custom,https://circle.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Citadel Securities,dead,,https://citadelsecurities.com/careers,could not read: HTTP 403 from https://citadelsecurities.com/careers
+Clari,no_jobs,custom,https://clari.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ClickHouse,no_jobs,custom,https://clickhouse.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ClickUp,no_jobs,custom,https://clickup.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cloudbees,no_jobs,custom,https://cloudbees.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Coda,dead,,https://boards.greenhouse.io/grammarly,page not found
+Cognex,no_jobs,custom,https://cognex.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cohesity,dead,,https://cohesity.com/careers,could not read: HTTP 403 from https://cohesity.com/careers
+Collins Aerospace,ready,custom,https://collinsaerospace.com/careers,3 jobs read (custom)
+Concentrix,no_jobs,custom,https://concentrix.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Conduent,no_jobs,custom,https://conduent.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Copado,no_jobs,custom,https://copado.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Coralogix,no_jobs,custom,https://coralogix.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Corsair,no_jobs,custom,https://corsair.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Costco IT,ready,custom,https://costco.com/careers,6 jobs read (custom)
+Coupa,no_jobs,custom,https://jobs.lever.co/coupa,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cruise Automation,dead,,https://getcruise.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1082)>
+CyberAgent,dead,,https://cyberagent.co.jp/careers,could not read: FileNotFoundError: [Errno 2] No such file or directory
+CyberArk,no_jobs,custom,https://cyberark.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Daily.co,no_jobs,custom,https://daily.co/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Daimler Truck Innovation,ready,custom,https://daimlertruck.com/,6 jobs read (custom)
+Danfoss,dead,,https://danfoss.com/,could not read: HTTP 403 from https://danfoss.com/
+Dassault Systemes,ready,custom,https://3ds.com/careers,5 jobs read (custom)
+Datavail,no_jobs,custom,https://datavail.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+dbt Labs,ready,custom,https://getdbt.com/careers,185 jobs read (custom)
+DE Shaw,ready,custom,https://deshaw.com/careers,6 jobs read (custom)
+Deel,no_jobs,custom,https://deel.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Delivery Hero,dead,,https://deliveryhero.com/careers,could not read: HTTP 403 from https://deliveryhero.com/careers
+DeNA,no_jobs,custom,https://dena.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Denso,dead,,https://denso.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Deutsche Bank Technology,no_jobs,custom,https://db.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Deutsche Telekom,no_jobs,custom,https://telekom.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Digital Realty,dead,,https://digitalrealty.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+DigitalOcean,no_jobs,custom,https://digitalocean.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Discover Financial,dead,,https://discover.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Docker,ready,custom,https://docker.com/careers,4 jobs read (custom)
+Dolby,no_jobs,custom,https://dolby.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Domo,ready,custom,https://domo.com/careers,9 jobs read (custom)
+DoorDash,no_jobs,custom,https://doordash.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Dropbox Sign,no_jobs,custom,https://hellosign.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Dynatrace,no_jobs,custom,https://dynatrace.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Eaton,dead,,https://eaton.com/careers,could not read: HTTP 403 from https://eaton.com/careers
+eBay,dead,,https://ebay.com/,could not read: HTTP 403 from https://ebay.com/
+edX,no_jobs,custom,https://edx.org/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Efinix,dead,,https://efinixinc.com/careers,page not found
+Emerson,no_jobs,custom,https://emerson.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Endurance International,dead,,https://endurance.com/careers,could not read: HTTP 403 from https://endurance.com/careers
+Env0,no_jobs,custom,https://env0.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Envestnet,dead,,https://envestnet.com/careers,could not read: HTTP 403 from https://envestnet.com/careers
+Equinix,no_jobs,custom,https://equinix.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ESET,no_jobs,custom,https://eset.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Etsy,ready,custom,https://etsy.com/careers,3 jobs read (custom)
+Expensify,no_jobs,custom,https://expensify.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+F-Secure,no_jobs,custom,https://f-secure.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+FactSet,dead,,https://factset.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1082)>
+Fidelity Investments Technology,dead,,https://fidelity.com/careers,could not read: HTTP 403 from https://fidelity.com/careers
+Firefly,no_jobs,custom,https://firefly.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+FIS,dead,,https://fisglobal.com/careers,could not read: TimeoutError: The read operation timed out
+Fiserv,no_jobs,custom,https://fiserv.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Fitbit,no_jobs,custom,https://fitbit.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Fiverr,dead,,https://fiverr.com/careers,page not found
+Ford Global Tech,dead,,https://ford.com/careers,could not read: HTTP 403 from https://ford.com/careers
+ForgeRock,no_jobs,custom,https://forgerock.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Foxconn,no_jobs,custom,https://foxconn.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Freelancer,no_jobs,custom,https://freelancer.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Freshbooks,no_jobs,custom,https://freshbooks.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Garmin,no_jobs,custom,https://garmin.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+GE Aerospace,no_jobs,custom,https://geaerospace.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Gearset,ready,custom,https://gearset.com/careers,6 jobs read (custom)
+General Dynamics,ready,custom,https://gd.com/careers,4 jobs read (custom)
+General Motors Tech,no_jobs,custom,https://gm.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Genesys,no_jobs,custom,https://genesys.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Gigamon,no_jobs,custom,https://gigamon.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+GlobalLogic,ready,custom,https://globallogic.com/careers,8 jobs read (custom)
+Glu Mobile,dead,,https://glu.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Goldman Sachs Engineering,ready,custom,https://goldmansachs.com/careers,6 jobs read (custom)
+Gong,no_jobs,custom,https://gong.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+GoPro,dead,,https://gopro.com/careers,could not read: HTTP 403 from https://gopro.com/careers
+GoTo,no_jobs,custom,https://gotocompany.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Grab,no_jobs,custom,https://grab.careers/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Groq,no_jobs,custom,https://groq.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Grubhub,no_jobs,custom,https://grubhub.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Guidewire,ready,custom,https://guidewire.com/careers,3 jobs read (custom)
+H&M Tech,dead,,https://hm.com/careers,could not read: HTTP 403 from https://hm.com/careers
+Harbinger Group,dead,,https://harbinger-systems.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1082)>
+Harman,dead,,https://harman.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Harness,no_jobs,custom,https://harness.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+HashiCorp,no_jobs,custom,https://hashicorp.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+HeadSpin,no_jobs,custom,https://headspin.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Heap,no_jobs,custom,https://heap.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Hexagon,no_jobs,custom,https://hexagon.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Highspot,no_jobs,custom,https://highspot.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Hinge,no_jobs,custom,https://hinge.co/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Honda R&D,dead,,https://honda.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Hostinger,no_jobs,custom,https://hostinger.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+HSBC Technology,ready,custom,https://hsbc.com/careers,8 jobs read (custom)
+HubSpot,no_jobs,custom,https://hubspot.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Hudson River Trading,dead,,https://hudsonrivertrading.com/careers,could not read: HTTP 403 from https://hudsonrivertrading.com/careers
+Hugging Face,no_jobs,custom,https://huggingface.co/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Hyundai Motor Tech,ready,custom,https://hyundai.com/,10 jobs read (custom)
+Icertis,no_jobs,custom,https://icertis.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+IKEA Digital,no_jobs,custom,https://ikea.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Illumio,no_jobs,custom,https://illumio.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Imagination Technologies,ready,custom,https://imaginationtech.com/careers,4 jobs read (custom)
+IMC Trading,ready,custom,https://boards.greenhouse.io/imc,50 jobs read (custom)
+Infineon,ready,custom,https://infineon.com/careers,5 jobs read (custom)
+Infinera,dead,,https://infinera.com/careers,"could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'infinera.com'. (_ssl.c:1082)>"
+Infoblox,no_jobs,custom,https://infoblox.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Infogain,dead,,https://infogain.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Infor,no_jobs,custom,https://infor.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Informatica,no_jobs,custom,https://informatica.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Innodata,no_jobs,custom,https://jobs.lever.co/innodata,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Intercom,ready,custom,https://boards.greenhouse.io/intercom,50 jobs read (custom)
+Isovalent,no_jobs,custom,https://isovalent.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Jack Henry,no_jobs,custom,https://jackhenry.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Johnson Controls,no_jobs,custom,https://jci.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+JPMorgan Chase Technology,ready,custom,https://jpmorganchase.com/careers,5 jobs read (custom)
+Just Eat Takeaway,ready,custom,https://justeattakeaway.com/,3 jobs read (custom)
+Kabam,no_jobs,custom,https://jobs.lever.co/kabam,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kahoot,no_jobs,custom,https://kahoot.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kakao,no_jobs,custom,https://kakaocorp.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kape Technologies,no_jobs,custom,https://kape.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Kasten Veeam,no_jobs,custom,https://kasten.io/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Katalon,ready,custom,https://katalon.com/careers,4 jobs read (custom)
+Keysight,dead,,https://keysight.com/careers,could not read: HTTP 403 from https://keysight.com/careers
+Kia Digital,no_jobs,custom,https://kia.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+King Digital,no_jobs,custom,https://king.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Klarna,ready,custom,https://klarna.com/careers,3 jobs read (custom)
+Konami,dead,,https://konami.com/careers,"could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'konami.com'. (_ssl.c:1082)>"
+Konica Minolta,dead,,https://konicaminolta.com/,could not read: URLError: <urlopen error timed out>
+Kraken,dead,,https://kraken.com/careers,could not read: URLError: <urlopen error timed out>
+Kroger Technology,no_jobs,custom,https://thekrogerco.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Lacework,dead,,https://lacework.com/careers,could not read: URLError: <urlopen error timed out>
+Lam Research,ready,custom,https://lamresearch.com/careers,9 jobs read (custom)
+Lazada,ready,custom,https://lazada.com/careers,8 jobs read (custom)
+Lear Corporation,ready,custom,https://lear.com/careers,10 jobs read (custom)
+LeetCode,dead,,https://leetcode.com/careers,could not read: HTTP 403 from https://leetcode.com/careers
+Lenovo,dead,,https://lenovo.com/careers,could not read: HTTP 503 from https://lenovo.com/careers
+Lightstep,dead,,https://lightstep.com/,could not read: TimeoutError: The read operation timed out
+Line Corporation,dead,,https://linecorp.com/careers,could not read: HTTP 403 from https://linecorp.com/careers
+Lockheed Martin,ready,custom,https://lockheedmartin.com/careers,5 jobs read (custom)
+Lowe's Tech,dead,,https://lowes.com/careers,could not read: HTTP 403 from https://lowes.com/careers
+Luminar,no_jobs,custom,https://luminartech.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Magna,ready,custom,https://magna.com/careers,9 jobs read (custom)
+Mailchimp,no_jobs,custom,https://mailchimp.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Majesco,dead,,https://majesco.com/careers,page not found
+Mandiant,no_jobs,custom,https://mandiant.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Marelli,ready,custom,https://marelli.com/careers,3 jobs read (custom)
+Marqeta,ready,custom,https://marqeta.com/careers,30 jobs read (custom)
+Marvell,dead,,https://marvell.com/careers,could not read: HTTP 403 from https://marvell.com/careers
+Mastech Digital,no_jobs,custom,https://mastechdigital.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mastercard,dead,,https://mastercard.com/careers,could not read: HTTP 403 from https://mastercard.com/careers
+Materialize,no_jobs,custom,https://materialize.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+MathWorks,dead,,https://mathworks.com/careers,could not read: HTTP 403 from https://mathworks.com/careers
+McAfee,ready,custom,https://boards.greenhouse.io/mcafee,4 jobs read (custom)
+MediaTek,no_jobs,custom,https://mediatek.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mendix,no_jobs,custom,https://jobs.lever.co/mendix,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Microchip Technology,dead,,https://microchip.com/careers,could not read: HTTP 403 from https://microchip.com/careers
+MicroStrategy,dead,,https://microstrategy.com/careers,could not read: HTTP 403 from https://microstrategy.com/careers
+Midjourney,dead,,https://midjourney.com/careers,could not read: HTTP 403 from https://midjourney.com/careers
+miHoYo,no_jobs,custom,https://mihoyo.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mimecast,no_jobs,custom,https://mimecast.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mirantis,no_jobs,custom,https://mirantis.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Miro,ready,custom,https://miro.com/careers,7 jobs read (custom)
+Mobileum,no_jobs,custom,https://mobileum.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mobileye,no_jobs,custom,https://mobileye.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Monday.com,ready,custom,https://monday.com/careers,9 jobs read (custom)
+Monolithic Power,no_jobs,custom,https://monolithicpower.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Moody's,no_jobs,custom,https://moodys.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Morgan Stanley Technology,no_jobs,custom,https://morganstanley.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Morningstar,no_jobs,custom,https://morningstar.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Motorola Mobility,dead,,https://motorola.com/careers,could not read: HTTP 500 from https://motorola.com/careers
+MSCI,no_jobs,custom,https://msci.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+MuleSoft,ready,custom,https://mulesoft.com/careers,4 jobs read (custom)
+Nagarro,ready,custom,https://nagarro.com/careers,31 jobs read (custom)
+National Instruments,no_jobs,custom,https://ni.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Naver,no_jobs,custom,https://navercorp.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+NCC Group,no_jobs,custom,https://nccgroup.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ness Digital Engineering,dead,,https://ness.com/careers,page not found
+NetApp,dead,,https://netapp.com/careers,could not read: HTTP 403 from https://netapp.com/careers
+NetSuite,dead,,https://netsuite.com/careers,could not read: HTTP 403 from https://netsuite.com/careers
+Nexon,no_jobs,custom,https://nexon.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Nissan Digital,no_jobs,custom,https://nissan-global.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Nomura Technology,no_jobs,custom,https://nomura.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+NordSecurity,ready,custom,https://nordsec.com/careers,88 jobs read (custom)
+Northrop Grumman,no_jobs,custom,https://northropgrumman.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Nothing Technology,dead,,https://boards.greenhouse.io/nothing,page not found
+Nutanix,no_jobs,custom,https://nutanix.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Nuvei,no_jobs,custom,https://nuvei.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+NXP Semiconductors,dead,,https://nxp.com/,page not found
+Observe Inc,no_jobs,custom,https://observeinc.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Odoo,no_jobs,custom,https://odoo.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ON Semiconductor,ready,custom,https://onsemi.com/careers,11 jobs read (custom)
+OnePlus,dead,,https://oneplus.com/careers,could not read: HTTP 403 from https://oneplus.com/careers
+OpenAI,no_jobs,custom,https://openai.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Optimizely,dead,,https://optimizely.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Orange Business,dead,,https://orange-business.com/careers,could not read: URLError: <urlopen error timed out>
+Orca Security,no_jobs,custom,https://boards.greenhouse.io/orca,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Otto Group Tech,no_jobs,custom,https://otto.de/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ouster,no_jobs,custom,https://ouster.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Outreach,no_jobs,custom,https://jobs.lever.co/outreach,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+OutSystems,no_jobs,custom,https://outsystems.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Papaya Global,ready,custom,https://papayaglobal.com/careers,36 jobs read (custom)
+Paycom,ready,custom,https://paycom.com/careers,5 jobs read (custom)
+Paycor,no_jobs,custom,https://paycor.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Paylocity,no_jobs,custom,https://paylocity.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Pega,ready,custom,https://pega.com/careers,3 jobs read (custom)
+Perplexity,dead,,https://perplexity.ai/careers,could not read: HTTP 403 from https://perplexity.ai/careers
+Photon Infotech,no_jobs,custom,https://photon.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Pipedrive,no_jobs,custom,https://jobs.lever.co/pipedrive,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Planet Labs,ready,custom,https://boards.greenhouse.io/planetlabs,50 jobs read (custom)
+Platform9,no_jobs,custom,https://platform9.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Playtika,dead,,https://playtika.com/careers,could not read: URLError: <urlopen error timed out>
+Portworx,ready,custom,https://portworx.com/careers,5 jobs read (custom)
+PostHog,no_jobs,custom,https://posthog.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Prefect,no_jobs,custom,https://prefect.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Prolifics,no_jobs,custom,https://prolifics.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ProtonMail,ready,custom,https://boards.greenhouse.io/proton,45 jobs read (custom)
+Provar,no_jobs,custom,https://provartesting.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Pulumi,ready,custom,https://pulumi.com/careers,3 jobs read (custom)
+Pure Storage,ready,custom,https://boards.greenhouse.io/purestorage,49 jobs read (custom)
+Qlik,no_jobs,custom,https://qlik.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Qorvo,ready,custom,https://qorvo.com/careers,3 jobs read (custom)
+Quora,dead,,https://quora.com/careers,could not read: HTTP 403 from https://quora.com/careers
+Radware,no_jobs,custom,https://radware.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Rambus,no_jobs,custom,https://rambus.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ramp,no_jobs,custom,https://ramp.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Rapid7,no_jobs,custom,https://rapid7.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Raytheon RTX,no_jobs,custom,https://rtx.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Razer,no_jobs,custom,https://razer.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Red Canary,ready,custom,https://redcanary.com/careers,43 jobs read (custom)
+Redpanda,no_jobs,custom,https://redpanda.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Relativity Space,no_jobs,custom,https://relativityspace.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Remitly,no_jobs,custom,https://remitly.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Remote.com,no_jobs,custom,https://boards.greenhouse.io/remote,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Renault Nissan Tech,no_jobs,custom,https://renaultgroup.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Renesas,no_jobs,custom,https://renesas.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Retool,ready,custom,https://retool.com/careers,26 jobs read (custom)
+Ricoh,no_jobs,custom,https://ricoh.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Rippling,no_jobs,custom,https://rippling.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Rivian,no_jobs,custom,https://rivian.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Rohde & Schwarz,dead,,https://rohde-schwarz.com/,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1082)>
+Rolls-Royce,no_jobs,custom,https://rolls-royce.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Rovio,no_jobs,custom,https://rovio.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ruckus Networks,no_jobs,custom,https://commscope.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+RudderStack,no_jobs,custom,https://rudderstack.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+S&P Global,dead,,https://spglobal.com/careers,could not read: HTTP 403 from https://spglobal.com/careers
+Safran,dead,,https://safran-group.com/careers,could not read: HTTP 403 from https://safran-group.com/careers
+Sage Group,ready,custom,https://sage.com/careers,15 jobs read (custom)
+SambaNova,no_jobs,custom,https://sambanova.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sapiens,no_jobs,custom,https://sapiens.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+SAS Institute,ready,custom,https://boards.greenhouse.io/sas,3 jobs read (custom)
+Schneider Electric,dead,,https://se.com/careers,could not read: HTTP 403 from https://se.com/careers
+Sea Limited Shopee,no_jobs,custom,https://sea.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sega,no_jobs,custom,https://sega.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Seismic,no_jobs,custom,https://seismic.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+SentinelOne,no_jobs,custom,https://sentinelone.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Siemens Energy,ready,custom,https://siemens-energy.com/,3 jobs read (custom)
+Signal,no_jobs,custom,https://signal.org/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Silicon Labs,no_jobs,custom,https://boards.greenhouse.io/silicon,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Singtel,no_jobs,custom,https://singtel.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Skyworks,ready,custom,https://skyworksinc.com/careers,8 jobs read (custom)
+Snap Inc,no_jobs,custom,https://snap.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Snyk,no_jobs,custom,https://snyk.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Societe Generale,dead,,https://societegenerale.com/,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+SoftBank,no_jobs,custom,https://softbank.jp/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Solo.io,no_jobs,custom,https://solo.io/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Sonos,dead,,https://sonos.com/careers,page not found
+Sony,dead,,https://sony.com/careers,could not read: HTTP 403 from https://sony.com/careers
+Sophos,dead,,https://jobs.lever.co/sophos,page not found
+Spacelift,ready,custom,https://spacelift.io/careers,9 jobs read (custom)
+Spire Global,ready,custom,https://boards.greenhouse.io/spire,21 jobs read (custom)
+Split Software,no_jobs,custom,https://split.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+SS&C Technologies,no_jobs,custom,https://ssctech.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Standard Chartered GBS,no_jobs,custom,https://sc.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Startek,no_jobs,custom,https://startek.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Stellantis Tech,dead,,https://stellantis.com/careers,could not read: HTTP 403 from https://stellantis.com/careers
+STMicroelectronics,dead,,https://st.com/careers,could not read: TimeoutError: The read operation timed out
+Stoplight,no_jobs,custom,https://stoplight.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Substack,no_jobs,custom,https://substack.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Supercell,ready,custom,https://supercell.com/careers,6 jobs read (custom)
+Surfshark,no_jobs,custom,https://surfshark.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Swagger SmartBear,ready,custom,https://boards.greenhouse.io/smartbear,11 jobs read (custom)
+Synaptics,no_jobs,custom,https://synaptics.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Synopsys,dead,,https://synopsys.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Sysdig,no_jobs,custom,https://jobs.lever.co/sysdig,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+T-Mobile,dead,,https://t-mobile.com/careers,could not read: URLError: <urlopen error timed out>
+Tableau,dead,,https://tableau.com/careers,could not read: HTTP 403 from https://tableau.com/careers
+Take-Two Interactive,no_jobs,custom,https://take2games.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Talend,no_jobs,custom,https://talend.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Telefonica Tech,no_jobs,custom,https://telefonica.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Telegram,no_jobs,custom,https://telegram.org/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Teleperformance,ready,custom,https://teleperformance.com/careers,4 jobs read (custom)
+Temporal,ready,custom,https://temporal.io/careers,96 jobs read (custom)
+Tencent,dead,,https://tencent.com/careers,could not read: URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>
+Teradata,dead,,https://teradata.com/careers,could not read: ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+Tetrate,ready,custom,https://tetrate.io/careers,7 jobs read (custom)
+Thales,no_jobs,custom,https://thalesgroup.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+TikTok,dead,,https://tiktok.com/careers,could not read: URLError: <urlopen error timed out>
+Tinder,no_jobs,custom,https://tinder.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tokopedia,dead,,https://tokopedia.com/careers,could not read: TimeoutError: The read operation timed out
+Toptal,no_jobs,custom,https://jobs.lever.co/toptal,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Toshiba,dead,,https://global.toshiba/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Traveloka,no_jobs,custom,https://traveloka.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Tredence,no_jobs,custom,https://tredence.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Trellix,dead,,https://trellix.com/careers,could not read: TimeoutError: The read operation timed out
+Trimble,no_jobs,custom,https://trimble.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Trustwave,no_jobs,custom,https://trustwave.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+TSMC,ready,custom,https://tsmc.com/,5 jobs read (custom)
+TTEC,dead,,https://ttec.com/careers,could not read: HTTP 403 from https://ttec.com/careers
+Two Sigma,ready,custom,https://twosigma.com/careers,6 jobs read (custom)
+Tyk,no_jobs,custom,https://tyk.io/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+UBS Technology,dead,,https://ubs.com/careers,could not read: HTTP 403 from https://ubs.com/careers
+UKG,ready,custom,https://ukg.com/careers,5 jobs read (custom)
+Unit4,dead,,https://unit4.com/careers,page not found
+Vanguard Technology,dead,,https://vanguard.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Vanta,no_jobs,custom,https://vanta.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Varonis,no_jobs,custom,https://varonis.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Veeam,no_jobs,custom,https://veeam.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Verint,no_jobs,custom,https://verint.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Verisk,ready,custom,https://verisk.com/careers,7 jobs read (custom)
+Veritas Technologies,dead,,https://veritas.com/careers,could not read: HTTP 403 from https://veritas.com/careers
+Verizon,no_jobs,custom,https://verizon.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Vestas,ready,custom,https://vestas.com/careers,7 jobs read (custom)
+Viavi Solutions,ready,custom,https://viavisolutions.com/careers,6 jobs read (custom)
+Vimeo,no_jobs,custom,https://vimeo.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Virgin Galactic,dead,,https://virgingalactic.com/careers,page not found
+Virtusa,dead,,https://virtusa.com/careers,could not read: HTTP 403 from https://virtusa.com/careers
+Visa,dead,,https://visa.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Visteon,ready,custom,https://visteon.com/careers,3 jobs read (custom)
+Vodafone,no_jobs,custom,https://vodafone.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Volkswagen Digital,no_jobs,custom,https://volkswagen.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Walmart Global Tech,dead,,https://walmart.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Wayfair,ready,custom,https://wayfair.com/careers,8 jobs read (custom)
+Weaviate,no_jobs,custom,https://weaviate.io/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Weights & Biases,no_jobs,custom,https://wandb.ai/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Wells Fargo Technology,no_jobs,custom,https://wellsfargo.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Western Union Technology,no_jobs,custom,https://boards.greenhouse.io/westernunion,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+WhatsApp,dead,,https://whatsapp.com/careers,page not found
+Wix,no_jobs,custom,https://wix.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Wiz,no_jobs,custom,https://wiz.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+WordPress VIP,no_jobs,custom,https://wpvip.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Xero,no_jobs,custom,https://xero.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Xiaomi,no_jobs,custom,https://xiaomi.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Xperi,ready,custom,https://xperi.com/careers,3 jobs read (custom)
+Yokogawa,no_jobs,custom,https://yokogawa.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zalando,no_jobs,custom,https://zalando.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zego,no_jobs,custom,https://zegocloud.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zeotap,dead,,https://zeotap.com/careers,could not read: HTTP 403 from https://zeotap.com/careers
+ZF Group,no_jobs,custom,https://zf.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zoom,no_jobs,custom,https://zoom.us/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zoom Info,no_jobs,custom,https://boards.greenhouse.io/zoominfo,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Zoox,no_jobs,custom,https://jobs.lever.co/zoox,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+ZS Associates,ready,custom,https://zs.com/careers,4 jobs read (custom)
+Absolutdata,dead,,https://absolutdata.com/careers,"could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'absolutdata.com'. (_ssl.c:1082)>"
+Crayon Data,no_jobs,custom,https://crayondata.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Manthan Systems,no_jobs,custom,https://manthan.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Indus Insights,no_jobs,custom,https://indusinsights.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+DataWeave,no_jobs,custom,https://dataweave.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bridgei2i,ready,custom,https://bridgei2i.com/careers,4 jobs read (custom)
+Marlabs,no_jobs,custom,https://marlabs.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Synerzip,dead,,https://synerzip.com/careers,could not read: HTTP 400 from https://synerzip.com/careers
+Intellisense.io,no_jobs,custom,https://intellisense.io/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Adroitent,no_jobs,custom,https://adroitent.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Josh Software,no_jobs,custom,https://joshsoftware.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Simform,no_jobs,custom,https://simform.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Daffodil Software,no_jobs,custom,https://daffodilsw.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Iflexion,no_jobs,custom,https://iflexion.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Grid Dynamics,ready,custom,https://griddynamics.com/careers,31 jobs read (custom)
+Softserve,no_jobs,custom,https://softserveinc.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Intetics,ready,custom,https://intetics.com/careers,66 jobs read (custom)
+Codecademy,no_jobs,custom,https://www.codecademy.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Wealthy,no_jobs,custom,https://wealthy.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Wow! Momo,dead,,https://wowmomo.com/careers,page not found
+Yes Bank,dead,,https://www.yesbank.in/careers,page not found
+ZunRoof,dead,,https://zunroof.com/careers,could not read: URLError: <urlopen error timed out>
+Zydus Lifesciences,dead,,https://www.zyduslife.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Zyro,dead,,https://zyro.com/careers,could not read: TimeoutError: The read operation timed out
+Zycus,no_jobs,custom,https://www.zycus.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Aditya Birla Capital,ready,custom,https://www.adityabirlacapital.com/careers,9 jobs read (custom)
+Aditya Birla Fashion & Retail,no_jobs,custom,https://www.abfrl.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Aditya Birla Insurance Brokers,dead,,https://www.adityabirlainsurancebrokers.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Air India,ready,custom,https://boards.greenhouse.io/air,27 jobs read (custom)
+AirAsia India,no_jobs,custom,https://www.airindiaexpress.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Airtel,no_jobs,custom,https://careers.airtel.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Amul,no_jobs,custom,https://amul.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Anand Rathi Wealth,dead,,https://anandrathi.com/careers,page not found
+Apollo Hospitals,dead,,https://www.apollohospitals.com/careers,could not read: HTTP 403 from https://www.apollohospitals.com/careers
+Arvind Limited,no_jobs,custom,https://www.arvind.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Axis Bank,ready,custom,https://www.axisbank.com/careers,6 jobs read (custom)
+Bajaj Auto,no_jobs,custom,https://www.bajajauto.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bajaj Finserv,no_jobs,custom,https://www.bajajfinserv.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Balaji Telefilms,dead,,https://balajitelefilms.com/careers,page not found
+Bata India,dead,,https://www.bata.in/careers,could not read: TimeoutError: The read operation timed out
+Berger Paints India,no_jobs,custom,https://www.bergerpaints.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bharti AXA Life Insurance,no_jobs,custom,https://www.bharti-axalife.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bharti Infratel (Indus Towers),no_jobs,custom,https://www.industowers.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Biocon,dead,,https://www.biocon.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Birla Corporation,dead,,https://www.birlacorporation.com/careers,page not found
+Blue Dart Express,no_jobs,custom,https://bluedart.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Bombay Dyeing,dead,,https://bombaydyeing.com/careers,page not found
+Britannia Industries,no_jobs,custom,https://britannia.co.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cadbury India (Mondelez),ready,custom,https://www.mondelezinternational.com/careers,15 jobs read (custom)
+Cadila Pharmaceuticals,no_jobs,custom,https://www.cadilapharma.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CarTrade Tech,dead,,https://www.cartrade.com/careers,page not found
+CavinKare,no_jobs,custom,https://www.cavinkare.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Cipla,no_jobs,custom,https://www.cipla.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Clovia,dead,,https://clovia.com/careers,page not found
+Colgate-Palmolive India,no_jobs,custom,https://jobs.colgate.com/,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+CRISIL,ready,custom,https://www.crisil.com/en/home/careers.html,3 jobs read (custom)
+Dabur India,dead,,https://www.dabur.com/careers,page not found
+Den Networks,no_jobs,custom,https://www.dennetworks.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Dhani Services,dead,,https://www.dhani.com/careers,page not found
+DLF Limited,dead,,https://www.dlf.in/careers,page not found
+Dr. Reddy's,dead,,https://careers.drreddys.com/,could not read: HTTP 403 from https://careers.drreddys.com/
+DSP Mutual Fund,no_jobs,custom,https://www.dspim.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+DTDC Express,dead,,https://www.dtdc.com/careers,page not found
+Eicher Motors,no_jobs,custom,https://www.eicher.in/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+EID Parry,no_jobs,custom,https://www.eidparry.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+EIH Limited (Oberoi Hotels),dead,,https://www.oberoihotels.com/careers,could not read: HTTP 403 from https://www.oberoihotels.com/careers
+Emami Limited,dead,,https://www.emamiltd.in/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Escorts Kubota,dead,,https://www.escortsgroup.com/careers,could not read: URLError: <urlopen error timed out>
+Edelweiss Group,dead,,https://www.edelweissfin.com/careers,could not read: HTTP 403 from https://www.edelweissfin.com/careers
+Emcure Pharma,dead,,https://www.emcure.com/careers,could not read: HTTP 403 from https://www.emcure.com/careers
+Endurance Technologies,dead,,https://www.endurancegroup.com/careers,could not read: HTTP 403 from https://www.endurancegroup.com/careers
+Engineers India Limited (EIL),no_jobs,custom,https://engineersindia.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Eveready Industries,dead,,https://www.evereadyindia.com/careers,page not found
+Finolex Cables,no_jobs,custom,https://www.finolex.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Fortis Healthcare,dead,,https://www.fortishealthcare.com/careers,could not read: HTTP 403 from https://www.fortishealthcare.com/careers
+Aarti Industries,dead,,https://www.aartiindustries.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Adani Group,dead,,https://www.adani.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1082)>
+Adani Ports,no_jobs,custom,https://www.adaniports.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Adani Power,no_jobs,custom,https://www.adanipower.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Adani Transmission,dead,,https://www.adanitransmission.com/careers,could not read: URLError: <urlopen error [Errno 11001] getaddrinfo failed>
+Adani Wilmar,dead,,https://www.adaniwilmar.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1082)>
+Aegon Life Insurance,dead,,https://www.aegonlife.com/careers,could not read: URLError: <urlopen error timed out>
+Ajanta Pharma,dead,,https://www.ajantapharma.com/careers,page not found
+AkzoNobel India,ready,custom,https://www.akzonobel.com/en/careers,3 jobs read (custom)
+Alembic Pharmaceuticals,dead,,https://www.alembicpharmaceuticals.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)>
+Allcargo Logistics,no_jobs,custom,https://www.allcargologistics.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Amara Raja Batteries,no_jobs,custom,https://www.amararaja.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Ambuja Cements,dead,,https://www.ambujacement.com/careers,page not found
+Lupin Pharmaceuticals,dead,,https://www.lupin.com/careers,page not found
+Lux Industries,no_jobs,custom,https://www.luxinnerwear.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Mahindra & Mahindra,no_jobs,custom,https://www.mahindra.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Marico Limited,dead,,https://www.marico.com/careers,could not read: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1082)>
+Maruti Suzuki India,no_jobs,custom,https://www.marutisuzuki.com/corporate/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"
+Max Healthcare,dead,,https://www.maxhealthcare.in/careers,could not read: HTTP 403 from https://www.maxhealthcare.in/careers
+Muthoot Finance,no_jobs,custom,https://www.muthootgroup.com/careers,"page loads, but no job list could be read from it (it is probably built with JavaScript)"

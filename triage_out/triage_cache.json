@@ -443,11 +443,11 @@
   "https://careers.cred.club": {
     "company": "CRED",
     "original_url": "https://careers.cred.club",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/cred",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'cred' has 8 jobs - is it really CRED?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "accounts payable manager (hyderabad) | business development & partnerships (bengaluru) | business development & strategic partnerships - d2c (bengaluru)"
   },
   "https://www.checkpoint.com/careers": {
@@ -588,11 +588,11 @@
   "https://www.dozee.health/": {
     "company": "Dozee",
     "original_url": "https://www.dozee.health/",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/dozee",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'dozee' has 19 jobs - is it really Dozee?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Area Sales Manager (Bangalore) | Area Sales Manager (Delhi) | Area Sales Manager (Hyderabad)"
   },
   "https://jobs.dell.com": {
@@ -1147,11 +1147,11 @@
   "https://careers.linkedin.com": {
     "company": "LinkedIn",
     "original_url": "https://careers.linkedin.com",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/linkedin",
     "evidence": "probe-guess",
-    "detail": "Lever board 'linkedin' has 23 jobs - is it really LinkedIn?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Anirban jobReq 3 - public (Bangalore) | BO Prim (Austin, TX) | BO Primary 1 (Alaska)"
   },
   "https://locus.sh/careers": {
@@ -1301,11 +1301,11 @@
   "https://careers.meesho.com": {
     "company": "Meesho",
     "original_url": "https://careers.meesho.com",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/meesho",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'meesho' has 59 jobs - is it really Meesho?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "AM/ Manager - Risk & Decision Science (Bangalore, Karnataka) | AM/M - Risk Analytics - User Lending (Bangalore, Karnataka) | Assistant Manager - Business Finance (Bangalore, Karnataka)"
   },
   "https://careers.microsoft.com": {
@@ -2229,11 +2229,11 @@
   "https://block.xyz/careers": {
     "company": "Square (Block Inc.)",
     "original_url": "https://block.xyz/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/block",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Block' exists - is it really Square (Block Inc.)?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Account Manager, SMB (Sydney, Australia) | Account Manager, SMB  (Brisbane, Australia) | Account Manager, SMB  (Melbourne, Australia)"
   },
   "https://www.square-enix.com/": {
@@ -2284,11 +2284,11 @@
   "https://www.tcs.com/careers": {
     "company": "TCS",
     "original_url": "https://www.tcs.com/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/tcs",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Thornbury Community Services' exists - is it really TCS?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Community Adult Nurse - Bath (Bath) | Community Adult Nurse – Complex Care - Falmouth (Falmouth) | Community Adult Nurse – Complex Care - Penryn (Penryn)"
   },
   "https://www.subex.com/careers": {
@@ -2303,11 +2303,11 @@
   "https://www.spotifyjobs.com": {
     "company": "Spotify",
     "original_url": "https://www.spotifyjobs.com",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/spotify",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'spotify' has 85 jobs - is it really Spotify?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Art Director - Mexico (Mexico City) | Artist & Label Partnerships Contractor, Vietnam (Ho Chi Minh) | Artist Label Partnerships Manager, Taiwan (Taiwan (Home Mix))"
   },
   "https://www.tesla.com/careers": {
@@ -2556,11 +2556,11 @@
   "https://vogo.in/careers": {
     "company": "Vogo",
     "original_url": "https://vogo.in/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/vogo",
     "evidence": "probe-guess",
-    "detail": "Lever board 'vogo' has 3 jobs - is it really Vogo?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Group Product Manager (Dallas, TX) | Growth Marketer - Digital Marketing (Dallas, TX) | Senior Backend Engineer (Dallas, TX)"
   },
   "https://www.urbancompany.com/": {
@@ -2584,11 +2584,11 @@
   "https://www.wise.jobs": {
     "company": "Wise (TransferWise)",
     "original_url": "https://www.wise.jobs",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/wise",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Wise Worksite Field Sales ' exists - is it really Wise (TransferWise)?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Supplemental Sales Agent - Chicago, IL (Chicago, IL) | Supplemental Sales Agent - Cleveland, Ohio (Cleveland, Ohio) | Supplemental Sales Agent - Dallas - Fort Worth, TX (Dallas - Fort Worth, TX)"
   },
   "https://workday.wd5.myworkdayjobs.com": {
@@ -3251,11 +3251,11 @@
   "https://bluestone.com/": {
     "company": "BlueStone",
     "original_url": "https://bluestone.com/",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/bluestone",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Bluestone Physician Services' exists - is it really BlueStone?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Care Coordination Data Entry Specialist  (Stillwater, MN) | Care Coordinator, LSW (MSHO) (Apple Valley, MN) | Care Coordinator, LSW (MSHO) (Brooklyn Center, MN)"
   },
   "https://box8.in/careers": {
@@ -4080,11 +4080,11 @@
   "https://fampay.in/careers": {
     "company": "Fampay",
     "original_url": "https://fampay.in/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/fampay",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'fampay' has 16 jobs - is it really Fampay?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Assistant Manager(Controllership) (Bengaluru) | Brand Marketing Manager (Bengaluru) | Business & Partnerships Associate (Bengaluru)"
   },
   "https://www.exideindustries.com/careers": {
@@ -4297,11 +4297,11 @@
   "https://godaddy.com/careers": {
     "company": "GoDaddy India",
     "original_url": "https://godaddy.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/godaddy",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'GoDaddy' exists - is it really GoDaddy India?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Care Sales Guide - Inbound (Romania) | Care Sales Guide - Messaging (Romania) | Corporate Development Manager (Gurugram, Haryana, India)"
   },
   "https://geekster.in/": {
@@ -5135,11 +5135,11 @@
   "https://lg.com/": {
     "company": "LG Electronics India",
     "original_url": "https://lg.com/",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/lgelectronics",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'LG Electronics' exists - is it really LG Electronics India?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Account Manager, Media Solutions (Bloomington, MN ) | AGV Technician (Clarksville, TN  ) | AI Researcher (Efficient AI) (Santa Clara, CA )"
   },
   "https://leena.ai/careers": {
@@ -5424,11 +5424,11 @@
   "https://naukri.com/": {
     "company": "Naukri",
     "original_url": "https://naukri.com/",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/naukri",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Team Konovo' exists - is it really Naukri?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "the board has no jobs"
   },
   "https://moonfroglabs.com/careers": {
@@ -5875,11 +5875,11 @@
   "https://pinelabs.com/careers": {
     "company": "Pine Labs",
     "original_url": "https://pinelabs.com/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/pine",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Pine' exists - is it really Pine Labs?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "BizOps Analyst - Winter 2027 (Toronto - ON - Canada) | Mortgage Specialist  (Canada) | Senior Financial Analyst (Toronto, Ontario, Canada)"
   },
   "https://pitstop.co.in/careers": {
@@ -7379,11 +7379,11 @@
   "https://abnormalsecurity.com/careers": {
     "company": "Abnormal Security",
     "original_url": "https://abnormalsecurity.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/abnormalsecurity",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Abnormal' exists - is it really Abnormal Security?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Account Executive, SLED (Sacramento only) (Remote - USA) | Application Security Engineer II (Remote - USA) | Compliance Trust Analyst (Remote - USA)"
   },
   "https://2k.com/careers": {
@@ -7749,11 +7749,11 @@
   "https://apollo.io/careers": {
     "company": "Apollo.io",
     "original_url": "https://apollo.io/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/apollo",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Apollo Education Systems' exists - is it really Apollo.io?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "the board has no jobs"
   },
   "https://apollographql.com/careers": {
@@ -8002,11 +8002,11 @@
   "https://bandainamcoent.co.jp/careers": {
     "company": "Bandai Namco",
     "original_url": "https://bandainamcoent.co.jp/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/bandainamco",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Bandai Namco Entertainment America Inc.' exists - is it really Bandai Namco?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "the board has no jobs"
   },
   "https://baesystems.com/careers": {
@@ -8030,11 +8030,11 @@
   "https://bethesda.net/": {
     "company": "Bethesda",
     "original_url": "https://bethesda.net/",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/bethesda",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Bethesda Physical Therapy' exists - is it really Bethesda?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Physical Therapist (Staunton, VA) | Physical Therapist Assistant (Staunton, VA)"
   },
   "https://bigcommerce.com/careers": {
@@ -8067,11 +8067,11 @@
   "https://binance.com/careers": {
     "company": "Binance",
     "original_url": "https://binance.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/binance",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'binance' has 34 jobs - is it really Binance?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Binance Accelerator Program -  AI Supportability Engineer (Asia) | Binance Accelerator Program -  Web3 Operations (for current university students) (Asia) | Binance Accelerator Program - AI Agent Engineer (Asia)"
   },
   "https://barclays.com/careers": {
@@ -8275,11 +8275,11 @@
   "https://baidu.com/careers": {
     "company": "Baidu",
     "original_url": "https://baidu.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/baidu",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Baidu USA' exists - is it really Baidu?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Account Executive (New Business) (Los Angels, CA) | Account Manager (Mountain View, CA) | Account Manager - Remote (United States)"
   },
   "https://bt.com/careers": {
@@ -8312,11 +8312,11 @@
   "https://cambiumnetworks.com/careers": {
     "company": "Cambium Networks",
     "original_url": "https://cambiumnetworks.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/cambiumnetworks",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'cambiumnetworks' has 1 jobs - is it really Cambium Networks?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Financial Analyst(Qualified/Semi Qualified CA) (Bengaluru, Karnataka)"
   },
   "https://canonical.com/careers": {
@@ -8430,11 +8430,11 @@
   "https://chime.com/careers": {
     "company": "Chime",
     "original_url": "https://chime.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/chime",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Chime Financial, Inc' exists - is it really Chime?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "AEO Content Strategist (San Francisco, CA, USA) | AI/ML Engineer (Chicago, IL, USA; New York, NY, USA; San Francisco, CA, USA) | Business Control Manager (Chicago, IL, USA; New York, NY, USA; San Francisco, CA, USA)"
   },
   "https://chegg.com/careers": {
@@ -8746,11 +8746,11 @@
   "https://coupa.com/careers": {
     "company": "Coupa",
     "original_url": "https://coupa.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/coupa",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'coupa' has 35 jobs - is it really Coupa?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Account Development Representative - 11887 (Sydney, Australia) | AVP - Enterprise (Australia) | Collections Associate - 11937 (Poland)"
   },
   "https://coursera.org/careers": {
@@ -9845,11 +9845,11 @@
   "https://imc.com/careers": {
     "company": "IMC Trading",
     "original_url": "https://imc.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/imc",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'IMC' exists - is it really IMC Trading?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "2026 Chess Academy Australia & New Zealand (APAC) | 2027 EU Campus Programme Talent Community (Europe) | 2027 EU Chess Academy - Expression of Interest (Europe)"
   },
   "https://ikea.com/": {
@@ -9972,21 +9972,21 @@
   "https://intercom.com/careers": {
     "company": "Intercom",
     "original_url": "https://intercom.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/intercom",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Fin' exists - is it really Intercom?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Account Executive, Commercial (San Francisco, California) | Account Executive, Commercial (Chicago, Illinois) | Account Executive, Enterprise (San Francisco, California; USA, Remote)"
   },
   "https://innodata.com/careers": {
     "company": "Innodata",
     "original_url": "https://innodata.com/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/innodata",
     "evidence": "probe-guess",
-    "detail": "Lever board 'innodata' has 3 jobs - is it really Innodata?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Account Manager (San Francisco, CA) | Financial Analyst (San Francisco, CA) | Strategic Partnership Manager (San Francisco, CA)"
   },
   "https://janestreet.com/": {
@@ -10064,11 +10064,11 @@
   "https://kabam.com/careers": {
     "company": "Kabam",
     "original_url": "https://kabam.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/kabam",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'kabam' has 24 jobs - is it really Kabam?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "2026 Game Changer Scholarship Application (Remote Canada) | Concepteur de jeux (Contrat) (Montreal) | Demande de bourse Game Changer 2026 (Remote Canada)"
   },
   "https://khanacademy.org/careers": {
@@ -10497,11 +10497,11 @@
   "https://mcafee.com/careers": {
     "company": "McAfee",
     "original_url": "https://mcafee.com/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/mcafee",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'McAfee Heating and Air Conditioning' exists - is it really McAfee?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Electrical Manager (Kettering, OH)"
   },
   "https://materialize.com/careers": {
@@ -10597,11 +10597,11 @@
   "https://mendix.com/careers": {
     "company": "Mendix",
     "original_url": "https://mendix.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/mendix",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'mendix' has 42 jobs - is it really Mendix?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Business Development Representative (Boston, MA) | Cloud Unit Lead (Rotterdam) | Customer Stories Lead (United States)"
   },
   "https://microstrategy.com/careers": {
@@ -10949,11 +10949,11 @@
   "https://nothing.tech/": {
     "company": "Nothing Technology",
     "original_url": "https://nothing.tech/",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/nothing",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Nothing' exists - is it really Nothing Technology?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Account Manager, North America Carrier — 3–6 Month Consultancy (San Francisco, California, United States) | Ecommerce Executive (London, England, United Kingdom) | Growth Lead, Subscription Products (London, England, United Kingdom)"
   },
   "https://notion.so/careers": {
@@ -11094,11 +11094,11 @@
   "https://orca.security/careers": {
     "company": "Orca Security",
     "original_url": "https://orca.security/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/orca",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'ORCA Service Technologies' exists - is it really Orca Security?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Business Development Manager - Software Sales (Maidenhead)"
   },
   "https://optiver.com/careers": {
@@ -11140,11 +11140,11 @@
   "https://outreach.io/careers": {
     "company": "Outreach",
     "original_url": "https://outreach.io/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/outreach",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'outreach' has 26 jobs - is it really Outreach?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Customer Advocacy Manager (United States) | Director of Applied Science and Engineering - Knowledge Graphs & AI (Hyderabad) | Director of Product Strategy (Seattle, WA)"
   },
   "https://pagerduty.com/careers": {
@@ -11303,21 +11303,21 @@
   "https://pipedrive.com/": {
     "company": "Pipedrive",
     "original_url": "https://pipedrive.com/",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/pipedrive",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'pipedrive' has 8 jobs - is it really Pipedrive?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Principal AI/ML Scientist & Engineer (Portugal, Lisbon) | Principal AI/ML Scientist & Engineer (Germany, Berlin) | Principal AI/ML Scientist & Engineer (UK, London)"
   },
   "https://planet.com/careers": {
     "company": "Planet Labs",
     "original_url": "https://planet.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/planetlabs",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Planet' exists - is it really Planet Labs?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Account Executive, Defence & Intelligence (Japan, Remote) | Account Executive, Defence & Intelligence, France (France, Remote) | Account Executive, Defence & Intelligence, Sweden (Sweden, Remote)"
   },
   "https://pluralsight.com/careers": {
@@ -11377,11 +11377,11 @@
   "https://proton.me/careers": {
     "company": "ProtonMail",
     "original_url": "https://proton.me/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/proton",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Proton' exists - is it really ProtonMail?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Backend Engineer (VPN) (Geneva; Barcelona; Vilnius) | Business Development Manager (Geneva) | CRM & Lifecycle Marketing Lead (B2B) (London; Barcelona )"
   },
   "https://prolifics.com/": {
@@ -11495,11 +11495,11 @@
   "https://purestorage.com/careers": {
     "company": "Pure Storage",
     "original_url": "https://purestorage.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/purestorage",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Everpure' exists - is it really Pure Storage?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "パートナーアカウントマネージャー (Tokyo, Japan) | パートナーアカウントマネージャー  (Tokyo, Japan) | Account Executive, AI/HPC, Neo / Sovereign Cloud (EMEA) (Remote, United Kingdom)"
   },
   "https://rambus.com/careers": {
@@ -11604,11 +11604,11 @@
   "https://remote.com/careers": {
     "company": "Remote.com",
     "original_url": "https://remote.com/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/remote",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'General Assembly Remote Jobs ' exists - is it really Remote.com?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "SEI Instructor Lead (New York, NY) | SEI Instructor Lead (New York, NY)"
   },
   "https://replit.com/careers": {
@@ -11848,11 +11848,11 @@
   "https://sas.com/careers": {
     "company": "SAS Institute",
     "original_url": "https://sas.com/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/sas",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Superior Alarm Systems' exists - is it really SAS Institute?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Commercial Security Technician III  (San Jose, California, United States) | Commercial Security Technician IV  (San Jose, California, United States) | Security Systems Technician IV (Canoga Park, CA)"
   },
   "https://scale.com/careers": {
@@ -12029,11 +12029,11 @@
   "https://silabs.com/careers": {
     "company": "Silicon Labs",
     "original_url": "https://silabs.com/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/silicon",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Roivant Discovery ' exists - is it really Silicon Labs?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "the board has no jobs"
   },
   "https://singlestore.com/careers": {
@@ -12183,11 +12183,11 @@
   "https://spire.com/careers": {
     "company": "Spire Global",
     "original_url": "https://spire.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/spire",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Spire' exists - is it really Spire Global?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Backend Software Engineer, Weather & Aviation (Boulder, Colorado, United States) | Business Development Manager, Federal ISR (Washington DC) | Director of Software Engineering (Boulder, Colorado, United States )"
   },
   "https://sentinelone.com/careers": {
@@ -12337,11 +12337,11 @@
   "https://smartbear.com/careers": {
     "company": "Swagger SmartBear",
     "original_url": "https://smartbear.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/smartbear",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'SmartBear' exists - is it really Swagger SmartBear?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Accepting Applications for Future Opportunities - Renewals Specialist (Somerville, Massachusetts, United States) |  Accepting Applications for Future Opportunities -Sales Development Representative (Somerville, Massachusetts, United States) | Account Executive (Galway, Galway, Ireland)"
   },
   "https://surfshark.com/": {
@@ -12401,21 +12401,21 @@
   "https://sysdig.com/careers": {
     "company": "Sysdig",
     "original_url": "https://sysdig.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/sysdig",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'sysdig' has 33 jobs - is it really Sysdig?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Director of Infrastructure (Flexible - Italy) | Director of Security Engineering (Flexible - USA) | Director, Security Research (Flexible - USA)"
   },
   "https://sophos.com/careers": {
     "company": "Sophos",
     "original_url": "https://sophos.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/sophos",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'sophos' has 90 jobs - is it really Sophos?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Account Executive (via third party) (Morocco) | Channel Account Executive (via 3rd party) (Nigeria) | Commercial Account Manager (Vancouver, Canada)"
   },
   "https://tailscale.com/careers": {
@@ -12637,11 +12637,11 @@
   "https://toptal.com/careers": {
     "company": "Toptal",
     "original_url": "https://toptal.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/toptal",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'toptal' has 32 jobs - is it really Toptal?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Account Executive (Canada, Central America, South America) | Account Executive - US-Based (United States) | Business Solutions Specialist (South America, Central America)"
   },
   "https://global.toshiba/careers": {
@@ -13160,11 +13160,11 @@
   "https://westernunion.com/careers": {
     "company": "Western Union Technology",
     "original_url": "https://westernunion.com/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/westernunion",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Western Union' exists - is it really Western Union Technology?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Talent Community (Test) (USA - CO - Denver)"
   },
   "https://volkswagen.com/careers": {
@@ -13251,11 +13251,11 @@
   "https://zoominfo.com/careers": {
     "company": "Zoom Info",
     "original_url": "https://zoominfo.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/zoominfo",
-    "evidence": "probe-guess",
-    "detail": "Greenhouse board 'ZoomInfo Technologies LLC' exists - is it really Zoom Info?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": " Account Executive  - GTM Overlay (Bethesda, Maryland, United States; Vancouver, Washington, United States; Waltham, Massachusetts, United States) | Account Manager, Enterprise Growth (Vancouver, Washington, United States; Waltham, Massachusetts, United States) | Account Manager I (SMB) (London, United Kingdom)"
   },
   "https://zendesk.com/careers": {
@@ -13315,11 +13315,11 @@
   "https://zoox.com/careers": {
     "company": "Zoox",
     "original_url": "https://zoox.com/careers",
-    "bucket": "guess",
+    "bucket": "ready",
     "ats": "lever",
     "entry_url": "https://jobs.lever.co/zoox",
-    "evidence": "probe-guess",
-    "detail": "Lever board 'zoox' has 239 jobs - is it really Zoox?",
+    "evidence": "manual",
+    "detail": "approved by you in review.csv",
     "sample_jobs": "Administrative Business Partner, Floater (Foster City, CA) | AV Safety Data Reporting Engineer (Foster City, CA) | Body Structures Engineer (Foster City, CA)"
   },
   "https://zuora.com/careers": {
@@ -13757,11 +13757,11 @@
   "https://www.airindia.com/careers": {
     "company": "Air India",
     "original_url": "https://www.airindia.com/careers",
-    "bucket": "guess",
+    "bucket": "rejected",
     "ats": "greenhouse",
     "entry_url": "https://boards.greenhouse.io/air",
     "evidence": "probe-guess",
-    "detail": "Greenhouse board 'Air' exists - is it really Air India?",
+    "detail": "rejected by you in review.csv",
     "sample_jobs": "Account Executive - DoW (Arlington, Virginia, United States) | AI Engineer  (Pittsburgh, Pennsylvania, United States) | DevOps Director (Pittsburgh, Pennsylvania, United States)"
   },
   "https://www.birlacorporation.com/careers": {

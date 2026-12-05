@@ -8,10 +8,6 @@
     "slug": "figma"
   },
   {
-    "name": "Spotify",
-    "url": "https://jobs.lever.co/spotify"
-  },
-  {
     "name": "NVIDIA",
     "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
   },
@@ -42,10 +38,6 @@
   {
     "name": "Databricks",
     "url": "https://boards.greenhouse.io/databricks"
-  },
-  {
-    "name": "Dropbox",
-    "url": "https://boards.greenhouse.io/dropbox"
   },
   {
     "name": "DXC Technology",
@@ -112,10 +104,6 @@
     "url": "https://jobs.lever.co/mindtickle"
   },
   {
-    "name": "Okta",
-    "url": "https://boards.greenhouse.io/okta"
-  },
-  {
     "name": "Palo Alto Networks",
     "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/panwexternalcareers"
   },
@@ -138,10 +126,6 @@
   {
     "name": "Razorpay",
     "url": "https://boards.greenhouse.io/razorpaysoftwareprivatelimited"
-  },
-  {
-    "name": "Rockstar Games",
-    "url": "https://boards.greenhouse.io/rockstargames"
   },
   {
     "name": "Robinhood",
@@ -756,10 +740,6 @@
     "url": "https://pluralsight.wd1.myworkdayjobs.com/Careers"
   },
   {
-    "name": "Ping Identity",
-    "url": "https://boards.greenhouse.io/pingidentity"
-  },
-  {
     "name": "Prisma",
     "url": "https://boards.greenhouse.io/prisma"
   },
@@ -838,10 +818,6 @@
   {
     "name": "Scale AI",
     "url": "https://boards.greenhouse.io/scaleai"
-  },
-  {
-    "name": "Scopely",
-    "url": "https://boards.greenhouse.io/scopely"
   },
   {
     "name": "Sendbird",
@@ -1126,5 +1102,453 @@
   {
     "name": "Sonos",
     "url": "https://sonos.wd1.myworkdayjobs.com/Sonos"
+  },
+  {
+    "name": "Booking.com",
+    "url": "https://careers.booking.com"
+  },
+  {
+    "name": "Endava",
+    "url": "https://careers.endava.com"
+  },
+  {
+    "name": "Ericsson",
+    "url": "https://www.ericsson.com/en/careers"
+  },
+  {
+    "name": "Gartner",
+    "url": "https://jobs.gartner.com"
+  },
+  {
+    "name": "Luxoft",
+    "url": "https://career.luxoft.com"
+  },
+  {
+    "name": "Mastek",
+    "url": "https://www.mastek.com/careers"
+  },
+  {
+    "name": "Ramco Systems",
+    "url": "https://www.ramco.com/careers"
+  },
+  {
+    "name": "Scaler",
+    "url": "https://www.scaler.com/careers"
+  },
+  {
+    "name": "Shopify",
+    "url": "https://www.shopify.com/careers"
+  },
+  {
+    "name": "Snowplow Analytics",
+    "url": "https://snowplow.io/careers"
+  },
+  {
+    "name": "Sopra Steria",
+    "url": "https://www.soprasteria.com/en/careers"
+  },
+  {
+    "name": "TCS",
+    "url": "https://boards.greenhouse.io/tcs"
+  },
+  {
+    "name": "Teachmint",
+    "url": "https://teachmint.com/careers"
+  },
+  {
+    "name": "Valve Corporation",
+    "url": "https://www.valvesoftware.com/jobs"
+  },
+  {
+    "name": "5paisa",
+    "url": "https://5paisa.com/careers"
+  },
+  {
+    "name": "Aeron Systems",
+    "url": "https://aeronsystems.com/careers"
+  },
+  {
+    "name": "CoRover",
+    "url": "https://corover.ai/careers"
+  },
+  {
+    "name": "Cybage Software",
+    "url": "https://cybage.com/careers"
+  },
+  {
+    "name": "Increff",
+    "url": "https://increff.com/careers"
+  },
+  {
+    "name": "Lila Games",
+    "url": "https://lilagames.com/careers"
+  },
+  {
+    "name": "Ozonetel",
+    "url": "https://ozonetel.com/careers"
+  },
+  {
+    "name": "Springworks",
+    "url": "https://springworks.in/careers"
+  },
+  {
+    "name": "Thinkpalm",
+    "url": "https://thinkpalm.com/careers"
+  },
+  {
+    "name": "Achronix",
+    "url": "https://achronix.com/careers"
+  },
+  {
+    "name": "Acronis",
+    "url": "https://acronis.com/careers"
+  },
+  {
+    "name": "Agora",
+    "url": "https://agora.io/careers"
+  },
+  {
+    "name": "Astronomer",
+    "url": "https://astronomer.io/careers"
+  },
+  {
+    "name": "Bosch Global Software",
+    "url": "https://www.bosch.in/careers"
+  },
+  {
+    "name": "Collins Aerospace",
+    "url": "https://collinsaerospace.com/careers"
+  },
+  {
+    "name": "dbt Labs",
+    "url": "https://getdbt.com/careers"
+  },
+  {
+    "name": "Etsy",
+    "url": "https://etsy.com/careers"
+  },
+  {
+    "name": "Gearset",
+    "url": "https://gearset.com/careers"
+  },
+  {
+    "name": "GlobalLogic",
+    "url": "https://globallogic.com/careers"
+  },
+  {
+    "name": "Marqeta",
+    "url": "https://marqeta.com/careers"
+  },
+  {
+    "name": "Monday.com",
+    "url": "https://monday.com/careers"
+  },
+  {
+    "name": "NordSecurity",
+    "url": "https://nordsec.com/careers"
+  },
+  {
+    "name": "Papaya Global",
+    "url": "https://papayaglobal.com/careers"
+  },
+  {
+    "name": "Planet Labs",
+    "url": "https://boards.greenhouse.io/planetlabs"
+  },
+  {
+    "name": "ProtonMail",
+    "url": "https://boards.greenhouse.io/proton"
+  },
+  {
+    "name": "Pulumi",
+    "url": "https://pulumi.com/careers"
+  },
+  {
+    "name": "Pure Storage",
+    "url": "https://boards.greenhouse.io/purestorage"
+  },
+  {
+    "name": "Spacelift",
+    "url": "https://spacelift.io/careers"
+  },
+  {
+    "name": "Temporal",
+    "url": "https://temporal.io/careers"
+  },
+  {
+    "name": "Tetrate",
+    "url": "https://tetrate.io/careers"
+  },
+  {
+    "name": "Two Sigma",
+    "url": "https://twosigma.com/careers"
+  },
+  {
+    "name": "Intetics",
+    "url": "https://intetics.com/careers"
+  },
+  {
+    "name": "Air India",
+    "url": "https://boards.greenhouse.io/air"
+  },
+  {
+    "name": "Revolut",
+    "url": "https://www.revolut.com/careers"
+  },
+  {
+    "name": "Apna",
+    "url": "https://careers.apna.co/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fcareers.apna.co%2Fapi%2Fv3%2Faccounts%2Fapna%2Fjobs%2Ffilters%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "LambdaTest",
+    "url": "https://www.testmuai.com/career/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fapi.nova-testmuai.com%2Fv1%2Fpublic%2Ftestmu-ai%2Fjobs%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Niantic",
+    "url": "https://careers.scopely.com/us/en#feed=%7B%22method%22%3A%22POST%22%2C%22url%22%3A%22https%3A%2F%2Fcareers.scopely.com%2Fwidgets%22%2C%22body%22%3A%7B%22isEagerLoad%22%3Atrue%2C%22lang%22%3A%22en_us%22%2C%22deviceType%22%3A%22desktop%22%2C%22country%22%3A%22us%22%2C%22pageName%22%3A%22home%22%2C%22refNum%22%3A%22SZISMNUS%22%2C%22siteType%22%3A%22external%22%2C%22pageId%22%3A%22page13%22%2C%22ddoKey%22%3A%22leastAppliedJobs%22%7D%7D"
+  },
+  {
+    "name": "Plum Insurance",
+    "url": "https://www.plumhq.com/careers#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fcareers.kula.ai%2Fapi%2Finternal%2Fats_job_posts%3FaccountName%3Dplumhq%26page%3D1%26type%3Dats_job_post.index%26items%3D99%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Spinny",
+    "url": "https://www.spinny.com/careers/?partner_id=CjwKCAjwpK3SBhASEiwAtV1SPCevYGSj9VvqOE50QgovTmTxtGbDYWwm77qhth_pe8WPngnp6YGMWhoCRDUQAvD_BwE&source=googleads&sub_source=SPD-Search-NewCities-National-Generic-Make-PM#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fwww.spinny.com%2Fapi%2Fcareers%2Fjobs%2F%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "ThoughtSpot",
+    "url": "https://www.thoughtspot.com/careers#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fwww.thoughtspot.com%2Fapi%2FgetCareersListing%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Zerodha",
+    "url": "https://careers.zerodha.com/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fcareers.zerodha.com%2Fapi%2Fjobs%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Abhibus",
+    "url": "https://www.abhibus.com/careers/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fapi.smartrecruiters.com%2Fv1%2Fcompanies%2FAbhiBus%2Fpostings%3Flimit%3D100%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Atlan",
+    "url": "https://atlan.com/careers/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fapi.ashbyhq.com%2Fposting-api%2Fjob-board%2Fatlan%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Calsoft",
+    "url": "https://www.calsoftinc.com/career#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fwww.calsoftinc.com%2Fapi%2Fcareers%3Fpage%3D1%26limit%3D10%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Dhruva Interactive",
+    "url": "https://www.rockstargames.com/careers/offices/rockstar-india#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fgraph.rockstargames.com%2F%3Forigin%3Dhttps%3A%2F%2Fwww.rockstargames.com%26operationName%3DOfficeData%26variables%3D%257B%2522companySlug%2522%253A%2522rockstar-india%2522%257D%26extensions%3D%257B%2522persistedQuery%2522%253A%257B%2522version%2522%253A1%252C%2522sha256Hash%2522%253A%2522a6691689a412cbe07a045334bdc3b4b761bc2f51e664ff84f4a9a855820689b6%2522%257D%257D%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Imarticus",
+    "url": "https://imarticus.org/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fimarticus.org%2F_next%2Fdata%2FmYlMaPqWktfsOBF3v36U9%2Freviews.json%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Jiraaf",
+    "url": "https://www.jiraaf.com/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fwww.jiraaf.com%2F_next%2Fdata%2Fe89e980a94ce476447accde6637cce6cb04d6b8b%2Fbonds.json%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Polygon Labs",
+    "url": "https://polygon.technology/careers#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fjobs-api.polygon.technology%2F%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Scrut Automation",
+    "url": "https://www.scrut.io/company/careers#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fscrut.keka.com%2Fcareers%2Fapi%2Fembedjobs%2Fdepartments%2Fa971b7d4-5e38-406c-a779-c86a5727a4f9%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Vyapar",
+    "url": "https://vyaparapp.in/careers#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fvyaparapp.keka.com%2Fcareers%2Fapi%2Fembedjobs%2Fdepartments%2F641c96f0-d54d-4e5c-a4ef-8a4a10fe2d2c%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Zoho Zia Labs",
+    "url": "https://www.zoho.com/careers/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fwww.zoho.com%2Fsites%2Fzweb%2Fimages%2Fhumans-of-zoho%2Fhoz-portfolio.json%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Ampere Computing",
+    "url": "https://careers.amperecomputing.com/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fcareers.amperecomputing.com%2Fsearch%2Fjobs.json%3Fcfm3%5B%5D%3DArchitecture%26cfm3%5B%5D%3DArtificial%2520Intelligence%26cfm3%5B%5D%3DLogic%2520Design%26cfm3%5B%5D%3DSilicon%2520Engineering%26cfm3%5B%5D%3DSoftware%2520%2526%2520Firmware%26cfm3%5B%5D%3DVerification%2520%2526%2520Validation%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Boomi",
+    "url": "https://boomi.com/company/careers/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fboards-api.greenhouse.io%2Fv1%2Fboards%2Fboomilp%2Fdepartments%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "ClickHouse",
+    "url": "https://clickhouse.com/company/careers#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fapi.ashbyhq.com%2Fposting-api%2Fjob-board%2Fclickhouse%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "ClickUp",
+    "url": "https://clickup.com/careers#feed=%7B%22method%22%3A%22POST%22%2C%22url%22%3A%22https%3A%2F%2Fjobs.ashbyhq.com%2Fapi%2Fnon-user-graphql%3Fop%3DApiJobBoardWithTeams%22%2C%22body%22%3A%7B%22operationName%22%3A%22ApiJobBoardWithTeams%22%2C%22variables%22%3A%7B%22organizationHostedJobsPageName%22%3A%22clickup%22%7D%2C%22query%22%3A%22query%20ApiJobBoardWithTeams%28%24organizationHostedJobsPageName%3A%20String%21%29%20%7B%5Cn%20%20jobBoard%3A%20jobBoardWithTeams%28%5Cn%20%20%20%20organizationHostedJobsPageName%3A%20%24organizationHostedJobsPageName%5Cn%20%20%29%20%7B%5Cn%20%20%20%20stealthAccess%5Cn%20%20%20%20teams%20%7B%5Cn%20%20%20%20%20%20id%5Cn%20%20%20%20%20%20name%5Cn%20%20%20%20%20%20externalName%5Cn%20%20%20%20%20%20parentTeamId%5Cn%20%20%20%20%20%20__typename%5Cn%20%20%20%20%7D%5Cn%20%20%20%20jobPostings%20%7B%5Cn%20%20%20%20%20%20id%5Cn%20%20%20%20%20%20title%5Cn%20%20%20%20%20%20teamId%5Cn%20%20%20%20%20%20locationId%5Cn%20%20%20%20%20%20locationName%5Cn%20%20%20%20%20%20workplaceType%5Cn%20%20%20%20%20%20employmentType%5Cn%20%20%20%20%20%20secondaryLocations%20%7B%5Cn%20%20%20%20%20%20%20%20...JobPostingSecondaryLocationParts%5Cn%20%20%20%20%20%20%20%20__typename%5Cn%20%20%20%20%20%20%7D%5Cn%20%20%20%20%20%20compensationTierSummary%5Cn%20%20%20%20%20%20__typename%5Cn%20%20%20%20%7D%5Cn%20%20%20%20__typename%5Cn%20%20%7D%5Cn%7D%5Cn%5Cnfragment%20JobPostingSecondaryLocationParts%20on%20JobPostingSecondaryLocation%20%7B%5Cn%20%20locationId%5Cn%20%20locationName%5Cn%20%20__typename%5Cn%7D%22%7D%7D"
+  },
+  {
+    "name": "Cloudbees",
+    "url": "https://www.cloudbees.com/careers#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fapi.ashbyhq.com%2Fposting-api%2Fjob-board%2Fcloudbees%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Coralogix",
+    "url": "https://coralogix.com/careers/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fwww.comeet.co%2Fcareers-api%2F2.0%2Fcompany%2F06.004%2Fpositions%3Ftoken%3D604241801E141E1460430200604604%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Freelancer",
+    "url": "https://www.freelancer.com/careers#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fwww.freelancer.com%2Fajax%2Fabout%2FgetVacancies.php%3FgetLatest%3D%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "GoTo",
+    "url": "https://www.gotocompany.com/careers#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fcontent.goinfra.co.id%2Fent-hris%2Fcareer%2Fjob%3Fcompany%3DHoldCo%2CODS%2CFinTech%26search%3D%26location%3D%26department%3D%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Hugging Face",
+    "url": "https://apply.workable.com/huggingface#feed=%7B%22method%22%3A%22POST%22%2C%22url%22%3A%22https%3A%2F%2Fapply.workable.com%2Fapi%2Fv3%2Faccounts%2Fhuggingface%2Fjobs%22%2C%22body%22%3A%7B%22query%22%3A%22%22%2C%22department%22%3A%5B%5D%2C%22location%22%3A%5B%5D%2C%22workplace%22%3A%5B%5D%2C%22worktype%22%3A%5B%5D%7D%7D"
+  },
+  {
+    "name": "Materialize",
+    "url": "https://materialize.com/careers/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fapi.ashbyhq.com%2Fposting-api%2Fjob-board%2Fmaterialize%3FincludeCompensation%3Dtrue%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Midjourney",
+    "url": "https://www.midjourney.com/careers#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fapi.ashbyhq.com%2Fposting-api%2Fjob-board%2Fmidjourney%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "OpenAI",
+    "url": "https://openai.com/careers/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fopenai.com%2Fbackend%2Fcareers%2F%3Fteam%3DResearch%26jobsPerPage%3D5%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Substack",
+    "url": "https://substack.com/jobs#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fapi.ashbyhq.com%2Fposting-api%2Fjob-board%2Fsubstack%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Stoplight",
+    "url": "https://smartbear.com/company/careers/#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fboards-api.greenhouse.io%2Fv1%2Fboards%2Fsmartbear%2Fjobs%22%2C%22body%22%3Anull%7D"
+  },
+  {
+    "name": "Thales",
+    "url": "https://careers.thalesgroup.com/global/en#feed=%7B%22method%22%3A%22POST%22%2C%22url%22%3A%22https%3A%2F%2Fcareers.thalesgroup.com%2Fwidgets%22%2C%22body%22%3A%7B%22isEagerLoad%22%3Atrue%2C%22lang%22%3A%22en_global%22%2C%22deviceType%22%3A%22desktop%22%2C%22country%22%3A%22global%22%2C%22pageName%22%3A%22home%22%2C%22refNum%22%3A%22TGPTGWGLOBAL%22%2C%22siteType%22%3A%22external%22%2C%22pageId%22%3A%22page1-ds%22%2C%22pageStateData%22%3A%7B%7D%2C%22ddoKey%22%3A%22leastAppliedJobs%22%7D%7D"
+  },
+  {
+    "name": "CRED",
+    "url": "https://jobs.lever.co/cred"
+  },
+  {
+    "name": "Dozee",
+    "url": "https://jobs.lever.co/dozee"
+  },
+  {
+    "name": "Dropbox",
+    "url": "https://boards.greenhouse.io/dropbox"
+  },
+  {
+    "name": "Meesho",
+    "url": "https://jobs.lever.co/meesho"
+  },
+  {
+    "name": "Okta",
+    "url": "https://boards.greenhouse.io/okta"
+  },
+  {
+    "name": "Rockstar Games",
+    "url": "https://boards.greenhouse.io/rockstargames"
+  },
+  {
+    "name": "Spotify",
+    "url": "https://jobs.lever.co/spotify"
+  },
+  {
+    "name": "Square (Block Inc.)",
+    "url": "https://boards.greenhouse.io/block"
+  },
+  {
+    "name": "Fampay",
+    "url": "https://jobs.lever.co/fampay"
+  },
+  {
+    "name": "GoDaddy India",
+    "url": "https://boards.greenhouse.io/godaddy"
+  },
+  {
+    "name": "LG Electronics India",
+    "url": "https://boards.greenhouse.io/lgelectronics"
+  },
+  {
+    "name": "Abnormal Security",
+    "url": "https://boards.greenhouse.io/abnormalsecurity"
+  },
+  {
+    "name": "Baidu",
+    "url": "https://boards.greenhouse.io/baidu"
+  },
+  {
+    "name": "Binance",
+    "url": "https://jobs.lever.co/binance"
+  },
+  {
+    "name": "Cambium Networks",
+    "url": "https://jobs.lever.co/cambiumnetworks"
+  },
+  {
+    "name": "Chime",
+    "url": "https://boards.greenhouse.io/chime"
+  },
+  {
+    "name": "Coupa",
+    "url": "https://jobs.lever.co/coupa"
+  },
+  {
+    "name": "IMC Trading",
+    "url": "https://boards.greenhouse.io/imc"
+  },
+  {
+    "name": "Intercom",
+    "url": "https://boards.greenhouse.io/intercom"
+  },
+  {
+    "name": "Kabam",
+    "url": "https://jobs.lever.co/kabam"
+  },
+  {
+    "name": "Mendix",
+    "url": "https://jobs.lever.co/mendix"
+  },
+  {
+    "name": "Nothing Technology",
+    "url": "https://boards.greenhouse.io/nothing"
+  },
+  {
+    "name": "Outreach",
+    "url": "https://jobs.lever.co/outreach"
+  },
+  {
+    "name": "Ping Identity",
+    "url": "https://boards.greenhouse.io/pingidentity"
+  },
+  {
+    "name": "Pipedrive",
+    "url": "https://jobs.lever.co/pipedrive"
+  },
+  {
+    "name": "Scopely",
+    "url": "https://boards.greenhouse.io/scopely"
+  },
+  {
+    "name": "Spire Global",
+    "url": "https://boards.greenhouse.io/spire"
+  },
+  {
+    "name": "Swagger SmartBear",
+    "url": "https://boards.greenhouse.io/smartbear"
+  },
+  {
+    "name": "Sysdig",
+    "url": "https://jobs.lever.co/sysdig"
+  },
+  {
+    "name": "Toptal",
+    "url": "https://jobs.lever.co/toptal"
+  },
+  {
+    "name": "Zoom Info",
+    "url": "https://boards.greenhouse.io/zoominfo"
+  },
+  {
+    "name": "Zoox",
+    "url": "https://jobs.lever.co/zoox"
   }
 ]

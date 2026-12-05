@@ -394,7 +394,8 @@ def _failed_record(row: dict, why: str) -> dict:
 
 def run(rows: list[dict], cache_path: str, workers: int = 8, probe: bool = True, offline: bool = False,
         retry_dead: bool = False, retry_other: bool = False,
-        progress: Callable[[str], None] | None = print, budget: float = COMPANY_BUDGET) -> list[dict]:
+        progress: Callable[[str], None] | None = print, budget: float = COMPANY_BUDGET,
+        fn: Callable | None = None) -> list[dict]:
     """Checks every company. A site that never answers is given up on after `budget` seconds (marked 'dead', retry
     later with --retry-dead) instead of freezing the whole run. Progress is printed and saved all the time."""
     cache = {} if offline else load_cache(cache_path)
@@ -424,7 +425,7 @@ def run(rows: list[dict], cache_path: str, workers: int = 8, probe: bool = True,
             with lock:
                 active[me] = (row, time.time())
             try:
-                rec = triage_one(row, probe=probe, offline=offline)
+                rec = fn(row) if fn else triage_one(row, probe=probe, offline=offline)
             except Exception as e:  # one bad row must never stop the run
                 rec = _failed_record(row, f"unexpected error: {type(e).__name__}: {e}")
             with lock:

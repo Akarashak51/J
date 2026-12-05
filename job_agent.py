@@ -734,6 +734,12 @@ class board_scope:
         _SCOPE.memo = None
 
 
+def _extra_adapters() -> dict:
+    """Readers for Oracle / SmartRecruiters / Workable / any other careers page (custom_portal.py)."""
+    import custom_portal
+    return custom_portal.ADAPTERS
+
+
 def fetch_board_cached(name: str, slug: str) -> list[Job]:
     """Download a board once per BOARD_TTL, even when several roles, users or threads ask for it at the same time."""
     key = (name, slug)
@@ -746,7 +752,7 @@ def fetch_board_cached(name: str, slug: str) -> list[Job]:
         hit = _BOARD_CACHE.get(key)
         if hit is None or not _cache_fresh(hit):
             try:
-                jobs = ADAPTERS[name](slug)
+                jobs = (ADAPTERS.get(name) or _extra_adapters()[name])(slug)
             except (PortalNotFound, PortalError) as e:
                 hit = (time.monotonic(), (type(e), str(e)), 0)      # remember the message, never the exception object
             else:
@@ -870,8 +876,10 @@ def search_url(url: str, role: str, max_exp: int, days: int,
     """Detect the portal from a careers page link, then search it."""
     d = detect_from_url(url)
     if d is None:
-        return {"company": url, "status": "unreachable", "jobs": [],
-                "reason": "portal type not recognised (supported: Workday, Greenhouse, Lever, Ashby links)"}
+        if not url.strip().lower().startswith(("http://", "https://")):
+            return {"company": url, "status": "unreachable", "jobs": [], "reason": "not a web link"}
+        import custom_portal
+        d = custom_portal.detect(url)                       # Oracle / SmartRecruiters / Workable, or a custom page
     if d["ats"] == "workday":
         label = f"{d['tenant']} (workday)"
         g = geo_opts or {}
@@ -879,7 +887,8 @@ def search_url(url: str, role: str, max_exp: int, days: int,
             d["host"], d["tenant"], d["site"], role, days, countries=g.get("countries"),
             include_remote=g.get("include_remote", True), include_unknown=g.get("include_unknown_location", True)))]
     else:
-        label = f"{d['slug']} ({d['ats']})"
+        label = f"{d['slug']} ({d['ats']})" if d["ats"] not in ("oracle", "smartrecruiters", "workable", "custom", "feed") \
+            else f"{urlparse(url).netloc.replace('www.', '')} ({d['ats']})"
         fetchers = [(d["ats"], lambda: fetch_board_cached(d["ats"], d["slug"]))]
     return _run_search(label, fetchers, role, max_exp, days, include_internships,
                        "careers site not found - check the link",

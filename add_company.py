@@ -43,6 +43,14 @@ def check(entry: dict) -> tuple[bool, str]:
         if entry.get("url"):
             d = ja.detect_from_url(entry["url"])
             if d is None:
+                import custom_portal
+                if entry.get("custom") or custom_portal.is_special(entry["url"]):
+                    try:
+                        guess = custom_portal.detect(entry["url"])
+                        found = ja.fetch_board_cached(guess["ats"], guess["slug"])
+                    except (ja.PortalNotFound, ja.PortalError) as e:
+                        return False, f"could not read the page: {e}"
+                    return (True, f"{len(found)} jobs found on the page") if found else (False, "page loads but no jobs could be read from it")
                 return False, ("portal not recognised. Supported links: Workday (myworkdayjobs.com), "
                                "Greenhouse (boards.greenhouse.io), Lever (jobs.lever.co), Ashby (jobs.ashbyhq.com)")
             if d["ats"] == "workday":

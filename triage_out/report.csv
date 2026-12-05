@@ -50,7 +50,7 @@ Coinbase,ready,greenhouse,https://boards.greenhouse.io/coinbase,probe-confirmed,
 Confluent,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.confluent.io/careers
 Continental AG,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.continental.com/en/career
 Couchbase,blocked,,,,site blocks scripts (HTTP 403),https://www.couchbase.com/careers
-CRED,guess,lever,https://jobs.lever.co/cred,probe-guess,Lever board 'cred' has 8 jobs - is it really CRED?,https://careers.cred.club
+CRED,ready,lever,https://jobs.lever.co/cred,manual,approved by you in review.csv,https://careers.cred.club
 CureBay,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.curebay.com/careers
 CureFit,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.cult.fit/careers
 CureSkin,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.cureskin.com/
@@ -62,7 +62,7 @@ Delhivery,custom_alive,,,,"page loads, no known hiring portal found (custom care
 Dell Technologies,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://jobs.dell.com
 Deloitte Digital,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www2.deloitte.com/global/en/careers
 Digit Insurance,other_ats,darwinbox,,page,uses darwinbox - the agent cannot read this portal yet,https://www.godigit.com/careers
-Dozee,guess,lever,https://jobs.lever.co/dozee,probe-guess,Lever board 'dozee' has 19 jobs - is it really Dozee?,https://www.dozee.health/
+Dozee,ready,lever,https://jobs.lever.co/dozee,manual,approved by you in review.csv,https://www.dozee.health/
 Dream11,check_failed,lever,https://jobs.lever.co/dreamsports,page,careers site not found - check the link,https://www.dreamsports.group/careers
 Droom,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://droom.in/
 Dropbox,ready,greenhouse,https://boards.greenhouse.io/dropbox,probe-confirmed,Greenhouse board named 'Dropbox',https://jobs.dropbox.com
@@ -129,7 +129,7 @@ KPMG Technology,custom_alive,,,,"page loads, no known hiring portal found (custo
 Kutumb,other_ats,keka,,page,uses keka - the agent cannot read this portal yet,https://kutumb.app/careers
 LambdaTest,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.lambdatest.com/careers
 LG CNS,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.lgcns.com/
-LinkedIn,guess,lever,https://jobs.lever.co/linkedin,probe-guess,Lever board 'linkedin' has 23 jobs - is it really LinkedIn?,https://careers.linkedin.com
+LinkedIn,rejected,lever,https://jobs.lever.co/linkedin,probe-guess,rejected by you in review.csv,https://careers.linkedin.com
 Livspace,other_ats,recruitee,,page,uses recruitee - the agent cannot read this portal yet,https://www.livspace.com/careers
 Locus.sh,other_ats,darwinbox,,page,uses darwinbox - the agent cannot read this portal yet,https://locus.sh/careers
 LTIMindtree,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.ltimindtree.com/careers
@@ -145,7 +145,7 @@ McKinsey Digital,dead,,,,could not load the page (TimeoutError),https://www.mcki
 MedCords,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.medcords.com/
 MedGenome,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.medgenome.com/careers
 Medibuddy,dead,,,,could not load the page (URLError),https://www.medibuddy.in/careers
-Meesho,guess,lever,https://jobs.lever.co/meesho,probe-guess,Lever board 'meesho' has 59 jobs - is it really Meesho?,https://careers.meesho.com
+Meesho,ready,lever,https://jobs.lever.co/meesho,manual,approved by you in review.csv,https://careers.meesho.com
 Meta,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.metacareers.com
 MFine,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.mfine.co/
 Micron Technology,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://micron.com/careers
@@ -246,8 +246,8 @@ SoundCloud,custom_alive,,,,"page loads, no known hiring portal found (custom car
 SpaceX,ready,greenhouse,https://boards.greenhouse.io/spacex,probe-confirmed,Greenhouse board named 'SpaceX',https://www.spacex.com/careers
 Spinny,other_ats,darwinbox,,page,uses darwinbox - the agent cannot read this portal yet,https://www.spinny.com/careers
 Splunk,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.splunk.com/
-Spotify,guess,lever,https://jobs.lever.co/spotify,probe-guess,Lever board 'spotify' has 85 jobs - is it really Spotify?,https://www.spotifyjobs.com
-Square (Block Inc.),guess,greenhouse,https://boards.greenhouse.io/block,probe-guess,Greenhouse board 'Block' exists - is it really Square (Block Inc.)?,https://block.xyz/careers
+Spotify,ready,lever,https://jobs.lever.co/spotify,manual,approved by you in review.csv,https://www.spotifyjobs.com
+Square (Block Inc.),ready,greenhouse,https://boards.greenhouse.io/block,manual,approved by you in review.csv,https://block.xyz/careers
 Square Enix,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.square-enix.com/
 Square Yards,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.squareyards.com/
 Stripe,ready,greenhouse,https://boards.greenhouse.io/stripe,probe-confirmed,Greenhouse board named 'Stripe',https://stripe.com/jobs
@@ -257,7 +257,7 @@ Swasth Digital Health,custom_alive,,,,"page loads, no known hiring portal found 
 Swiggy,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://careers.swiggy.com
 Tata Digital,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.tatadigital.com/careers
 Tata Elxsi,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.tataelxsi.com/careers
-TCS,guess,greenhouse,https://boards.greenhouse.io/tcs,probe-guess,Greenhouse board 'Thornbury Community Services' exists - is it really TCS?,https://www.tcs.com/careers
+TCS,rejected,greenhouse,https://boards.greenhouse.io/tcs,probe-guess,rejected by you in review.csv,https://www.tcs.com/careers
 Teachmint,other_ats,keka,,link,uses keka - the agent cannot read this portal yet,https://teachmint.com/careers
 Tech Mahindra,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://careers.techmahindra.com
 Tesla,blocked,,,,site blocks scripts (HTTP 403),https://www.tesla.com/careers
@@ -286,12 +286,12 @@ Valeo,ready,workday,https://valeo.wd3.myworkdayjobs.com/valeo_jobs,page,"Workday
 Valve Corporation,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.valvesoftware.com/jobs
 Vedantu,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.vedantu.com/careers
 VMware,dead,,,,could not load the page (URLError),https://careers.vmware.com
-Vogo,guess,lever,https://jobs.lever.co/vogo,probe-guess,Lever board 'vogo' has 3 jobs - is it really Vogo?,https://vogo.in/careers
+Vogo,rejected,lever,https://jobs.lever.co/vogo,probe-guess,rejected by you in review.csv,https://vogo.in/careers
 Western Digital,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://jobs.westerndigital.com
 WhiteHat Jr,dead,,,,could not load the page (URLError),https://www.whitehatjr.com/careers
 Wingify,other_ats,keka,,page,uses keka - the agent cannot read this portal yet,https://wingify.com/careers
 Wipro,other_ats,successfactors,,page,uses successfactors - the agent cannot read this portal yet,https://careers.wipro.com/
-Wise (TransferWise),guess,greenhouse,https://boards.greenhouse.io/wise,probe-guess,Greenhouse board 'Wise Worksite Field Sales ' exists - is it really Wise (TransferWise)?,https://www.wise.jobs
+Wise (TransferWise),rejected,greenhouse,https://boards.greenhouse.io/wise,probe-guess,rejected by you in review.csv,https://www.wise.jobs
 WNS Global Services,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.wns.com/careers
 Workday,needs_attention,workday,,link,"Workday company, but the site name is missing from the link. Open its careers page, copy the full link and use add_company.py",https://workday.wd5.myworkdayjobs.com
 Yatra,dead,,,,could not load the page (TimeoutError),https://www.yatra.com/careers
@@ -363,7 +363,7 @@ Bira91,dead,,,,could not load the page (URLError),https://bira91.com/careers
 Birlasoft,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://birlasoft.com/careers
 Blue Star,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.bluestarindia.com/careers
 Bluepi,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://bluepi.in/careers
-BlueStone,guess,greenhouse,https://boards.greenhouse.io/bluestone,probe-guess,Greenhouse board 'Bluestone Physician Services' exists - is it really BlueStone?,https://bluestone.com/
+BlueStone,rejected,greenhouse,https://boards.greenhouse.io/bluestone,probe-guess,rejected by you in review.csv,https://bluestone.com/
 Blupine,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://blupineenergy.com/
 Board Infinity,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://boardinfinity.com/
 Bombay Shaving Company,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://bombayshavingcompany.com/careers
@@ -456,7 +456,7 @@ Experian India,custom_alive,,,,"page loads, no known hiring portal found (custom
 Extramarks,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://extramarks.com/careers
 Ezetap,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://ezetap.com/
 FabHotels,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://fabhotels.com/careers
-Fampay,guess,lever,https://jobs.lever.co/fampay,probe-guess,Lever board 'fampay' has 16 jobs - is it really Fampay?,https://fampay.in/careers
+Fampay,ready,lever,https://jobs.lever.co/fampay,manual,approved by you in review.csv,https://fampay.in/careers
 Fasal,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://fasal.co/
 Fasttrack Carsome,blocked,,,,site blocks scripts (HTTP 403),https://carsome.com/careers
 Federal Bank Tech,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.federalbank.co.in/careers
@@ -480,7 +480,7 @@ Geekster,custom_alive,,,,"page loads, no known hiring portal found (custom caree
 Genrobotics,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://genrobotics.com/careers
 Giottus,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://giottus.com/
 Giva,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://giva.co/
-GoDaddy India,guess,greenhouse,https://boards.greenhouse.io/godaddy,probe-guess,Greenhouse board 'GoDaddy' exists - is it really GoDaddy India?,https://godaddy.com/careers
+GoDaddy India,ready,greenhouse,https://boards.greenhouse.io/godaddy,manual,approved by you in review.csv,https://godaddy.com/careers
 GoMechanic,blocked,,,,site blocks scripts (HTTP 403),https://gomechanic.in/careers
 Grab a Grub,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://grabagrub.com/careers
 Gramener,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://gramener.com/careers
@@ -571,7 +571,7 @@ Lendingkart,custom_alive,,,,"page loads, no known hiring portal found (custom ca
 Lenskart,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://lenskart.com/careers
 Lentra,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://lentra.ai/careers
 Leverage Edu,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://leverageedu.com/
-LG Electronics India,guess,greenhouse,https://boards.greenhouse.io/lgelectronics,probe-guess,Greenhouse board 'LG Electronics' exists - is it really LG Electronics India?,https://lg.com/
+LG Electronics India,ready,greenhouse,https://boards.greenhouse.io/lgelectronics,manual,approved by you in review.csv,https://lg.com/
 Licious,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://licious.in/careers
 Lila Games,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://lilagames.com/careers
 Loadshare Networks,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://loadshare.net/careers
@@ -606,7 +606,7 @@ Mudrex,custom_alive,,,,"page loads, no known hiring portal found (custom career 
 Muthoot Fincorp Tech,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://muthootfincorp.com/careers
 MX Player,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://mxplayer.in/
 Namma Yatri,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://nammayatri.in/
-Naukri,guess,greenhouse,https://boards.greenhouse.io/naukri,probe-guess,Greenhouse board 'Team Konovo' exists - is it really Naukri?,https://naukri.com/
+Naukri,rejected,greenhouse,https://boards.greenhouse.io/naukri,probe-guess,rejected by you in review.csv,https://naukri.com/
 Nestaway,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://nestaway.com/careers
 Netcore Cloud,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://netcorecloud.com/careers
 Netmeds,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://netmeds.com/
@@ -652,7 +652,7 @@ Pesto Tech,check_failed,lever,https://jobs.lever.co/PestoTech,page,careers site 
 PhysicsWallah,other_ats,darwinbox,,page,uses darwinbox - the agent cannot read this portal yet,https://pw.live/
 Pickrr,dead,,,,could not load the page (URLError),https://pickrr.com/careers
 Pidilite Tech,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://pidilite.com/careers
-Pine Labs,guess,greenhouse,https://boards.greenhouse.io/pine,probe-guess,Greenhouse board 'Pine' exists - is it really Pine Labs?,https://pinelabs.com/careers
+Pine Labs,rejected,greenhouse,https://boards.greenhouse.io/pine,probe-guess,rejected by you in review.csv,https://pinelabs.com/careers
 Pitstop,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://pitstop.co.in/careers
 Plotline,ready,ashby,https://jobs.ashbyhq.com/plotlineso,page,"Ashby board reachable, 15 postings",https://plotline.so/careers
 Pocket HRMS,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://pockethrms.com/careers
@@ -824,7 +824,7 @@ Zypp Electric,dead,,,,could not load the page (URLError),https://zyppelectric.co
 8x8,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://8x8.com/careers
 A10 Networks,blocked,,,,site blocks scripts (HTTP 403),https://a10networks.com/careers
 ABB,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://abb.com/careers
-Abnormal Security,guess,greenhouse,https://boards.greenhouse.io/abnormalsecurity,probe-guess,Greenhouse board 'Abnormal' exists - is it really Abnormal Security?,https://abnormalsecurity.com/careers
+Abnormal Security,ready,greenhouse,https://boards.greenhouse.io/abnormalsecurity,manual,approved by you in review.csv,https://abnormalsecurity.com/careers
 Acer,dead,,,,could not load the page (TimeoutError),https://acer.com/careers
 Achronix,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://achronix.com/careers
 Acquia,ready,greenhouse,https://boards.greenhouse.io/acquia,probe-confirmed,Greenhouse board named 'Acquia',https://acquia.com/careers
@@ -863,7 +863,7 @@ Anthropic,ready,greenhouse,https://boards.greenhouse.io/anthropic,probe-confirme
 Anyscale,ready,ashby,https://jobs.ashbyhq.com/anyscale,page,"Ashby board reachable, 20 postings",https://anyscale.com/careers
 Apexon,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://apexon.com/careers
 Apollo GraphQL,ready,ashby,https://jobs.ashbyhq.com/apollo-graphql,page,"Ashby board reachable, 8 postings",https://apollographql.com/careers
-Apollo.io,guess,greenhouse,https://boards.greenhouse.io/apollo,probe-guess,Greenhouse board 'Apollo Education Systems' exists - is it really Apollo.io?,https://apollo.io/careers
+Apollo.io,rejected,greenhouse,https://boards.greenhouse.io/apollo,probe-guess,rejected by you in review.csv,https://apollo.io/careers
 AppDynamics,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://appdynamics.com/careers
 Appian,ready,greenhouse,https://boards.greenhouse.io/appian,probe-confirmed,Greenhouse board named 'Appian Corporation ',https://appian.com/careers
 Applied Materials,blocked,,,,site blocks scripts (HTTP 403),https://appliedmaterials.com/careers
@@ -885,18 +885,18 @@ Avast,ready,ashby,https://jobs.ashbyhq.com/gen-digital,page,"Ashby board reachab
 Avaya,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://avaya.com/careers
 Axtria,other_ats,successfactors,,page,uses successfactors - the agent cannot read this portal yet,https://axtria.com/careers
 BAE Systems,blocked,,,,site blocks scripts (HTTP 403),https://baesystems.com/careers
-Baidu,guess,greenhouse,https://boards.greenhouse.io/baidu,probe-guess,Greenhouse board 'Baidu USA' exists - is it really Baidu?,https://baidu.com/careers
-Bandai Namco,guess,greenhouse,https://boards.greenhouse.io/bandainamco,probe-guess,Greenhouse board 'Bandai Namco Entertainment America Inc.' exists - is it really Bandai Namco?,https://bandainamcoent.co.jp/careers
+Baidu,ready,greenhouse,https://boards.greenhouse.io/baidu,manual,approved by you in review.csv,https://baidu.com/careers
+Bandai Namco,rejected,greenhouse,https://boards.greenhouse.io/bandainamco,probe-guess,rejected by you in review.csv,https://bandainamcoent.co.jp/careers
 Bandwidth,ready,greenhouse,https://boards.greenhouse.io/bandwidth,probe-confirmed,Greenhouse board named 'Bandwidth',https://bandwidth.com/careers
 Bank of America Technology,ready,workday,https://ghr.wd1.myworkdayjobs.com/lateral-us,page,"Workday site reachable, about 1969 postings",https://bankofamerica.com/careers
 Barclays Technology,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://barclays.com/careers
 Bentley Systems,ready,workday,https://bentleysystems.wd5.myworkdayjobs.com/bentley,page,"Workday site reachable, about 88 postings",https://bentley.com/careers
 Best Buy Tech,dead,,,,could not load the page (TimeoutError),https://bestbuy.com/careers
-Bethesda,guess,greenhouse,https://boards.greenhouse.io/bethesda,probe-guess,Greenhouse board 'Bethesda Physical Therapy' exists - is it really Bethesda?,https://bethesda.net/
+Bethesda,rejected,greenhouse,https://boards.greenhouse.io/bethesda,probe-guess,rejected by you in review.csv,https://bethesda.net/
 BigCommerce,blocked,,,,site blocks scripts (HTTP 403),https://bigcommerce.com/careers
 BigID,ready,greenhouse,https://boards.greenhouse.io/bigid,probe-confirmed,Greenhouse board named 'BigID',https://bigid.com/
 Bill.com,ready,greenhouse,https://boards.greenhouse.io/billcom,probe-confirmed,Greenhouse board named 'BILL',https://bill.com/careers
-Binance,guess,lever,https://jobs.lever.co/binance,probe-guess,Lever board 'binance' has 34 jobs - is it really Binance?,https://binance.com/careers
+Binance,ready,lever,https://jobs.lever.co/binance,manual,approved by you in review.csv,https://binance.com/careers
 Bishop Fox,ready,greenhouse,https://boards.greenhouse.io/bishopfox,page,"Greenhouse board reachable, 7 postings",https://bishopfox.com/careers
 Bitdefender,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://bitdefender.com/careers
 Bitrix24,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://bitrix24.com/
@@ -922,7 +922,7 @@ Bugcrowd,ready,greenhouse,https://boards.greenhouse.io/bugcrowd,probe-confirmed,
 Bumble,dead,,,,could not load the page (HTTP 301),https://bumble.com/careers
 ByteDance,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://bytedance.com/careers
 Cadence Design Systems,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://cadence.com/
-Cambium Networks,guess,lever,https://jobs.lever.co/cambiumnetworks,probe-guess,Lever board 'cambiumnetworks' has 1 jobs - is it really Cambium Networks?,https://cambiumnetworks.com/careers
+Cambium Networks,ready,lever,https://jobs.lever.co/cambiumnetworks,manual,approved by you in review.csv,https://cambiumnetworks.com/careers
 Camunda,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://camunda.com/careers
 Canon,dead,,,,could not load the page (HTTP 404),https://canon.com/careers
 Canonical,ready,greenhouse,https://boards.greenhouse.io/canonical,page,"Greenhouse board reachable, 311 postings",https://canonical.com/careers
@@ -939,7 +939,7 @@ Charles Schwab Technology,custom_alive,,,,"page loads, no known hiring portal fo
 Charter Communications,blocked,,,,site blocks scripts (HTTP 403),https://charter.com/careers
 Checkout.com,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://checkout.com/careers
 Chegg,dead,,,,could not load the page (HTTP 404),https://chegg.com/careers
-Chime,guess,greenhouse,https://boards.greenhouse.io/chime,probe-guess,"Greenhouse board 'Chime Financial, Inc' exists - is it really Chime?",https://chime.com/careers
+Chime,ready,greenhouse,https://boards.greenhouse.io/chime,manual,approved by you in review.csv,https://chime.com/careers
 Chronosphere,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://chronosphere.io/careers
 Ciena,ready,workday,https://ciena.wd5.myworkdayjobs.com/Careers,page,"Workday site reachable, about 151 postings",https://ciena.com/careers
 Circle,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://circle.com/careers
@@ -970,7 +970,7 @@ Copado,custom_alive,,,,"page loads, no known hiring portal found (custom career 
 Coralogix,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://coralogix.com/careers
 Corsair,other_ats,oracle-cloud,,page,uses oracle-cloud - the agent cannot read this portal yet,https://corsair.com/careers
 Costco IT,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://costco.com/careers
-Coupa,guess,lever,https://jobs.lever.co/coupa,probe-guess,Lever board 'coupa' has 35 jobs - is it really Coupa?,https://coupa.com/careers
+Coupa,ready,lever,https://jobs.lever.co/coupa,manual,approved by you in review.csv,https://coupa.com/careers
 Coupang,ready,greenhouse,https://boards.greenhouse.io/coupang,probe-confirmed,Greenhouse board named 'Coupang',https://coupang.com/careers
 Coursera,ready,greenhouse,https://boards.greenhouse.io/coursera,probe-confirmed,Greenhouse board named 'Coursera',https://coursera.org/careers
 Cribl,ready,greenhouse,https://boards.greenhouse.io/cribl,probe-confirmed,Greenhouse board named 'Cribl',https://cribl.io/careers
@@ -1092,7 +1092,7 @@ Icertis,dead,,,,could not load the page (HTTP 301),https://icertis.com/careers
 IKEA Digital,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://ikea.com/
 Illumio,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://illumio.com/careers
 Imagination Technologies,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://imaginationtech.com/careers
-IMC Trading,guess,greenhouse,https://boards.greenhouse.io/imc,probe-guess,Greenhouse board 'IMC' exists - is it really IMC Trading?,https://imc.com/careers
+IMC Trading,ready,greenhouse,https://boards.greenhouse.io/imc,manual,approved by you in review.csv,https://imc.com/careers
 Immuta,ready,lever,https://jobs.lever.co/immuta,page,"Lever board reachable, 13 postings",https://immuta.com/careers
 Imply,ready,greenhouse,https://boards.greenhouse.io/imply,page,"Greenhouse board reachable, 5 postings",https://imply.io/careers
 Infineon,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://infineon.com/careers
@@ -1101,10 +1101,10 @@ Infoblox,other_ats,oracle-cloud,,page,uses oracle-cloud - the agent cannot read 
 Infogain,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://infogain.com/careers
 Infor,other_ats,pinpoint,,page,uses pinpoint - the agent cannot read this portal yet,https://infor.com/careers
 Informatica,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://informatica.com/careers
-Innodata,guess,lever,https://jobs.lever.co/innodata,probe-guess,Lever board 'innodata' has 3 jobs - is it really Innodata?,https://innodata.com/careers
+Innodata,rejected,lever,https://jobs.lever.co/innodata,probe-guess,rejected by you in review.csv,https://innodata.com/careers
 Instacart,ready,greenhouse,https://boards.greenhouse.io/instacart,probe-confirmed,Greenhouse board named 'Instacart',https://instacart.com/careers
 Instructure,ready,ashby,https://jobs.ashbyhq.com/instructure,page,"Ashby board reachable, 56 postings",https://instructure.com/careers
-Intercom,guess,greenhouse,https://boards.greenhouse.io/intercom,probe-guess,Greenhouse board 'Fin' exists - is it really Intercom?,https://intercom.com/careers
+Intercom,ready,greenhouse,https://boards.greenhouse.io/intercom,manual,approved by you in review.csv,https://intercom.com/careers
 Isovalent,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://isovalent.com/careers
 Jack Henry,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://jackhenry.com/careers
 Jama Software,ready,greenhouse,https://boards.greenhouse.io/jamasoftware,page,"Greenhouse board reachable, 1 postings",https://jamasoftware.com/careers
@@ -1114,7 +1114,7 @@ JFrog,ready,greenhouse,https://boards.greenhouse.io/jfrog,probe-confirmed,Greenh
 Johnson Controls,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://jci.com/careers
 JPMorgan Chase Technology,other_ats,oracle-cloud,,page,uses oracle-cloud - the agent cannot read this portal yet,https://jpmorganchase.com/careers
 Just Eat Takeaway,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://justeattakeaway.com/
-Kabam,guess,lever,https://jobs.lever.co/kabam,probe-guess,Lever board 'kabam' has 24 jobs - is it really Kabam?,https://kabam.com/careers
+Kabam,ready,lever,https://jobs.lever.co/kabam,manual,approved by you in review.csv,https://kabam.com/careers
 Kahoot,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://kahoot.com/
 Kakao,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://kakaocorp.com/
 Kape Technologies,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://kape.com/careers
@@ -1167,10 +1167,10 @@ Match Group,ready,lever,https://jobs.lever.co/matchgroup,page,"Lever board reach
 Materialize,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://materialize.com/careers
 MathWorks,blocked,,,,site blocks scripts (HTTP 403),https://mathworks.com/careers
 Maxar,ready,workday,https://maxar.wd1.myworkdayjobs.com/Vantor,page,"Workday site reachable, about 141 postings",https://maxar.com/careers
-McAfee,guess,greenhouse,https://boards.greenhouse.io/mcafee,probe-guess,Greenhouse board 'McAfee Heating and Air Conditioning' exists - is it really McAfee?,https://mcafee.com/careers
+McAfee,rejected,greenhouse,https://boards.greenhouse.io/mcafee,probe-guess,rejected by you in review.csv,https://mcafee.com/careers
 MediaTek,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://mediatek.com/careers
 Medium,ready,greenhouse,https://boards.greenhouse.io/medium,probe-confirmed,Greenhouse board named 'Medium',https://medium.com/careers
-Mendix,guess,lever,https://jobs.lever.co/mendix,probe-guess,Lever board 'mendix' has 42 jobs - is it really Mendix?,https://mendix.com/careers
+Mendix,ready,lever,https://jobs.lever.co/mendix,manual,approved by you in review.csv,https://mendix.com/careers
 Menlo Security,ready,ashby,https://jobs.ashbyhq.com/menlosecurity,page,"Ashby board reachable, 26 postings",https://menlosecurity.com/careers
 Mercari,ready,greenhouse,https://boards.greenhouse.io/mercari,probe-confirmed,Greenhouse board named 'Mercari',https://mercari.com/careers
 Microchip Technology,blocked,,,,site blocks scripts (HTTP 403),https://microchip.com/careers
@@ -1217,7 +1217,7 @@ NordSecurity,custom_alive,,,,"page loads, no known hiring portal found (custom c
 Northern Trust Technology,ready,workday,https://ntrs.wd1.myworkdayjobs.com/northerntrust,link,"Workday site reachable, about 589 postings",https://northerntrust.com/careers
 Northrop Grumman,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://northropgrumman.com/careers
 NortonLifeLock Gen Digital,ready,ashby,https://jobs.ashbyhq.com/gen-digital,page,"Ashby board reachable, 127 postings",https://gendigital.com/careers
-Nothing Technology,guess,greenhouse,https://boards.greenhouse.io/nothing,probe-guess,Greenhouse board 'Nothing' exists - is it really Nothing Technology?,https://nothing.tech/
+Nothing Technology,ready,greenhouse,https://boards.greenhouse.io/nothing,manual,approved by you in review.csv,https://nothing.tech/
 Notion,ready,ashby,https://jobs.ashbyhq.com/notion,page,"Ashby board reachable, 129 postings",https://notion.so/careers
 Nutanix,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://nutanix.com/careers
 Nuvei,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://nuvei.com/careers
@@ -1232,10 +1232,10 @@ OpenAI,custom_alive,,,,"page loads, no known hiring portal found (custom career 
 Optimizely,other_ats,successfactors,,page,uses successfactors - the agent cannot read this portal yet,https://optimizely.com/careers
 Optiver,ready,greenhouse,https://boards.greenhouse.io/optiver,probe-confirmed,Greenhouse board named 'Optiver',https://optiver.com/careers
 Orange Business,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://orange-business.com/careers
-Orca Security,guess,greenhouse,https://boards.greenhouse.io/orca,probe-guess,Greenhouse board 'ORCA Service Technologies' exists - is it really Orca Security?,https://orca.security/careers
+Orca Security,rejected,greenhouse,https://boards.greenhouse.io/orca,probe-guess,rejected by you in review.csv,https://orca.security/careers
 Otto Group Tech,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://otto.de/
 Ouster,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://ouster.com/careers
-Outreach,guess,lever,https://jobs.lever.co/outreach,probe-guess,Lever board 'outreach' has 26 jobs - is it really Outreach?,https://outreach.io/careers
+Outreach,ready,lever,https://jobs.lever.co/outreach,manual,approved by you in review.csv,https://outreach.io/careers
 OutSystems,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://outsystems.com/careers
 Oyster HR,ready,ashby,https://jobs.ashbyhq.com/oyster,page,"Ashby board reachable, 22 postings",https://oysterhr.com/careers
 PagerDuty,ready,greenhouse,https://boards.greenhouse.io/pagerduty,probe-confirmed,Greenhouse board named 'PagerDuty',https://pagerduty.com/careers
@@ -1251,8 +1251,8 @@ Perplexity,blocked,,,,site blocks scripts (HTTP 403),https://perplexity.ai/caree
 Photon Infotech,other_ats,oracle-cloud,,page,uses oracle-cloud - the agent cannot read this portal yet,https://photon.com/careers
 Pinecone,ready,ashby,https://jobs.ashbyhq.com/pinecone,page,"Ashby board reachable, 5 postings",https://pinecone.io/careers
 Ping Identity,ready,greenhouse,https://boards.greenhouse.io/pingidentity,probe-confirmed,Greenhouse board named 'Ping Identity',https://pingidentity.com/careers
-Pipedrive,guess,lever,https://jobs.lever.co/pipedrive,probe-guess,Lever board 'pipedrive' has 8 jobs - is it really Pipedrive?,https://pipedrive.com/
-Planet Labs,guess,greenhouse,https://boards.greenhouse.io/planetlabs,probe-guess,Greenhouse board 'Planet' exists - is it really Planet Labs?,https://planet.com/careers
+Pipedrive,ready,lever,https://jobs.lever.co/pipedrive,manual,approved by you in review.csv,https://pipedrive.com/
+Planet Labs,ready,greenhouse,https://boards.greenhouse.io/planetlabs,manual,approved by you in review.csv,https://planet.com/careers
 PlanetScale,ready,greenhouse,https://boards.greenhouse.io/planetscale,page,"Greenhouse board reachable, 12 postings",https://planetscale.com/careers
 Platform9,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://platform9.com/careers
 Playtika,dead,,,,could not load the page (URLError),https://playtika.com/careers
@@ -1263,11 +1263,11 @@ Prefect,custom_alive,,,,"page loads, no known hiring portal found (custom career
 Prisma,ready,greenhouse,https://boards.greenhouse.io/prisma,probe-confirmed,Greenhouse board named 'Prisma',https://prisma.io/careers
 Prolifics,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://prolifics.com/
 Proofpoint,ready,workday,https://proofpoint.wd5.myworkdayjobs.com/proofpointcareers,page,"Workday site reachable, about 119 postings",https://proofpoint.com/careers
-ProtonMail,guess,greenhouse,https://boards.greenhouse.io/proton,probe-guess,Greenhouse board 'Proton' exists - is it really ProtonMail?,https://proton.me/careers
+ProtonMail,ready,greenhouse,https://boards.greenhouse.io/proton,manual,approved by you in review.csv,https://proton.me/careers
 Provar,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://provartesting.com/careers
 PTC,ready,workday,https://ptc.wd1.myworkdayjobs.com/PTC,page,"Workday site reachable, about 176 postings",https://ptc.com/careers
 Pulumi,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://pulumi.com/careers
-Pure Storage,guess,greenhouse,https://boards.greenhouse.io/purestorage,probe-guess,Greenhouse board 'Everpure' exists - is it really Pure Storage?,https://purestorage.com/careers
+Pure Storage,ready,greenhouse,https://boards.greenhouse.io/purestorage,manual,approved by you in review.csv,https://purestorage.com/careers
 Qlik,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://qlik.com/careers
 Qorvo,blocked,,,,site blocks scripts (HTTP 429),https://qorvo.com/careers
 Qualys,ready,workday,https://qualys.wd5.myworkdayjobs.com/Careers,page,"Workday site reachable, about 161 postings",https://qualys.com/careers
@@ -1288,7 +1288,7 @@ Reddit,ready,greenhouse,https://boards.greenhouse.io/reddit,page,"Greenhouse boa
 Redpanda,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://redpanda.com/careers
 Relativity Space,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://relativityspace.com/careers
 Remitly,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://remitly.com/careers
-Remote.com,guess,greenhouse,https://boards.greenhouse.io/remote,probe-guess,Greenhouse board 'General Assembly Remote Jobs ' exists - is it really Remote.com?,https://remote.com/careers
+Remote.com,rejected,greenhouse,https://boards.greenhouse.io/remote,probe-guess,rejected by you in review.csv,https://remote.com/careers
 Renault Nissan Tech,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://renaultgroup.com/
 Renesas,other_ats,smartrecruiters,,page,uses smartrecruiters - the agent cannot read this portal yet,https://renesas.com/careers
 Replit,ready,ashby,https://jobs.ashbyhq.com/replit,page,"Ashby board reachable, 65 postings",https://replit.com/careers
@@ -1313,7 +1313,7 @@ Sage Group,custom_alive,,,,"page loads, no known hiring portal found (custom car
 SailPoint,ready,workday,https://sailpoint.wd1.myworkdayjobs.com/SailPoint,page,"Workday site reachable, about 113 postings",https://sailpoint.com/careers
 SambaNova,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://sambanova.ai/careers
 Sapiens,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://sapiens.com/careers
-SAS Institute,guess,greenhouse,https://boards.greenhouse.io/sas,probe-guess,Greenhouse board 'Superior Alarm Systems' exists - is it really SAS Institute?,https://sas.com/careers
+SAS Institute,rejected,greenhouse,https://boards.greenhouse.io/sas,probe-guess,rejected by you in review.csv,https://sas.com/careers
 Sauce Labs,ready,greenhouse,https://boards.greenhouse.io/saucelabs,page,"Greenhouse board reachable, 11 postings",https://saucelabs.com/careers
 Scale AI,ready,greenhouse,https://boards.greenhouse.io/scaleai,probe-confirmed,Greenhouse board named 'Scale AI',https://scale.com/careers
 Schneider Electric,blocked,,,,site blocks scripts (HTTP 403),https://se.com/careers
@@ -1332,7 +1332,7 @@ Showpad,ready,greenhouse,https://boards.greenhouse.io/showpad,probe-confirmed,Gr
 Siemens Energy,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://siemens-energy.com/
 SiFive,ready,workday,https://sifive.wd1.myworkdayjobs.com/sifivecareers,page,"Workday site reachable, about 128 postings",https://sifive.com/careers
 Signal,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://signal.org/careers
-Silicon Labs,guess,greenhouse,https://boards.greenhouse.io/silicon,probe-guess,Greenhouse board 'Roivant Discovery ' exists - is it really Silicon Labs?,https://silabs.com/careers
+Silicon Labs,rejected,greenhouse,https://boards.greenhouse.io/silicon,probe-guess,rejected by you in review.csv,https://silabs.com/careers
 SingleStore,ready,greenhouse,https://boards.greenhouse.io/singlestore,probe-confirmed,Greenhouse board named 'SingleStore',https://singlestore.com/careers
 Singtel,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://singtel.com/
 Sitecore,ready,ashby,https://jobs.ashbyhq.com/sitecore,page,"Ashby board reachable, 35 postings",https://sitecore.com/
@@ -1348,10 +1348,10 @@ Solo.io,custom_alive,,,,"page loads, no known hiring portal found (custom career
 Sonatype,ready,lever,https://jobs.lever.co/sonatype,page,"Lever board reachable, 19 postings",https://sonatype.com/careers
 Sonos,dead,,,,could not load the page (HTTP 404),https://sonos.com/careers
 Sony,blocked,,,,site blocks scripts (HTTP 403),https://sony.com/careers
-Sophos,guess,lever,https://jobs.lever.co/sophos,probe-guess,Lever board 'sophos' has 90 jobs - is it really Sophos?,https://sophos.com/careers
+Sophos,ready,lever,https://jobs.lever.co/sophos,manual,approved by you in review.csv,https://sophos.com/careers
 Sourcegraph,ready,greenhouse,https://boards.greenhouse.io/sourcegraph91,page,"Greenhouse board reachable, 11 postings",https://sourcegraph.com/careers
 Spacelift,other_ats,teamtailor,,page,uses teamtailor - the agent cannot read this portal yet,https://spacelift.io/careers
-Spire Global,guess,greenhouse,https://boards.greenhouse.io/spire,probe-guess,Greenhouse board 'Spire' exists - is it really Spire Global?,https://spire.com/careers
+Spire Global,ready,greenhouse,https://boards.greenhouse.io/spire,manual,approved by you in review.csv,https://spire.com/careers
 Split Software,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://split.io/careers
 Sprinklr,ready,workday,https://sprinklr.wd1.myworkdayjobs.com/careers,page,"Workday site reachable, about 68 postings",https://sprinklr.com/careers
 Squarespace,ready,greenhouse,https://boards.greenhouse.io/squarespace,probe-confirmed,Greenhouse board named 'Squarespace',https://squarespace.com/careers
@@ -1372,11 +1372,11 @@ Supabase,ready,ashby,https://jobs.ashbyhq.com/supabase,page,"Ashby board reachab
 Supercell,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://supercell.com/careers
 Surfshark,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://surfshark.com/
 SUSE,ready,workday,https://suse.wd3.myworkdayjobs.com/Jobsatsuse,page,"Workday site reachable, about 29 postings",https://suse.com/careers
-Swagger SmartBear,guess,greenhouse,https://boards.greenhouse.io/smartbear,probe-guess,Greenhouse board 'SmartBear' exists - is it really Swagger SmartBear?,https://smartbear.com/careers
+Swagger SmartBear,ready,greenhouse,https://boards.greenhouse.io/smartbear,manual,approved by you in review.csv,https://smartbear.com/careers
 Synaptics,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://synaptics.com/careers
 Synechron,ready,workday,https://synechron.wd1.myworkdayjobs.com/SynechronCareers,page,"Workday site reachable, about 178 postings",https://synechron.com/careers
 Synopsys,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://synopsys.com/careers
-Sysdig,guess,lever,https://jobs.lever.co/sysdig,probe-guess,Lever board 'sysdig' has 33 jobs - is it really Sysdig?,https://sysdig.com/careers
+Sysdig,ready,lever,https://jobs.lever.co/sysdig,manual,approved by you in review.csv,https://sysdig.com/careers
 T-Mobile,dead,,,,could not load the page (URLError),https://t-mobile.com/careers
 Tableau,blocked,,,,site blocks scripts (HTTP 403),https://tableau.com/careers
 Tailscale,ready,greenhouse,https://boards.greenhouse.io/tailscale,probe-confirmed,Greenhouse board named 'Tailscale',https://tailscale.com/careers
@@ -1401,7 +1401,7 @@ TikTok,dead,,,,could not load the page (URLError),https://tiktok.com/careers
 Tinder,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://tinder.com/careers
 Toast,ready,greenhouse,https://boards.greenhouse.io/toast,probe-confirmed,Greenhouse board named 'Toast',https://toasttab.com/careers
 Tokopedia,dead,,,,could not load the page (TimeoutError),https://tokopedia.com/careers
-Toptal,guess,lever,https://jobs.lever.co/toptal,probe-guess,Lever board 'toptal' has 32 jobs - is it really Toptal?,https://toptal.com/careers
+Toptal,ready,lever,https://jobs.lever.co/toptal,manual,approved by you in review.csv,https://toptal.com/careers
 Toshiba,dead,,,,could not load the page (HTTP 404),https://global.toshiba/careers
 Tower Research Capital,ready,greenhouse,https://boards.greenhouse.io/towerresearchcapital,probe-confirmed,Greenhouse board named 'Tower Research Capital',https://tower-research.com/careers
 Toyota Connected,ready,workday,https://toyota.wd503.myworkdayjobs.com/TMNA,page,"Workday site reachable, about 125 postings",https://toyota.com/careers
@@ -1452,7 +1452,7 @@ Waymo,ready,greenhouse,https://boards.greenhouse.io/waymo,probe-confirmed,Greenh
 Weaviate,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://weaviate.io/
 Weights & Biases,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://wandb.ai/careers
 Wells Fargo Technology,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://wellsfargo.com/careers
-Western Union Technology,guess,greenhouse,https://boards.greenhouse.io/westernunion,probe-guess,Greenhouse board 'Western Union' exists - is it really Western Union Technology?,https://westernunion.com/careers
+Western Union Technology,rejected,greenhouse,https://boards.greenhouse.io/westernunion,probe-guess,rejected by you in review.csv,https://westernunion.com/careers
 WhatsApp,dead,,,,could not load the page (HTTP 404),https://whatsapp.com/careers
 Wix,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://wix.com/careers
 Wiz,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://wiz.io/careers
@@ -1472,8 +1472,8 @@ Zeotap,blocked,,,,site blocks scripts (HTTP 403),https://zeotap.com/careers
 Zerotier,ready,lever,https://jobs.lever.co/zerotier,page,"Lever board reachable, 4 postings",https://zerotier.com/
 ZF Group,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://zf.com/careers
 Zoom,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://zoom.us/careers
-Zoom Info,guess,greenhouse,https://boards.greenhouse.io/zoominfo,probe-guess,Greenhouse board 'ZoomInfo Technologies LLC' exists - is it really Zoom Info?,https://zoominfo.com/careers
-Zoox,guess,lever,https://jobs.lever.co/zoox,probe-guess,Lever board 'zoox' has 239 jobs - is it really Zoox?,https://zoox.com/careers
+Zoom Info,ready,greenhouse,https://boards.greenhouse.io/zoominfo,manual,approved by you in review.csv,https://zoominfo.com/careers
+Zoox,ready,lever,https://jobs.lever.co/zoox,manual,approved by you in review.csv,https://zoox.com/careers
 ZS Associates,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://zs.com/careers
 Zscaler,ready,greenhouse,https://boards.greenhouse.io/zscaler,probe-confirmed,Greenhouse board named 'Zscaler',https://www.zscaler.com/careers
 Zuora,ready,greenhouse,https://boards.greenhouse.io/zuora,probe-confirmed,Greenhouse board named 'Zuora',https://zuora.com/careers
@@ -1507,7 +1507,7 @@ Zycus,custom_alive,,,,"page loads, no known hiring portal found (custom career s
 Aditya Birla Capital,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.adityabirlacapital.com/careers
 Aditya Birla Fashion & Retail,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.abfrl.com/careers
 Aditya Birla Insurance Brokers,dead,,,,could not load the page (URLError),https://www.adityabirlainsurancebrokers.com/careers
-Air India,guess,greenhouse,https://boards.greenhouse.io/air,probe-guess,Greenhouse board 'Air' exists - is it really Air India?,https://www.airindia.com/careers
+Air India,rejected,greenhouse,https://boards.greenhouse.io/air,probe-guess,rejected by you in review.csv,https://www.airindia.com/careers
 AirAsia India,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://www.airindiaexpress.in/careers
 Airtel,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://careers.airtel.com/
 Amul,custom_alive,,,,"page loads, no known hiring portal found (custom career site)",https://amul.com/careers
