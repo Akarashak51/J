@@ -53,7 +53,7 @@ def verify_one(row: dict) -> dict:
     except (ja.PortalNotFound, ja.PortalError) as e:
         rec["detail"] = f"could not open: {e}"[:160]
     else:
-        if jobs and (d["ats"] in ("oracle", "smartrecruiters", "workable") or cp.plausible_jobs(jobs, 2, 0.4)):
+        if jobs and (d["ats"] not in ("custom", "feed") or cp.plausible_jobs(jobs, 2, 0.4)):
             rec.update(bucket="ready", detail=f"{len(jobs)} jobs: " + " | ".join(j.title for j in list(jobs)[:3])[:150])
         else:
             rec.update(bucket="no_jobs", detail="what was read does not look like job postings")

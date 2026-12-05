@@ -118,6 +118,7 @@ def main(argv=None) -> int:
     p.add_argument("--extra", nargs="*", default=["new_links_leftover.csv"], help="more csv files with company,entry_url")
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--fresh", action="store_true", help="forget earlier results and check everything again (use after an update)")
     p.add_argument("--retry", action="store_true", help="check again the ones that failed last time")
     p.add_argument("--browser", action="store_true", help="open the JavaScript sites in a real browser (see top)")
     p.add_argument("--include-dead", action="store_true",
@@ -144,6 +145,8 @@ def main(argv=None) -> int:
         print(f"Nothing to check: run triage_companies.py first (no {a.out}/report.csv).")
         return 1
     cache = os.path.join(a.out, "custom_browser_cache.json" if a.browser else "custom_cache.json")
+    if a.fresh and os.path.exists(cache):
+        os.remove(cache)
     records = tc.run(rows, cache, a.workers, retry_dead=a.retry, fn=probe_browser if a.browser else probe_one,
                      budget=150 if a.browser else tc.COMPANY_BUDGET)
     ready = [r for r in records if r["bucket"] == "ready"]

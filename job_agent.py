@@ -887,7 +887,7 @@ def search_url(url: str, role: str, max_exp: int, days: int,
             d["host"], d["tenant"], d["site"], role, days, countries=g.get("countries"),
             include_remote=g.get("include_remote", True), include_unknown=g.get("include_unknown_location", True)))]
     else:
-        label = f"{d['slug']} ({d['ats']})" if d["ats"] not in ("oracle", "smartrecruiters", "workable", "custom", "feed") \
+        label = f"{d['slug']} ({d['ats']})" if d["ats"] not in ("oracle", "smartrecruiters", "workable", "custom", "feed", "amazon", "phenom", "eightfold", "recruitee", "bamboohr", "pinpoint", "breezy", "personio") \
             else f"{urlparse(url).netloc.replace('www.', '')} ({d['ats']})"
         fetchers = [(d["ats"], lambda: fetch_board_cached(d["ats"], d["slug"]))]
     return _run_search(label, fetchers, role, max_exp, days, include_internships,

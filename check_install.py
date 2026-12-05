@@ -48,6 +48,7 @@ CHECKS = [
     ("triage_companies", "read_csv_rows", "keeps your review answers safe and tolerates Excel locks"),
     ("custom_portal", "fetch_custom", "reader for custom career sites"),
     ("probe_custom", "probe_one", "probe_custom.py"),
+    ("custom_portal", "fetch_amazon", "Amazon / Phenom / Eightfold and other exact readers"),
     ("clean_companies", "verify_one", "clean_companies.py"),
     ("custom_portal", "plausible_jobs", "quality check for custom career pages"),
     ("custom_portal", "find_feed", "browser mode for JavaScript career sites"),

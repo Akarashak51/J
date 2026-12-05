@@ -119,6 +119,15 @@ python triage_companies.py --apply-review triage_out/review.csv
 python clean_companies.py --companies companies.json
 python triage_companies.py --merge companies.json
 
+D0e. BIG EMPLOYERS AND MORE PORTALS (after replacing the files). The agent now has exact readers for Amazon, Phenom
+    sites (Cisco, Dell, Honeywell ...), Eightfold, Oracle, SmartRecruiters, Workable, Recruitee, BambooHR, Personio,
+    Pinpoint and Breezy, and it spots them even behind a normal-looking careers page. Re-check all companies:
+
+python probe_custom.py --fresh --merge companies.json
+python clean_companies.py --companies companies.json
+
+    Add Amazon (India) directly:   python add_company.py "https://www.amazon.jobs/en/search?base_query=" --name Amazon
+
 D1. Add one company from its careers-page link:
 
 python add_company.py "https://boards.greenhouse.io/stripe"

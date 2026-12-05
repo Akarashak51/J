@@ -2869,5 +2869,248 @@
     "entry_url": "https://whatfix.com/careers#feed=%7B%22method%22%3A%22GET%22%2C%22url%22%3A%22https%3A%2F%2Fapp.varify.io%2Fv%2F6547%22%2C%22body%22%3Anull%7D",
     "evidence": "",
     "detail": "what was read does not look like job postings"
+  },
+  "https://routemobile.com/careers": {
+    "company": "Route Mobile",
+    "original_url": "https://routemobile.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://routemobile.com/careers",
+    "evidence": "",
+    "detail": "94 jobs: Technicus Optische Vezel | Internship - Strategic Market Intelligence Intern (Starting May / June 2027) | Benefits Manager"
+  },
+  "https://www.careers.philips.com": {
+    "company": "Philips",
+    "original_url": "https://www.careers.philips.com",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://www.careers.philips.com",
+    "evidence": "",
+    "detail": "79 jobs: Label Engineer | BMM_Cardiology Ultrasound | RGM Analytics Lead"
+  },
+  "https://seclore.com/careers": {
+    "company": "Seclore",
+    "original_url": "https://seclore.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://seclore.com/careers",
+    "evidence": "",
+    "detail": "12 jobs: Quality Engineer Employee Type: Permanent Department: DSPM Location: India | Quality Engineer Employee Type: Permanent Department: Professional Servic"
+  },
+  "https://tejasnetworks.com/careers": {
+    "company": "Tejas Networks",
+    "original_url": "https://tejasnetworks.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://tejasnetworks.com/careers",
+    "evidence": "",
+    "detail": "31 jobs: Staff Engineer | Lead Engineer | Engineer"
+  },
+  "https://careers.snowflake.com": {
+    "company": "Snowflake",
+    "original_url": "https://careers.snowflake.com",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://careers.snowflake.com",
+    "evidence": "",
+    "detail": "404 jobs: VP, Global Partner Solution Engineering | Staff Technical Program Manager, AI/ML | Vice President, Commerical Sales"
+  },
+  "https://applitools.com/careers": {
+    "company": "Applitools",
+    "original_url": "https://applitools.com/careers",
+    "bucket": "no_jobs",
+    "ats": "",
+    "entry_url": "https://applitools.com/careers",
+    "evidence": "",
+    "detail": "what was read does not look like job postings"
+  },
+  "https://www.fortinet.com/corporate/careers": {
+    "company": "Fortinet",
+    "original_url": "https://www.fortinet.com/corporate/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://www.fortinet.com/corporate/careers",
+    "evidence": "",
+    "detail": "199 jobs: Sr. Security Intelligence Engineer | Named Regional Account Manager | Named Regional Account Manager"
+  },
+  "https://eclerx.com/careers": {
+    "company": "eClerx",
+    "original_url": "https://eclerx.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://eclerx.com/careers",
+    "evidence": "",
+    "detail": "638 jobs: Customer Service Specialist | Process Manager | Associate Process Manager"
+  },
+  "https://circle.com/careers": {
+    "company": "Circle",
+    "original_url": "https://circle.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://circle.com/careers",
+    "evidence": "",
+    "detail": "57 jobs: Director, Web and Digital Experiences | Senior Counsel, Commercial Enablement | Manager, Software Engineering, Platform Engineering"
+  },
+  "https://corsair.com/careers": {
+    "company": "Corsair",
+    "original_url": "https://corsair.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://corsair.com/careers",
+    "evidence": "",
+    "detail": "59 jobs: Manager Quality and Failure Analysis | Trade Marketing Retail Manager, North America | Project Manager, Fanatec (New Product Introduction)"
+  },
+  "https://headspin.io/careers": {
+    "company": "HeadSpin",
+    "original_url": "https://headspin.io/careers",
+    "bucket": "no_jobs",
+    "ats": "",
+    "entry_url": "https://headspin.io/careers",
+    "evidence": "",
+    "detail": "what was read does not look like job postings"
+  },
+  "https://www.uber.com/careers": {
+    "company": "Uber",
+    "original_url": "https://www.uber.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://www.uber.com/careers",
+    "evidence": "",
+    "detail": "914 jobs: Acquisition Account Executive, Uber Eats SMB | SMB Associate Account Manager | Head of Sales (m/w/d), Retail - Germany"
+  },
+  "https://icertis.com/careers": {
+    "company": "Icertis",
+    "original_url": "https://icertis.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://icertis.com/careers",
+    "evidence": "",
+    "detail": "41 jobs: Senior Software Engineer, DevOps Platform Engineering | Lead Functional Consultant Public Sector | Product Marketing Specialist"
+  },
+  "https://fiserv.com/careers": {
+    "company": "Fiserv",
+    "original_url": "https://fiserv.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://fiserv.com/careers",
+    "evidence": "",
+    "detail": "444 jobs: Senior AML Manager (m/w/d) – Second Line of Defense | Business Operations Analysis -Professional | EU Risk Director"
+  },
+  "https://conduent.com/careers": {
+    "company": "Conduent",
+    "original_url": "https://conduent.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://conduent.com/careers",
+    "evidence": "",
+    "detail": "451 jobs: Credit & Collections Services Associate I | Mailroom Associate | Document Processing Associate"
+  },
+  "https://infoblox.com/careers": {
+    "company": "Infoblox",
+    "original_url": "https://infoblox.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://infoblox.com/careers",
+    "evidence": "",
+    "detail": "75 jobs: Director, Finance - Sales Finance | Senior Revenue Accountant | Senior Technical Project Manager"
+  },
+  "https://infor.com/careers": {
+    "company": "Infor",
+    "original_url": "https://infor.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://infor.com/careers",
+    "evidence": "",
+    "detail": "242 jobs: Project Manager, Senior | Consultant, Senior | Software Engineer, Senior"
+  },
+  "https://nccgroup.com/careers": {
+    "company": "NCC Group",
+    "original_url": "https://nccgroup.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://nccgroup.com/careers",
+    "evidence": "",
+    "detail": "78 jobs: Senior Engineer - MXDR | Senior Security Researcher | Senior Security Engineering Consultant"
+  },
+  "https://observeinc.com/careers": {
+    "company": "Observe Inc",
+    "original_url": "https://observeinc.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://observeinc.com/careers",
+    "evidence": "",
+    "detail": "404 jobs: Technical Architect | Commercial Account Executive | Senior Cloud Support Engineer"
+  },
+  "https://careers.hpe.com": {
+    "company": "HPE",
+    "original_url": "https://careers.hpe.com",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://careers.hpe.com",
+    "evidence": "",
+    "detail": "1500 jobs: HPE Private Cloud AI Sales Specialist (f/m/d) - Public & Defense | Digital Customer Success Manager | Cybersecurity Consultant"
+  },
+  "https://photon.com/careers": {
+    "company": "Photon Infotech",
+    "original_url": "https://photon.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://photon.com/careers",
+    "evidence": "",
+    "detail": "976 jobs: Prompt Engineer (Microsoft Copilot & Claude) - Bangalore | Full Stack Engineer 3 (6-9 Years) | Full Stack Engineer 3 (6-9 Years)"
+  },
+  "https://www.amazon.jobs/en/locations/india": {
+    "company": "Amazon",
+    "original_url": "https://www.amazon.jobs/en/locations/india",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://www.amazon.jobs/en/locations/india",
+    "evidence": "",
+    "detail": "2000 jobs: Team Lead | Data Engineer I, ISS Central Science and Analytics | SAP Digital Manufacturing Architect, AWS FinTech"
+  },
+  "https://abb.com/careers": {
+    "company": "ABB",
+    "original_url": "https://abb.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://abb.com/careers",
+    "evidence": "",
+    "detail": "1500 jobs: Service Sales Specialist | 焊接装配工 | 焊接装配工"
+  },
+  "https://emerson.com/careers": {
+    "company": "Emerson",
+    "original_url": "https://emerson.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://emerson.com/careers",
+    "evidence": "",
+    "detail": "1315 jobs: Product Manager | Environmental Health & Safety Manager | Hardware Engineering Intern - Digital"
+  },
+  "https://startek.com/careers": {
+    "company": "Startek",
+    "original_url": "https://startek.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://startek.com/careers",
+    "evidence": "",
+    "detail": "1500 jobs: Specialist - Training | Executive - Operations | Apprentice - Operations"
+  },
+  "https://rtx.com/careers": {
+    "company": "Raytheon RTX",
+    "original_url": "https://rtx.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://rtx.com/careers",
+    "evidence": "",
+    "detail": "1500 jobs: Software Test Engineer II | Principal Specialist - SAP Fiori UX Designer | Principal Specialist - SAP MRO"
+  },
+  "https://ni.com/careers": {
+    "company": "National Instruments",
+    "original_url": "https://ni.com/careers",
+    "bucket": "ready",
+    "ats": "",
+    "entry_url": "https://ni.com/careers",
+    "evidence": "",
+    "detail": "1315 jobs: Product Manager | Environmental Health & Safety Manager | Hardware Engineering Intern - Digital"
   }
 }

@@ -1550,5 +1550,109 @@
   {
     "name": "Zoox",
     "url": "https://jobs.lever.co/zoox"
+  },
+  {
+    "name": "Amazon",
+    "url": "https://www.amazon.jobs/en/locations/india"
+  },
+  {
+    "name": "Fortinet",
+    "url": "https://www.fortinet.com/corporate/careers"
+  },
+  {
+    "name": "HPE",
+    "url": "https://careers.hpe.com"
+  },
+  {
+    "name": "Philips",
+    "url": "https://www.careers.philips.com"
+  },
+  {
+    "name": "Snowflake",
+    "url": "https://careers.snowflake.com"
+  },
+  {
+    "name": "Uber",
+    "url": "https://www.uber.com/careers"
+  },
+  {
+    "name": "eClerx",
+    "url": "https://eclerx.com/careers"
+  },
+  {
+    "name": "Route Mobile",
+    "url": "https://routemobile.com/careers"
+  },
+  {
+    "name": "Seclore",
+    "url": "https://seclore.com/careers"
+  },
+  {
+    "name": "Tejas Networks",
+    "url": "https://tejasnetworks.com/careers"
+  },
+  {
+    "name": "ABB",
+    "url": "https://abb.com/careers"
+  },
+  {
+    "name": "Circle",
+    "url": "https://circle.com/careers"
+  },
+  {
+    "name": "Conduent",
+    "url": "https://conduent.com/careers"
+  },
+  {
+    "name": "Corsair",
+    "url": "https://corsair.com/careers"
+  },
+  {
+    "name": "Emerson",
+    "url": "https://emerson.com/careers"
+  },
+  {
+    "name": "Fiserv",
+    "url": "https://fiserv.com/careers"
+  },
+  {
+    "name": "Icertis",
+    "url": "https://icertis.com/careers"
+  },
+  {
+    "name": "Infoblox",
+    "url": "https://infoblox.com/careers"
+  },
+  {
+    "name": "Infor",
+    "url": "https://infor.com/careers"
+  },
+  {
+    "name": "National Instruments",
+    "url": "https://ni.com/careers"
+  },
+  {
+    "name": "NCC Group",
+    "url": "https://nccgroup.com/careers"
+  },
+  {
+    "name": "Observe Inc",
+    "url": "https://observeinc.com/careers"
+  },
+  {
+    "name": "Photon Infotech",
+    "url": "https://photon.com/careers"
+  },
+  {
+    "name": "Raytheon RTX",
+    "url": "https://rtx.com/careers"
+  },
+  {
+    "name": "Startek",
+    "url": "https://startek.com/careers"
+  },
+  {
+    "name": "Amazon",
+    "url": "https://www.amazon.jobs/en/search?base_query="
   }
 ]

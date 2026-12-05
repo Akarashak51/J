@@ -260,10 +260,183 @@ def _from_links(page: str, base: str) -> list:
 
 def fetch_custom(url: str) -> list:
     final, page = _text(url)
+    found = sniff(page, final)
+    if found:                                                   # the page runs on a portal with an exact feed: use that
+        try:
+            exact = ADAPTERS[found[0]](found[1])
+            if exact:
+                out = ja.JobList(exact)
+                out.seen = len(exact)
+                return out
+        except (ja.PortalError, ja.PortalNotFound):
+            pass
     jobs = _from_json_blocks(page, final) or _from_links(page, final)
     out = ja.JobList(jobs)
     out.seen = len(jobs)
     return out
+
+
+
+# ----------------------------------------------------------------------------- big employers and more portals
+# Amazon, Phenom (Cisco, Dell, Honeywell ... many large companies), Eightfold, Recruitee, BambooHR, Personio,
+# Pinpoint and Breezy all publish a job feed that needs no browser.
+def _qs(url: str) -> dict:
+    return {k: v[0] for k, v in parse_qs(urlparse(url).query).items() if v}
+
+
+def _where(*parts) -> str:
+    return ", ".join(dict.fromkeys(str(p).strip() for p in parts if p and str(p).strip()))
+
+
+def _amazon_date(value):
+    from datetime import datetime
+    try:
+        return datetime.strptime(str(value), "%B %d, %Y").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def fetch_amazon(url: str) -> list:
+    q = _qs(url)
+    country = q.get("country") or "IND"
+    loc = q.get("loc_query") or ("India" if country == "IND" else "")
+    jobs, offset = [], 0
+    while offset < 2000:
+        from urllib.parse import urlencode
+        api = "https://www.amazon.jobs/en/search.json?" + urlencode({
+            "base_query": q.get("base_query", ""), "loc_query": loc, "country": country, "result_limit": 100, "offset": offset,
+            "sort": "recent"})
+        data = ja.http_get_json(api)
+        batch = data.get("jobs") or []
+        for r in batch:
+            jobs.append(_job(r.get("title", ""), "amazon", r.get("normalized_location") or r.get("location") or "",
+                             "https://www.amazon.jobs" + (r.get("job_path") or ""), "amazon", _amazon_date(r.get("posted_date")),
+                             ja.html_to_text("\n".join(str(r.get(k) or "") for k in
+                                                       ("description", "basic_qualifications", "preferred_qualifications")))))
+        if len(batch) < 100:
+            break
+        offset += 100
+    return jobs
+
+
+def fetch_phenom(url: str) -> list:
+    u = urlparse(url)
+    host, jobs, offset = u.netloc, [], 0
+    m = re.search(r"/([a-z]{2,6})/([a-z]{2})(?:/|$)", u.path)
+    country, lang = (m.group(1), m.group(2)) if m else ("us", "en")
+    while offset < MAX_JOBS:
+        body = {"lang": f"{lang}_{country}", "deviceType": "desktop", "country": country, "pageName": "search-results",
+                "ddoKey": "refineSearch", "sortBy": "", "subsearch": "", "from": offset, "jobs": True, "counts": True,
+                "all_fields": ["category", "country", "state", "city", "type"], "size": 50, "clearAll": False,
+                "jdsource": "facets", "isSliderEnable": False, "pageId": "page11", "siteType": "external",
+                "keywords": "", "global": True, "selected_fields": {}, "sort": {"order": "desc", "field": "postedDate"},
+                "locationData": {}}
+        data = ja.http_post_json(f"https://{host}/widgets", body)
+        block = ((data or {}).get("refineSearch") or {}) if isinstance(data, dict) else {}
+        batch = (block.get("data") or {}).get("jobs") or []
+        for r in batch:
+            link = r.get("applyUrl") or r.get("jobUrl") or f"https://{host}/{country}/{lang}/job/{r.get('jobSeqNo') or r.get('jobId')}"
+            jobs.append(_job(r.get("title", ""), _company(url), r.get("location") or _where(r.get("city"), r.get("state"), r.get("country")),
+                             link.replace("/apply", "") if "/apply" in link else link, "phenom",
+                             _date(r.get("postedDate") or r.get("dateCreated")), r.get("descriptionTeaser") or ""))
+        total = int(block.get("totalHits") or 0)
+        offset += len(batch)
+        if not batch or offset >= total:
+            break
+    return jobs
+
+
+def fetch_eightfold(url: str) -> list:
+    u = urlparse(url)
+    q = _qs(url)
+    host = u.netloc
+    domain = q.get("domain") or ((host.split(".")[0] + ".com") if host.endswith(".eightfold.ai") else ".".join(host.split(".")[-2:]))
+    jobs, start = [], 0
+    while start < MAX_JOBS:
+        data = ja.http_get_json(f"https://{host}/api/apply/v2/jobs?domain={domain}&start={start}&num=100&sort_by=timestamp")
+        batch = data.get("positions") or []
+        for r in batch:
+            jobs.append(_job(r.get("name", ""), _company(url), _where(*(r.get("locations") or [r.get("location")])),
+                             r.get("canonicalPositionUrl") or f"https://{host}/careers/job/{r.get('id')}", "eightfold",
+                             _date(r.get("t_create")) if isinstance(r.get("t_create"), str) else None))
+        start += len(batch)
+        if not batch or start >= int(data.get("count") or 0):
+            break
+    return jobs
+
+
+def _sub(url: str) -> str:
+    return urlparse(url).netloc.split(".")[0]
+
+
+def fetch_recruitee(url: str) -> list:
+    data = ja.http_get_json(f"https://{_sub(url)}.recruitee.com/api/offers/")
+    return [_job(r.get("title", ""), _sub(url), r.get("location") or _where(r.get("city"), r.get("country")),
+                 r.get("careers_url") or url, "recruitee", _date(r.get("created_at")), ja.html_to_text(r.get("description") or ""))
+            for r in (data.get("offers") or [])]
+
+
+def fetch_bamboohr(url: str) -> list:
+    sub = _sub(url)
+    data = ja.http_get_json(f"https://{sub}.bamboohr.com/careers/list")
+    out = []
+    for r in data.get("result") or []:
+        loc = r.get("location") or {}
+        out.append(_job(r.get("jobOpeningName", ""), sub, _where(loc.get("city"), loc.get("state")),
+                        f"https://{sub}.bamboohr.com/careers/{r.get('id')}", "bamboohr"))
+    return out
+
+
+def fetch_pinpoint(url: str) -> list:
+    data = ja.http_get_json(f"https://{_sub(url)}.pinpointhq.com/postings.json")
+    return [_job(r.get("title", ""), _sub(url), (r.get("location") or {}).get("name", "") if isinstance(r.get("location"), dict) else "",
+                 r.get("url") or url, "pinpoint", _date(r.get("created_at") or r.get("published_at")))
+            for r in (data.get("data") or [])]
+
+
+def fetch_breezy(url: str) -> list:
+    data = ja.http_get_json(f"https://{_sub(url)}.breezy.hr/json")
+    return [_job(r.get("name", ""), _sub(url), (r.get("location") or {}).get("name", "") if isinstance(r.get("location"), dict) else "",
+                 r.get("url") or url, "breezy", _date(r.get("published_date"))) for r in (data if isinstance(data, list) else [])]
+
+
+def fetch_personio(url: str) -> list:
+    import xml.etree.ElementTree as ET
+    host = urlparse(url).netloc
+    _, xml_text = _text(f"https://{host}/xml")
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as e:
+        raise ja.PortalError("Personio feed is not readable") from e
+    out = []
+    for p in root.iter("position"):
+        pid = (p.findtext("id") or "").strip()
+        out.append(_job(p.findtext("name") or "", host.split(".")[0], p.findtext("office") or "",
+                        f"https://{host}/job/{pid}", "personio", _date((p.findtext("createdAt") or "")[:10] + "T00:00:00+00:00")
+                        if p.findtext("createdAt") else None))
+    return out
+
+
+VENDOR_HOSTS = [  # (regex on host, reader name)
+    (r"(?:^|\.)amazon\.jobs$", "amazon"), (r"\.eightfold\.ai$", "eightfold"), (r"\.recruitee\.com$", "recruitee"),
+    (r"\.bamboohr\.com$", "bamboohr"), (r"\.jobs\.personio\.(?:de|com)$", "personio"),
+    (r"\.pinpointhq\.com$", "pinpoint"), (r"\.breezy\.hr$", "breezy")]
+EMBEDDED_RE = re.compile(r"(?i)https?://[a-z0-9-]+\.(?:recruitee\.com|bamboohr\.com|pinpointhq\.com|breezy\.hr|eightfold\.ai)[^\s\"'<>]*|"
+                         r"https?://[a-z0-9-]+\.jobs\.personio\.(?:de|com)[^\s\"'<>]*|https?://jobs\.smartrecruiters\.com/[A-Za-z0-9_-]+|"
+                         r"https?://apply\.workable\.com/[A-Za-z0-9_-]+|https?://[a-z0-9.-]+\.oraclecloud\.com/hcmUI/CandidateExperience/[^\s\"'<>]*")
+
+
+def sniff(page: str, final: str):
+    """Which exact reader a normal-looking careers page really runs on. Returns (reader name, link) or None."""
+    low = page[:600_000]
+    m = EMBEDDED_RE.search(low)
+    if m:
+        d = detect(m.group(0).rstrip(".,;)"))
+        if d["ats"] != "custom":
+            return d["ats"], d["slug"]
+    if re.search(r"(?i)phenompeople|phapp\.|ph-widget|\"ddoKey\"", low):
+        return "phenom", final
+    return None
 
 
 # ----------------------------------------------------------------------------- JavaScript sites: a saved "feed"
@@ -420,7 +593,9 @@ def find_feed(page_url: str, calls: list):
 
 # ----------------------------------------------------------------------------- wiring
 ADAPTERS = {"oracle": fetch_oracle, "smartrecruiters": fetch_smartrecruiters, "workable": fetch_workable,
-            "custom": fetch_custom, "feed": fetch_feed}
+            "custom": fetch_custom, "feed": fetch_feed, "amazon": fetch_amazon, "phenom": fetch_phenom,
+            "eightfold": fetch_eightfold, "recruitee": fetch_recruitee, "bamboohr": fetch_bamboohr,
+            "pinpoint": fetch_pinpoint, "breezy": fetch_breezy, "personio": fetch_personio}
 
 
 def detect(url: str) -> dict:
@@ -435,6 +610,9 @@ def detect(url: str) -> dict:
         return {"ats": "smartrecruiters", "slug": url.strip()}
     if host == "apply.workable.com" and u.path.strip("/"):
         return {"ats": "workable", "slug": url.strip()}
+    for pattern, name in VENDOR_HOSTS:
+        if re.search(pattern, host):
+            return {"ats": name, "slug": url.strip()}
     return {"ats": "custom", "slug": url.strip()}
 
 
